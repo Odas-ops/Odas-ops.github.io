@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vérification d'ordonnance</title>
+<style>
+:root{--blue:#1d3f8f;--ok:#1f6f4a;--ok2:#e6f5ec;--red:#b8321c;--red2:#fdece8;--org:#9a5a00;--org2:#fff4e0;--ink:#141a26;--mute:#5b6476;--line:#dde2ec}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--blue);color:#fff;padding:16px 20px;font-weight:700;font-size:19px}
+main{max-width:640px;margin:0 auto;padding:18px}
+.res{border-radius:14px;padding:18px;border:3px solid;margin-bottom:16px}
+.res b{display:block;font-size:26px;line-height:1.15;margin-bottom:6px}
+.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.ko{background:var(--red2);border-color:var(--red);color:var(--red)}.wa{background:var(--org2);border-color:var(--org);color:var(--org)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.k{color:var(--mute);font-size:14px}
+ol,ul{padding-left:20px}li{margin-bottom:8px}
+.small{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>Vérification de document médical</header>
+<main id="out"><p>Vérification en cours…</p></main>
+<script src="registre.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl-fast.min.js"></script>
+<script>window.nacl||document.write('<script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"><\/script>')</script>
+<script>
+{
+const out=document.getElementById('out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const fr=s=>{const[y,m,d]=String(s).split('-');return d+'/'+m+'/'+y};
+const TYPES={O:'Ordonnance',B:'Demande d\'examens',L:'Lettre d\'orientation'};
+const DEL={U:'URGENCE : à voir immédiatement',24:'Consultation physique dans les 24 h',72:'Consultation physique dans les 72 h'};
+function show(cls,title,sub,body){out.innerHTML=`<div class="res ${cls}"><b>${title}</b>${sub}</div>${body||''}<p class="small">Cette page vérifie la signature électronique du médecin. Elle ne conserve aucune donnée. Comparez toujours le contenu ci-dessus avec la feuille présentée.</p>`}
+const h=location.hash.slice(1),m=h.match(/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
+if(!m)show('wa','Aucun document à vérifier','<div>Scannez le QR code imprimé sur le document.</div>');
+else{try{
+  const msg=ub64(m[1]),sig=ub64(m[2]),o=JSON.parse(new TextDecoder().decode(msg));
+  const keys=window.CLES||{};let who=null;
+  for(const k in keys){if(nacl.sign.detached.verify(msg,sig,ub64(k))){who=keys[k];break}}
+  let body=`<div class="card"><div class="k">${esc(TYPES[o.t]||'Document')} n°</div><b style="font-size:19px">${esc(o.n)}</b><div class="k" style="margin-top:8px">Date</div>${esc(fr(o.d))}
+   <div class="k" style="margin-top:8px">Prescripteur</div>${esc(o.m.n)} — ONMT ${esc(o.m.o)}${o.m.t?' — Tél '+esc(o.m.t):''}
+   <div class="k" style="margin-top:8px">Patient</div>${esc(o.p.i)} ${esc(o.p.s)} ${esc(o.p.a)} <span class="small">(initiales seulement)</span></div><div class="card">`;
+  if(o.t==='O')body+='<ol>'+o.l.map(l=>`<li><b>${esc(l[0])}</b> ${esc(l[1])} ${esc(l[2])}<br>${esc(l[3])} — ${esc(l[4])}${l[5]?' — Qté '+esc(l[5]):''}</li>`).join('')+'</ol>'+(o.r?`<p><i>${esc(o.r)}</i></p>`:'');
+  if(o.t==='B')body+=(o.u?'<p style="color:#b8321c;font-weight:800">URGENT</p>':'')+'<ul>'+o.e.map(e=>`<li>${esc(e)}</li>`).join('')+'</ul>'+(o.r?`<p class="small">Renseignements : ${esc(o.r)}</p>`:'');
+  if(o.t==='L')body+=`<p><b>${esc(DEL[o.x]||'')}</b></p>${o.to?'<p>Destinataire : '+esc(o.to)+'</p>':''}<p style="white-space:pre-wrap">${esc(o.r)}</p>`;
+  body+='</div>';
+  const annule=(window.ANNULES||[]).includes(o.n);
+  if(!Object.keys(keys).length)show('wa','Page pas encore configurée','<div>Le médecin n\'a pas encore enregistré sa clé. Contactez-le pour vérifier.</div>',body);
+  else if(!who||who.onmt!==o.m.o)show('ko','✗ Non valide','<div>La signature ne correspond à aucun médecin enregistré : document falsifié ou modifié. Ne pas délivrer ; contacter le prescripteur.</div>');
+  else if(annule)show('ko','✗ Document annulé','<div>Le médecin a annulé ce document. Ne pas délivrer.</div>',body);
+  else show('ok','✓ Authentique',`<div>Signé par ${esc(who.nom)} — ONMT ${esc(who.onmt)}. Aucune modification depuis la signature.</div>`,body);
+}catch(e){show('ko','✗ Non valide','<div>Le lien est incomplet ou abîmé. Rescannez le QR code.</div>')}}
+}
+</script>
+</body>
+</html>
