@@ -37,7 +37,7 @@ const out=document.getElementById('out');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const fr=s=>{const[y,m,d]=String(s).split('-');return d+'/'+m+'/'+y};
-const TYPES={O:['Ordonnance','#162a5e'],HEM:['Examens · Hématologie','#a42028'],BIO:['Examens · Biochimie','#0a6e62'],IMM:['Examens · Immunologie et sérologies','#663eb4'],PAR:['Examens · Parasitologie','#a85c0a'],BAC:['Examens · Bactériologie','#146c96'],HOR:['Examens · Hormonologie','#b02870'],IMG:['Imagerie médicale','#1c52b4'],EXP:['Explorations fonctionnelles','#3c485c'],L:['Lettre d\'orientation','#96281e'],LAB:['Analyses de laboratoire','#703aa0'],B:['Demande d\'examens','#703aa0']};
+const TYPES={O:['Ordonnance','#162a5e'],HEM:['Examens · Hématologie','#a42028'],BIO:['Examens · Biochimie','#0a6e62'],IMM:['Examens · Immunologie et sérologies','#663eb4'],PAR:['Examens · Parasitologie','#a85c0a'],BAC:['Examens · Bactériologie','#146c96'],HOR:['Examens · Hormonologie','#b02870'],IMG:['Imagerie médicale','#1c52b4'],EXP:['Explorations fonctionnelles','#3c485c'],L:['Lettre d\'orientation','#96281e'],INF:['Prescription de soins infirmiers','#1e7648'],LAB:['Analyses de laboratoire','#703aa0'],B:['Demande d\'examens','#703aa0']};
 const DEL={U:'URGENCE : à voir immédiatement',24:'Consultation physique dans les 24 h',72:'Consultation physique dans les 72 h'};
 const R=window.REGISTRE||{medecins:{},annules:[]};
 const contact=R.admin&&R.admin.nom?`<p class="small">Administrateur de la vérification : ${esc(R.admin.nom)}${R.admin.tel?' · '+esc(R.admin.tel):''}</p>`:'';
@@ -53,6 +53,7 @@ else{try{
    <div style="grid-column:1/-1"><span class="k">Prescripteur</span>${esc(o.m.n)} — ONMT ${esc(o.m.o)}${o.m.c?' — '+esc(o.m.c):''}${o.m.t?' — Tél. '+esc(o.m.t):''}</div></div><div class="b">`;
   if(o.t==='O')body+='<ol>'+o.l.map(l=>`<li><b>${esc(l[0])}</b> ${esc(l[1])} ${esc(l[2])}<br>${esc(l[3])}<br><span class="small">Durée : ${esc(l[4])}${l[5]?' · Quantité : '+esc(l[5]):''}</span></li>`).join('')+'</ol>'+(o.r?`<p><i>${esc(o.r)}</i></p>`:'');
   if(o.e){body+=(o.j?'<p><b>Prélèvement à jeun</b></p>':'')+'<ul>'+o.e.map(e=>`<li>${esc(e)}</li>`).join('')+'</ul>'+(o.g?`<p><span class="k">Précisions</span>${esc(o.g)}</p>`:'')+(o.q?`<p><span class="k">Question posée</span>${esc(o.q)}</p>`:'')+(o.gp?'<p><b>Grossesse possible</b></p>':'')+(o.r?`<p><span class="k">Renseignements cliniques</span>${esc(o.r)}</p>`:'')}
+  if(o.a)body+='<ol>'+o.a.map(a=>`<li><b>${esc(a[0])}</b>${a[1]?'<br>'+esc(a[1]):''}<br><span class="small">${esc(a[2])} · Durée : ${esc(a[3])}</span></li>`).join('')+'</ol>'+(o.li?`<p><span class="k">Lieu</span>${esc(o.li)}</p>`:'');
   if(o.t==='L')body+=`<p><b>${esc(DEL[o.x]||'')}</b></p>${o.to?'<p>Destinataire : '+esc(o.to)+'</p>':''}<p style="white-space:pre-wrap">${esc(o.r)}</p>`;
   body+='</div></div>';
   const annule=(R.annules||[]).includes(o.n);
