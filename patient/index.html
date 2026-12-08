@@ -28,6 +28,11 @@ button{min-height:50px;padding:10px 18px;border-radius:14px;border:1px solid var
 .med{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.med b{font-size:17px;display:block}.med .when{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.med .when span{background:var(--pri2);color:var(--pri);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px}
 .grid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;margin-top:10px;font-size:13px;align-items:center}.grid div{text-align:center}.grid .h{font-weight:800;color:var(--mute)}
 .grid input{margin:auto}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 16px}.info div{background:var(--pri2);border-radius:14px;padding:10px 12px}.info span{display:block;font-size:12px;color:var(--mute);font-weight:700}.info b{font-size:14.5px}
+.steps{padding-left:20px;margin:6px 0 0}.steps li{margin-bottom:8px}
+.doc{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.doc span{color:var(--mute);font-size:13px}
+.payl{display:flex;justify-content:space-between;background:var(--pri2);border-radius:12px;padding:10px 12px;margin:6px 0}.payl b{font-size:17px;letter-spacing:.03em}
+a{color:var(--pri);font-weight:700}
 ul{padding-left:20px}li{margin-bottom:6px}
 </style>
 </head>
@@ -91,38 +96,53 @@ function Body3D(host,opt={}){
   }catch(e){host.querySelector('.b3').innerHTML='<div class="b3h" style="position:static;padding:10px 0">Vue 3D indisponible : utilisez la liste.</div>'}
   paint();return api}
 
-const h=location.hash.slice(1);
-// ============ pré-consultation ============
-if(h.startsWith('c=')){let D={};try{D=JSON.parse(dec.decode(ub64(h.slice(2))))}catch(e){}
-  $('hc').textContent=D.n||'Cabinet';$('ht').textContent='Préparer ma téléconsultation';
-  const CATS=[['fievre','Fièvre'],['resp','Toux, rhume, gorge, respiration'],['dig','Diarrhée, vomissements'],['abdo','Douleur au ventre'],['cephal','Maux de tête'],['peau','Peau, bouton, plaie'],['uro','Brûlures urinaires, pertes'],['hta','Suivi de tension'],['diab','Suivi de diabète'],['renouv','Renouveler un traitement'],['grossesse','Grossesse'],['psy','Stress, sommeil, moral'],['resultats','Montrer des résultats'],['autre','Autre']];
-  const DANGER=['Douleur dans la poitrine','Difficulté à respirer','Perte de connaissance, convulsions, confusion','Paralysie ou difficulté à parler, apparue brutalement','Saignement abondant','Je me sens très mal'];
-  out.innerHTML=`<div class="card"><p class="note" style="margin-top:0">Remplissez ce formulaire, puis envoyez-le à votre médecin par WhatsApp. Il ne remplace pas un appel d'urgence.</p>
+const h=location.hash.slice(1),R=window.REGISTRE||{},K=R.contact||{};
+const CATS=[['fievre','Fièvre'],['resp','Toux, rhume, gorge, respiration'],['dig','Diarrhée, vomissements'],['abdo','Douleur au ventre'],['cephal','Maux de tête'],['peau','Peau, bouton, plaie'],['uro','Brûlures urinaires, pertes'],['hta','Suivi de tension'],['diab','Suivi de diabète'],['renouv','Renouveler un traitement'],['grossesse','Grossesse'],['psy','Stress, sommeil, moral'],['resultats','Montrer des résultats'],['autre','Autre']];
+const DANGER=['Douleur dans la poitrine','Difficulté à respirer','Perte de connaissance, convulsions, confusion','Paralysie ou difficulté à parler, apparue brutalement','Saignement abondant','Je me sens très mal'];
+const myDocs=()=>{try{return JSON.parse(localStorage.getItem('mesdocs')||'[]')}catch(e){return[]}};
+const TL={O:'Ordonnance',L:'Lettre d\'orientation',HEM:'Examens · Hématologie',BIO:'Examens · Biochimie',IMM:'Examens · Sérologies',PAR:'Examens · Parasitologie',BAC:'Examens · Bactériologie',HOR:'Examens · Hormonologie',IMG:'Imagerie',EXP:'Explorations'};
+function home(){$('hc').textContent='Espace patient';$('ht').textContent=K.titre||'Téléconsultation médicale';
+  const d=myDocs();
+  out.innerHTML=`<div class="card">${K.sous?`<p style="margin:0 0 6px;font-weight:700">${esc(K.sous)}</p>`:''}${K.message?`<p class="note" style="margin:0 0 10px">${esc(K.message)}</p>`:''}
+   <div class="info">${K.horaires?`<div><span>Horaires</span><b>${esc(K.horaires)}</b></div>`:''}${K.tarif?`<div><span>Consultation</span><b>${esc(Number(K.tarif).toLocaleString('fr-FR'))} FCFA</b></div>`:''}${(K.paiements||[]).length?`<div><span>Paiement</span><b>${esc(K.paiements.map(p=>p.op).join(' · '))}</b></div>`:''}</div>
+   ${K.tel?'<button class="p" onclick="location.hash=\'demande\'">Demander une consultation</button>':'<p class="warn">Cet espace est en cours de configuration.</p>'}</div>
+   <div class="card"><h2>Comment ça marche</h2><ol class="steps"><li><b>Je décris</b> mon problème et la zone qui fait mal, en 2 minutes.</li><li><b>Le médecin confirme</b> l'heure sur WhatsApp${K.tarif?' ; je règle par mobile money':''}.</li><li><b>Je suis rappelé(e)</b> en vidéo ou par téléphone.</li><li><b>Je reçois</b> mes ordonnances et examens, et mon traitement expliqué ici.</li></ol></div>
+   <div class="card"><h2>Mes documents</h2>${d.length?d.slice().reverse().map(x=>`<a class="doc" href="#${esc(x.k)}"><b>${esc(TL[x.t]||'Document')}</b><span>${esc(fr(x.d))} · ${esc(x.n)}</span></a>`).join(''):'<p class="note" style="margin:0">Les documents que votre médecin vous envoie apparaîtront ici après leur première ouverture sur ce téléphone.</p>'}</div>
+   <p class="note" style="text-align:center">En cas d'urgence vitale, n'utilisez pas ce service : rendez-vous aux urgences les plus proches.</p>`}
+function form(D){const tel=D.t||K.tel;$('hc').textContent=D.n||K.titre||'Téléconsultation';$('ht').textContent='Demander une consultation';
+  const pay=K.paiements||[];
+  out.innerHTML=`<div class="card"><p class="note" style="margin-top:0">Remplissez ce formulaire puis envoyez-le par WhatsApp. Il ne remplace pas un appel d'urgence.</p>
   <h2>Vous</h2><div class="row"><div><label for="nom">Nom</label><input id="nom"></div><div><label for="pre">Prénoms</label><input id="pre"></div></div>
   <div class="row"><div><label for="sexe">Sexe</label><select id="sexe"><option value="">—</option><option>F</option><option>M</option></select></div><div><label for="nai">Date de naissance</label><input id="nai" type="date"></div></div>
-  <label for="tel">Téléphone</label><input id="tel" inputmode="tel"></div>
+  <label for="tel">Téléphone (WhatsApp)</label><input id="tel" inputmode="tel"></div>
   <div class="card"><h2>Urgent ?</h2><p class="note" style="margin-top:0">Cochez si c'est le cas en ce moment :</p>${DANGER.map((d,i)=>`<label class="ck"><input type="checkbox" class="dg" value="${i}"> ${esc(d)}</label>`).join('')}<div id="urg"></div></div>
   <div class="card"><h2>Ce qui vous amène</h2><label for="cat">Motif</label><select id="cat"><option value="">— choisir —</option>${CATS.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</select>
   <label for="desc">Décrivez ce que vous ressentez</label><textarea id="desc"></textarea><label for="deb">Depuis quand ?</label><input id="deb" placeholder="ex. depuis 2 jours">
-  <label>Où avez-vous mal ?</label><div id="b3"></div></div>
+  <label>Où avez-vous mal ?</label><div id="b3"></div><p class="note">Une photo (peau, plaie, résultat d'examen) ? Joignez-la ensuite dans la conversation WhatsApp.</p></div>
   <div class="card"><h2>Mesures (si vous pouvez)</h2><div class="row"><div><label for="t">Température °C</label><input id="t" inputmode="decimal"></div><div><label for="ta">Tension</label><input id="ta" placeholder="130/80"></div><div><label for="sp">Saturation %</label><input id="sp" inputmode="numeric"></div><div><label for="gl">Glycémie g/L</label><input id="gl" inputmode="decimal"></div><div><label for="po">Poids kg</label><input id="po" inputmode="decimal"></div></div>
   <label class="ck" id="encBox"><input type="checkbox" id="enc"> Je suis enceinte (ou c'est possible)</label></div>
   <div class="card"><h2>Votre santé</h2><label for="all">Allergies</label><input id="all" placeholder="ex. pénicilline, aucune"><label for="trt">Médicaments que vous prenez</label><textarea id="trt" style="min-height:60px"></textarea><label for="ant">Maladies connues</label><input id="ant"></div>
-  <button class="p" id="send">Envoyer à mon médecin par WhatsApp</button><p class="note" style="text-align:center">Vos réponses partent uniquement dans le message WhatsApp ; elles ne sont stockées nulle part.</p>`;
+  <div class="card"><h2>Rendez-vous</h2><label for="cr">Quand êtes-vous disponible ?</label><select id="cr"><option>Dès que possible</option><option>Aujourd'hui, en soirée</option><option>Demain matin</option><option>Demain soir</option><option>Ce week-end</option></select>
+   <label>Comment préférez-vous être consulté(e) ?</label><select id="mo"><option>Appel vidéo WhatsApp</option><option>Appel téléphonique</option><option>Vidéo par lien internet</option><option>Messages écrits</option></select>
+   ${K.tarif?`<h2 style="margin-top:18px">Paiement</h2><p style="margin:4px 0">Consultation : <b>${esc(Number(K.tarif).toLocaleString('fr-FR'))} FCFA</b></p>${pay.length?`<p class="note">À régler avant l'appel :</p>${pay.map(p=>`<div class="payl"><span>${esc(p.op)}</span><b>${esc(p.num)}</b></div>`).join('')}<label for="ref">Référence de la transaction (si déjà payé)</label><input id="ref" placeholder="ex. 2512081234">`:''}`:''}</div>
+  <button class="p" id="send">Envoyer ma demande par WhatsApp</button><p class="note" style="text-align:center">Vos réponses partent uniquement dans le message WhatsApp ; elles ne sont enregistrées nulle part.</p>`;
   const body=Body3D($('b3'),{});
-  out.addEventListener('change',()=>{const n=document.querySelectorAll('.dg:checked').length;$('urg').innerHTML=n?'<div class="alert" style="margin-top:10px">Ne restez pas seul : rendez-vous immédiatement aux urgences les plus proches ou faites-vous accompagner. Vous pouvez aussi envoyer ce formulaire, mais n\'attendez pas la réponse.</div>':'';$('encBox').hidden=$('sexe').value==='M'});
-  $('send').onclick=()=>{const v=i=>$(i).value.trim();if(!v('nom')||!v('cat')){alert('Indiquez au moins votre nom et le motif.');return}
-    const r={nom:v('nom'),prenoms:v('pre'),sexe:v('sexe'),naissance:v('nai'),tel:v('tel'),cat:v('cat'),motif:CATS.find(c=>c[0]===v('cat'))[1],desc:v('desc'),debut:v('deb'),regions:body.get(),signes:[...document.querySelectorAll('.dg:checked')].map(x=>DANGER[x.value]),temp:v('t'),ta:v('ta'),spo2:v('sp'),glyc:v('gl'),poids:v('po'),enceinte:$('enc').checked,allergies:v('all'),traitements:v('trt'),antecedents:v('ant')};
-    const txt=`Pré-consultation — ${r.nom} ${r.prenoms}\nMotif : ${r.motif}${r.debut?' ('+r.debut+')':''}\n${r.desc}\n${r.regions.length?'Zone : '+r.regions.join(', ')+'\n':''}${r.signes.length?'⚠ '+r.signes.join(', ')+'\n':''}\nCode pour le médecin :\nTCPAT1.${b64u(enc.encode(JSON.stringify(r)))}`;
-    location.href='https://wa.me/'+(D.t||'')+'?text='+encodeURIComponent(txt)};
-}
-// ============ document reçu ============
-else{const m=h.match(/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
-  if(!m){$('ht').textContent='Mon espace patient';out.innerHTML='<div class="card"><p>Ouvrez le lien envoyé par votre médecin.</p></div>'}
-  else try{const msg=ub64(m[1]),sig=ub64(m[2]),o=JSON.parse(dec.decode(msg));const R=window.REGISTRE||{medecins:{}};
+  out.addEventListener('change',()=>{const n=document.querySelectorAll('.dg:checked').length;$('urg').innerHTML=n?'<div class="alert" style="margin-top:10px">Ne restez pas seul(e) : rendez-vous immédiatement aux urgences les plus proches. Vous pouvez envoyer ce formulaire, mais n\'attendez pas la réponse.</div>':'';$('encBox').hidden=$('sexe').value==='M'});
+  $('send').onclick=()=>{const v=i=>($(i)?$(i).value.trim():'');if(!v('nom')||!v('cat')||!v('tel')){alert('Indiquez au moins votre nom, votre téléphone et le motif.');return}
+    const r={nom:v('nom'),prenoms:v('pre'),sexe:v('sexe'),naissance:v('nai'),tel:v('tel'),cat:v('cat'),motif:CATS.find(c=>c[0]===v('cat'))[1],desc:v('desc'),debut:v('deb'),regions:body.get(),signes:[...document.querySelectorAll('.dg:checked')].map(x=>DANGER[x.value]),temp:v('t'),ta:v('ta'),spo2:v('sp'),glyc:v('gl'),poids:v('po'),enceinte:$('enc').checked,allergies:v('all'),traitements:v('trt'),antecedents:v('ant'),creneau:v('cr'),mode:v('mo'),ref:v('ref')};
+    const txt=`Demande de consultation — ${r.nom} ${r.prenoms}\nMotif : ${r.motif}${r.debut?' ('+r.debut+')':''}\n${r.desc}\n${r.regions.length?'Zone : '+r.regions.join(', ')+'\n':''}${r.signes.length?'⚠ '+r.signes.join(', ')+'\n':''}Disponibilité : ${r.creneau} · ${r.mode}${r.ref?'\nPaiement : réf. '+r.ref:''}\n\nCode pour le médecin :\nTCPAT1.${b64u(enc.encode(JSON.stringify(r)))}`;
+    location.href='https://wa.me/'+(tel||'')+'?text='+encodeURIComponent(txt)}}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);
+  if(h.startsWith('c=')){let D={};try{D=JSON.parse(dec.decode(ub64(h.slice(2))))}catch(e){}form(D)}
+  else if(h==='demande')form({});
+  else if(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(h))docv(h);
+  else home()}
+function docv(h){const m=h.match(/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
+  try{const msg=ub64(m[1]),sig=ub64(m[2]),o=JSON.parse(dec.decode(msg));
+    try{const L=myDocs().filter(x=>x.n!==o.n);L.push({k:h,n:o.n,t:o.t,d:o.d});localStorage.setItem('mesdocs',JSON.stringify(L.slice(-40)))}catch(e){}
     let ok=null;if(window.nacl){ok=false;for(const k in (R.medecins||{}))if(nacl.sign.detached.verify(msg,sig,ub64(k))&&R.medecins[k].statut==='actif'){ok=true;break}}
     const ann=(R.annules||[]).includes(o.n);
-    $('hc').textContent=o.m.c||'Cabinet';$('ht').textContent=o.t==='O'?'Mon traitement':o.t==='L'?'Ma lettre d\'orientation':'Mes examens à faire';
+    $('hc').textContent=o.m.c||K.titre||'Espace patient';$('ht').textContent=o.t==='O'?'Mon traitement':o.t==='L'?'Ma lettre d\'orientation':'Mes examens à faire';
     let html=ann?'<div class="alert" style="margin-bottom:14px">Ce document a été annulé par votre médecin. Contactez-le.</div>':ok?'<div class="okb" style="margin-bottom:14px">Document authentique, signé par votre médecin le '+esc(fr(o.d))+'.</div>':'';
     if(o.t==='O'){html+='<div class="card"><h2>Comment prendre vos médicaments</h2><p class="note" style="margin-top:0">Cochez chaque prise : votre suivi reste sur ce téléphone.</p>';
       const K='prises_'+o.n;let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
@@ -139,7 +159,9 @@ else{const m=h.match(/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
     html+=`<div class="card"><h2>Une question ?</h2><p class="note" style="margin-top:0">En cas d'aggravation, n'attendez pas : consultez ou rendez-vous aux urgences.</p>${o.m.t?`<button class="p" onclick="location.href='https://wa.me/'+${JSON.stringify(String(o.m.t).replace(/\D/g,'').replace(/^(?!228)(\d{8})$/,'228$1'))}">Écrire à mon médecin</button>`:''}</div>`;
     out.innerHTML=html;
     out.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;let s={};try{s=JSON.parse(localStorage.getItem('prises_'+o.n)||'{}')}catch(x){}s[k]=e.target.checked;try{localStorage.setItem('prises_'+o.n,JSON.stringify(s))}catch(x){}});
-  }catch(e){$('ht').textContent='Lien abîmé';out.innerHTML='<div class="card"><p>Ce lien est incomplet. Demandez à votre médecin de vous le renvoyer.</p></div>'}}
+  }catch(e){$('ht').textContent='Lien abîmé';out.innerHTML='<div class="card"><p>Ce lien est incomplet. Demandez à votre médecin de vous le renvoyer.</p></div>'}
+  out.insertAdjacentHTML('beforeend','<p style="text-align:center"><a href="#">← Mon espace patient</a></p>')}
+route();addEventListener('hashchange',route);
 }
 </script>
 </body>
