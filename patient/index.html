@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Conçu par le Dr Aboubakar Sadik OURO-DJOBO (Togo). © 2026. Tous droits réservés. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -106,7 +107,7 @@ function carnet(){$('hc').textContent=K.titre||'Espace patient';$('ht').textCont
 function home(){$('hc').textContent='Espace patient';$('ht').textContent=K.titre||'Téléconsultation médicale';
   const d=myDocs();
   out.innerHTML=`${apGet()?`<div class="card ap-cur"><div><b>Ma téléconsultation en cours</b><span>Demande envoyée à ${new Date(apGet().at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span></div><button class="p" onclick="location.hash='appel'">Ouvrir</button></div>`:''}<div class="card">${K.sous?`<p style="margin:0 0 6px;font-weight:700">${esc(K.sous)}</p>`:''}${K.message?`<p class="note" style="margin:0 0 10px">${esc(K.message)}</p>`:''}
-   <div class="info">${K.horaires?`<div><span>Horaires</span><b>${esc(K.horaires)}</b></div>`:''}${K.tarif?`<div><span>Consultation</span><b>${esc(Number(K.tarif).toLocaleString('fr-FR'))} FCFA</b></div>`:''}${K.gratuit?'<div><span>Consultation</span><b>Gratuite</b></div>':''}${(K.paiements||[]).length?`<div><span>Paiement</span><b>${esc(K.paiements.map(p=>p.op).join(' · '))}</b></div>`:''}</div>
+   <div class="info">${K.horaires?`<div><span>Horaires</span><b>${esc(K.horaires)}</b></div>`:''}${K.tarif?`<div><span>Consultation</span><b>${esc(Number(K.tarif).toLocaleString('fr-FR'))} FCFA</b></div>`:''}${(K.paiements||[]).length?`<div><span>Paiement</span><b>${esc(K.paiements.map(p=>p.op).join(' · '))}</b></div>`:''}</div>
    ${K.tel?'<button class="p" onclick="location.hash=\'demande\'">Demander une consultation</button>':'<p class="warn">Cet espace est en cours de configuration.</p>'}</div>
    <div class="card"><h2>Quand consulter à distance ?</h2><div class="two"><div class="yes"><b>Oui</b><ul><li>Fièvre, rhume, toux légère</li><li>Peau, urines, diarrhée simple</li><li>Suivi tension, diabète</li><li>Renouvellement, résultats</li></ul></div><div class="no"><b>Urgences</b><ul><li>Douleur dans la poitrine</li><li>Difficulté à respirer</li><li>Perte de connaissance</li><li>Saignement important</li></ul></div></div></div>
    <div class="card"><h2>Comment ça marche</h2><ol class="steps"><li><b>Je décris</b> mon problème et la zone qui fait mal, en 2 minutes.</li><li><b>Le médecin confirme</b> l'heure sur WhatsApp${K.tarif?' ; je règle par mobile money':''}.</li><li><b>Je suis rappelé(e)</b> en vidéo ou par téléphone.</li><li><b>Je reçois</b> mes ordonnances et examens, et mon traitement expliqué ici.</li></ol></div>
