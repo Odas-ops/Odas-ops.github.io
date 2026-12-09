@@ -245,7 +245,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
   <div class="card"><h2>Demandes à traiter</h2><div id="qList"></div></div>
  </div><div>
   <div class="card"><h2>Agenda</h2><div id="agenda"></div></div>
-  <div class="card"><h2>Inviter un patient</h2><label for="ppTel">Téléphone du patient</label><input id="ppTel" inputmode="tel"><div class="acts"><button class="p" onclick="invite()">Envoyer le lien par WhatsApp</button></div></div>
+  <div class="card"><h2>Inviter un patient</h2><p class="note" style="margin:4px 0 0">Le patient reçoit un message clair avec un lien vers son formulaire, déjà rempli avec son nom et son téléphone.</p><div class="row"><div><label for="ppNom">Nom</label><input id="ppNom" autocomplete="off"></div><div><label for="ppPre">Prénoms</label><input id="ppPre" autocomplete="off"></div></div><div class="row"><div><label for="ppTel">Téléphone</label><input id="ppTel" inputmode="tel"></div><div><label for="ppQuand">Quand (facultatif)</label><input id="ppQuand" placeholder="ex. demain à 18 h"></div></div><div class="acts"><button class="p" onclick="invite()">Envoyer par WhatsApp</button><button onclick="copyInvite()">Copier l'invitation</button></div></div>
  </div></div>
 </section>
 
@@ -3770,7 +3770,7 @@ window.renderDocs=()=>{segSet('dSeg',dFilter);const q=norm($('dSearch').value);
 
 // ================= espace patient =================
 window.copyPortal=()=>{const l=site()+'patient/';try{navigator.clipboard.writeText(l).then(()=>toast('Lien copié : '+l),()=>toast(l))}catch(e){toast(l)}};
-const inviteLink=()=>site()+'patient/#c='+b64u(enc.encode(JSON.stringify({t:waNum(db.medecin.telephone),n:db.medecin.cabinet||'Cabinet'})));
+const inviteLink=()=>{const o={t:waNum(db.medecin.telephone)},v=i=>($(i)?$(i).value.trim():'');if(v('ppPre'))o.p=titleCase(v('ppPre'));if(v('ppNom'))o.f=v('ppNom').toUpperCase();if(v('ppTel'))o.x=v('ppTel');return site()+'patient/#i='+b64u(enc.encode(JSON.stringify(o)))};
 function renderPP(){const t=todayISO(),Q=db.demandes;
   $('qList').innerHTML=Q.filter(q=>q.statut==='attente').map(q=>{const r=q.r;return `<div class="li" style="align-items:flex-start"><div><div class="t">${esc((r.nom||'')+' '+(r.prenoms||''))} ${r.signes?.length?'<span class="tag" style="background:var(--red2);color:var(--red)">Signes de gravité</span>':''}${q.ref?' <span class="tag" style="background:var(--ok2);color:var(--ok)">Payé '+esc(q.ref)+'</span>':''}</div><div class="s">${esc(r.motif||'')} · ${esc(r.creneau||'dès que possible')} · ${esc(r.mode||'')}</div><div class="s">${esc((r.desc||'').slice(0,120))}</div>
    <div class="row" style="margin-top:8px"><input type="datetime-local" id="rdv_${q.id}" value="${esc(q.rdv||'')}"></div><div class="acts" style="margin-top:8px"><button class="p sm" onclick="confirmRdv('${q.id}')">Confirmer par WhatsApp</button><button class="sm" onclick="startReq('${q.id}')">Consulter maintenant</button>${q.salle?`<a class="tag" style="background:var(--pri2);color:var(--pri);padding:11px 12px;text-decoration:none" href="${esc(q.salle)}" target="_blank" rel="noopener">Rejoindre sa vidéo</a>`:''}<button class="sm d" onclick="dropReq('${q.id}',this)">Refuser</button></div></div></div>`}).join('')||'<p class="note">Aucune demande en attente.</p>';
@@ -3798,8 +3798,9 @@ window.startReq=id=>{const q=qOf(id),r=q.r;startConsult(q.patientId);C.demandeId
   $('tcAna').value=[r.desc,r.debut&&'Début : '+r.debut,r.signes?.length&&'Signes signalés par le patient : '+r.signes.join(', ')].filter(Boolean).join('\n');
   [['cT','temp'],['cTA','ta'],['cSp','spo2'],['cG','glyc'],['cP','poids']].forEach(([i,k])=>{if(r[k])$(i).value=r[k]});
   if(r.enceinte)$('tcEnceinte').checked=true;if(r.regions)body3d.set(r.regions);if(q.ref){$('fMoy').value=/t-?money/i.test(q.ref)?'T-Money':'Flooz';$('fRef').value=q.ref}refresh()};
-window.invite=()=>{if(!db.medecin.telephone){toast('Ajoutez votre téléphone dans Réglages');return}window.open('https://wa.me/'+waNum($('ppTel').value)+'?text='+encodeURIComponent(`Bonjour, pour préparer votre téléconsultation (${db.medecin.cabinet||'cabinet'}), remplissez ce formulaire puis renvoyez-le par WhatsApp : ${inviteLink()}`),'_blank')};
-window.copyInvite=()=>{try{navigator.clipboard.writeText(inviteLink()).then(()=>toast('Lien copié'))}catch(e){toast('Copiez le lien affiché')}};
+const inviteText=()=>{const pre=$('ppPre').value.trim(),q=$('ppQuand').value.trim();return[`Bonjour${pre?' '+titleCase(pre):''},`,'',`Votre téléconsultation${q?' est prévue '+q:' se prépare en 2 minutes'}.`,'','1. Ouvrez ce lien et répondez aux questions :',inviteLink(),'2. Envoyez le message WhatsApp qui s\'affiche à la fin.','3. Je vous rappelle'+(q?' à l\'heure prévue.':' dès que possible.'),'','En cas de douleur dans la poitrine, de difficulté à respirer ou de perte de connaissance, n\'attendez pas : allez aux urgences.'].join('\n')};
+window.invite=()=>{if(!db.medecin.telephone){toast('Ajoutez votre téléphone dans Réglages');return}if(!$('ppTel').value.trim()){toast('Indiquez le téléphone du patient');$('ppTel').focus();return}window.open('https://wa.me/'+waNum($('ppTel').value)+'?text='+encodeURIComponent(inviteText()),'_blank')};
+window.copyInvite=()=>{if(!db.medecin.telephone){toast('Ajoutez votre téléphone dans Réglages');return}try{navigator.clipboard.writeText(inviteText()).then(()=>toast('Invitation copiée : collez-la dans un SMS ou un autre message'))}catch(e){toast('Copie impossible ici')}};
 
 
 // ================= réglages =================
@@ -3849,7 +3850,7 @@ if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceW
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
 let start='';try{start=(location.hash||'').slice(1)}catch(e){}
 function linkIn(h){const lk=(h||'').match(/^([dm])=([A-Za-z0-9_-]+)/);if(!lk)return false;try{history.replaceState(null,'',location.pathname+'#pp')}catch(e){}
-  if(!db.medecin.nom&&!db.patients.length){document.body.innerHTML='<div style="max-width:420px;margin:18vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;text-align:center;color:#1b2230"><h2 style="margin:0 0 8px">Lien réservé au médecin</h2><p style="color:#5b6475">Ce lien sert à votre médecin pour ajouter votre demande à son dossier. Vous n\'avez rien d\'autre à faire ici.</p></div>'}
+  if(!db.medecin.nom&&!db.patients.length){document.body.innerHTML='<div style="max-width:420px;margin:18vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;text-align:center;color:#1b2230"><h2 style="margin:0 0 8px">Ce lien est pour votre médecin</h2><p style="color:#5b6475">Il lui sert à ranger votre demande dans son dossier. Vous n\'avez rien à faire ici : vérifiez seulement que votre message WhatsApp est bien envoyé.</p><a href="../patient/" style="display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;background:#1d3a9e;color:#fff;text-decoration:none;font-weight:600">Mon espace patient</a></div>'}
   else{go('home');lk[1]==='d'?addReq(lk[2]):addMes(lk[2])}return true}
 window.addEventListener('hashchange',()=>{try{linkIn(location.hash.slice(1))}catch(e){}});
 if(!linkIn(start))go(['home','pat','docs','set','pp'].includes(start)?start:'home');
