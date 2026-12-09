@@ -134,6 +134,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .dl{position:relative}.dl .dxl{max-height:260px}
 .exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:8px}.exg button{min-height:40px;font-size:13px;padding:6px 10px;text-align:left}.exg button.done{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
 .exgp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--pri2)}.exgp p{margin:4px 0 8px;font-size:14px}
+.ped{margin-top:6px;font-size:12.5px;background:var(--pri2);color:var(--ink);border-radius:10px;padding:8px 10px}.ped b{color:var(--pri)}.ped span{font-weight:700}.ped.w{background:var(--org2)}.ped.w b{color:var(--org)}.ped button{min-height:30px;padding:2px 10px;margin-left:4px}
 .extabs{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}.extabs button{border-radius:999px;min-height:38px;padding:5px 13px;font-size:13.5px}.extabs button.on{background:var(--c);border-color:var(--c);color:#fff}
 .extabs button em{font-style:normal;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border-radius:999px;padding:0 7px;margin-left:6px;font-size:11.5px}.extabs button.on em{background:rgba(255,255,255,.25);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.chip{min-height:36px;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:600}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -203,7 +204,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
  </div>
  <div id="sent" hidden>
   <div class="card"><h2 id="sentT">Documents signés</h2><p class="note" style="margin:4px 0 0" id="sentS"></p>
-   <div class="acts"><button class="p" onclick="shareAll()">Tout envoyer au patient (WhatsApp…)</button><button onclick="sendSum()">Envoyer les conseils au patient</button><button onclick="dlAll()">Tout télécharger</button><button onclick="go('home')">Terminer</button></div></div>
+   <div class="acts"><button class="p" onclick="shareAll()">Tout envoyer au patient (WhatsApp…)</button><button onclick="sendSum()">Envoyer les conseils au patient</button><button onclick="voice(this)">Enregistrer une explication vocale</button><button onclick="dlAll()">Tout télécharger</button><button onclick="go('home')">Terminer</button></div></div>
   <div class="prev" id="sentList"></div>
  </div>
 </section>
@@ -3062,7 +3063,7 @@ function blank(){return{version:5,medecin:{titre:'Dr',nom:'',specialite:'',onmt:
 function fix(){const b=blank();for(const k in b)if(db[k]===undefined)db[k]=b[k];for(const k in b.medecin)if(db.medecin[k]===undefined)db.medecin[k]=b.medecin[k];
   if(db.ordonnances){for(const o of db.ordonnances)db.documents.push(Object.assign({type:'O'},o));delete db.ordonnances}
   if(db.medecin.verifUrl){db.medecin.site=db.medecin.verifUrl.replace(/verif\/?$/,'');delete db.medecin.verifUrl}
-  if(!db.medecin.cabinet&&db.medecin.adresse)db.medecin.cabinet='';delete db.medecin.adresse;delete db.dci;const st=db.medecin.stamp;if(!st.v7){st.v7=1;st.v6=1;st.forme='griffe';st.manuel=false;if(db.medecin.cachetForme!=='photo'&&db.medecin.cachet){db.medecin.cachet='';db._regen=1}}if(!db.resultats)db.resultats=[];const M=db.medecin;if(M.prenom===undefined){const w=String(M.nom||'').trim().split(/\s+/).filter(Boolean),up=w.filter(x=>x.length>1&&x===x.toUpperCase());if(w.length>1){const N=up.length&&up.length<w.length?up:[w[0]];M.nom=N.join(' ');M.prenom=w.filter(x=>!N.includes(x)).join(' ')}else M.prenom='';M.ordre='np';if(M.stamp&&!M.stamp.manuel&&M.cachet&&M.cachetForme!=='photo')db._regen=1}if(!db.medecin.v8){db.medecin.v8=1;if(M.stamp&&!M.stamp.manuel&&M.cachet&&M.cachetForme!=='photo')db._regen=1}db.version=8}
+  if(!db.medecin.cabinet&&db.medecin.adresse)db.medecin.cabinet='';delete db.medecin.adresse;delete db.dci;const st=db.medecin.stamp;if(!st.v7){st.v7=1;st.v6=1;st.forme='griffe';st.manuel=false;if(db.medecin.cachetForme!=='photo'&&db.medecin.cachet){db.medecin.cachet='';db._regen=1}}if(!db.resultats)db.resultats=[];if(!db.mesures)db.mesures=[];const M=db.medecin;if(M.prenom===undefined){const w=String(M.nom||'').trim().split(/\s+/).filter(Boolean),up=w.filter(x=>x.length>1&&x===x.toUpperCase());if(w.length>1){const N=up.length&&up.length<w.length?up:[w[0]];M.nom=N.join(' ');M.prenom=w.filter(x=>!N.includes(x)).join(' ')}else M.prenom='';M.ordre='np';if(M.stamp&&!M.stamp.manuel&&M.cachet&&M.cachetForme!=='photo')db._regen=1}if(!db.medecin.v8){db.medecin.v8=1;if(M.stamp&&!M.stamp.manuel&&M.cachet&&M.cachetForme!=='photo')db._regen=1}db.version=8}
 function load(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s)db=JSON.parse(s);else{let l=null;try{l=localStorage.getItem('teleconsult_v1')}catch(e){}db=l?JSON.parse(l):blank()}if(!db.medecin.seed)db.medecin.seed=blank().medecin.seed;fix()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Stockage impossible : exportez vos données')}}
 const kp=()=>nacl.sign.keyPair.fromSeed(ub64(db.medecin.seed));
@@ -3086,6 +3087,7 @@ const TYPES={
  IMG:{pre:'IMG',t:'Demande d\'imagerie médicale',c:[28,82,180],lab:'Imagerie'},
  EXP:{pre:'EXP',t:'Demande d\'explorations fonctionnelles',c:[60,72,92],lab:'Explorations'},
  L:{pre:'ORI',t:'Lettre d\'orientation',c:[150,40,30],lab:'Orientation'},
+ REC:{pre:'REC',t:'Reçu d\'honoraires',c:[60,72,92],lab:'Reçu'},
  INF:{pre:'INF',t:'Prescription de soins infirmiers',c:[30,118,72],lab:'Soins infirmiers'},
  // anciens types (versions précédentes)
  LAB:{pre:'LAB',t:'Demande d\'analyses',c:[102,62,180],lab:'Analyses'},B:{pre:'BIL',t:'Demande d\'examens',c:[102,62,180],lab:'Examens'}};
@@ -3159,6 +3161,59 @@ const DX=[
 const ACTES=['Injection intramusculaire (IM)','Injection sous-cutanée (SC)','Injection intraveineuse directe (IVD)','Perfusion intraveineuse','Pose de voie veineuse périphérique','Pansement simple','Pansement complexe / détersion','Ablation de fils ou d\'agrafes','Prise de tension artérielle','Glycémie capillaire','Prise de température','Surveillance des constantes (TA, pouls, T°, SpO₂)','Aérosol / nébulisation','Sondage urinaire','Prélèvement sanguin à domicile','Soins de stomie','Éducation thérapeutique (insuline, inhalateur)'];
 const CONSIGNES_INF='Vérifier l\'identité, les allergies et les constantes avant chaque acte. Transmettre au médecin les résultats (TA, température, glycémie) et toute réaction indésirable.';
 
+// ================= pédiatrie, interactions, grossesse =================
+// Doses par prise calculées au poids. Propositions à valider (âge, état clinique, fonction rénale).
+const r5=x=>Math.round(x*2)/2;
+const strength=g=>{const m=String(g||'').replace(',','.').match(/([\d.]+)\s*(mg|g|µg)?\s*(?:\/\s*([\d.]+)\s*mL)?/i);if(!m)return null;let v=+m[1];if(/^g$/i.test(m[2]||''))v*=1000;return{mg:v,ml:m[3]?+m[3]:null}};
+function qty(doseMg,l){const s=strength(l.dosage);if(!s)return Math.round(doseMg)+' mg';if(s.ml)return Math.round(doseMg)+' mg, soit '+(Math.round(doseMg/s.mg*s.ml*2)/2).toString().replace('.',',')+' mL';const n=r5(doseMg/s.mg);return Math.round(doseMg)+' mg, soit '+(n<.5?'¼':n.toString().replace('.',','))+' '+(l.forme||'cp')}
+const PED=[
+ {m:/paracetamol/,f:(kg,a,l)=>{const d=Math.min(15*kg,1000);return{txt:'15 mg/kg/prise, toutes les 6 h, max 60 mg/kg/j',pos:qty(d,l)+' toutes les 6 heures si fièvre ou douleur (max 4 prises par jour)'}}},
+ {m:/ibuprofene/,f:(kg,a,l,mo)=>mo<3?{txt:'Contre-indiqué avant 3 mois'}:{txt:'10 mg/kg/prise, toutes les 8 h, max 30 mg/kg/j',pos:qty(Math.min(10*kg,400),l)+' toutes les 8 heures, au cours du repas'}},
+ {m:/^amoxicilline$|^amoxicilline\s*$/,f:(kg,a,l)=>({txt:'25 mg/kg/prise 2 fois par jour (50 mg/kg/j). Pneumonie de l\'enfant (OMS) : 40 mg/kg/prise 2 fois par jour.',pos:qty(Math.min(25*kg,1000),l)+' matin et soir'})},
+ {m:/amoxicilline \+ acide clav/,f:(kg,a,l)=>({txt:'40 mg/kg/prise (en amoxicilline) 2 fois par jour, max 1 g/prise',pos:qty(Math.min(40*kg,1000),l)+' matin et soir, au début du repas'})},
+ {m:/cotrimoxazole/,f:(kg,a,l)=>{const s=strength(l.dosage),tmp=Math.min(4*kg,160);let pos;if(s&&String(l.dosage).includes('/')){const tm=+String(l.dosage).split('/')[1].replace(/[^\d.]/g,'');pos=r5(tmp/tm)+' '+(l.forme||'cp')+' matin et soir'}return{txt:'Triméthoprime 4 mg/kg/prise 2 fois par jour (max 160 mg)',pos}}},
+ {m:/metronidazole/,f:(kg,a,l)=>({txt:'10 mg/kg/prise 3 fois par jour (max 500 mg)',pos:qty(Math.min(10*kg,500),l)+' 3 fois par jour'})},
+ {m:/azithromycine/,f:(kg,a,l)=>({txt:'10 mg/kg 1 fois par jour (max 500 mg), 3 jours',pos:qty(Math.min(10*kg,500),l)+' une fois par jour pendant 3 jours'})},
+ {m:/artemether \+ lumef/,f:kg=>{if(kg<5)return{txt:'Moins de 5 kg : avis spécialisé'};const n=kg<15?1:kg<25?2:kg<35?3:4;return{txt:'Tranches de poids OMS (cp 20/120 mg) : 5–14 kg 1 cp · 15–24 kg 2 cp · 25–34 kg 3 cp · ≥ 35 kg 4 cp par prise, 6 prises',pos:n+' cp à H0 et à H8, puis '+n+' cp matin et soir les 2 jours suivants (6 prises), au repas',qte:String(n*6)}}},
+ {m:/artesunate \+ amodiaq/,f:kg=>{if(kg<4.5)return{txt:'Moins de 4,5 kg : avis spécialisé'};const b=kg<9?['25 mg/67,5 mg',1]:kg<18?['50 mg/135 mg',1]:kg<36?['100 mg/270 mg',1]:['100 mg/270 mg',2];return{txt:'Tranches de poids OMS : 4,5–8 kg 25/67,5 · 9–17 kg 50/135 · 18–35 kg 100/270 (1 cp) · ≥ 36 kg 100/270 (2 cp), 1 fois par jour 3 jours',pos:b[1]+' cp dosé à '+b[0]+' une fois par jour pendant 3 jours',dos:b[0],qte:String(b[1]*3)}}},
+ {m:/albendazole/,f:(kg,a,l,mo)=>mo<12?{txt:'Pas avant 1 an'}:{txt:'1–2 ans : 200 mg ; dès 2 ans : 400 mg en une prise',pos:(a<2?'200 mg (½ cp)':'400 mg (1 cp)')+' en une prise'}},
+ {m:/^zinc/,f:(kg,a,l,mo)=>({txt:'Diarrhée (OMS) : < 6 mois 10 mg/j, ≥ 6 mois 20 mg/j, 10 à 14 jours',pos:(mo<6?'10 mg (½ cp)':'20 mg (1 cp)')+' par jour, dissous dans un peu d\'eau, pendant 10 jours'})},
+ {m:/sels de rehydratation|sro/,f:(kg,a)=>({txt:'Après chaque selle liquide : < 2 ans 50–100 mL · 2–10 ans 100–200 mL',pos:(a<2?'50 à 100 mL':a<10?'100 à 200 mL':'autant que souhaité')+' après chaque selle liquide, par petites gorgées'})},
+ {m:/prednisolone|prednisone/,f:(kg,a,l)=>({txt:'1 à 2 mg/kg/j en 1 prise le matin (max 40 mg)',pos:qty(Math.min(1*kg,40),l)+' le matin, au repas'})},
+ {m:/cetirizine/,f:(kg,a)=>a<2?{txt:'Pas avant 2 ans'}:{txt:'2–6 ans : 2,5 mg 2 fois par jour ; dès 6 ans : 10 mg/j',pos:a<6?'2,5 mg (5 gouttes) matin et soir':'10 mg (1 cp) le soir'}},
+ {m:/ondansetron/,f:(kg,a,l)=>({txt:'0,15 mg/kg/prise (max 4 mg)',pos:qty(Math.min(.15*kg,4),l)+' si vomissements, maximum 2 fois par jour'})},
+ {m:/fer|sulfate ferreux/,f:(kg,a,l)=>({txt:'3 mg/kg/j de fer élément',pos:'Dose de '+Math.round(3*kg)+' mg de fer élément par jour (adapter à la présentation)'})}];
+function pedInfo(l,p,poids){if(!p||!p.naissance)return null;const a=ageY(p.naissance),mo=ageM(p.naissance);if(a>=15)return null;const n=norm(l.dci);const r=PED.find(x=>x.m.test(n));if(!r)return{warn:true,txt:'Enfant : pas de calcul automatique pour ce médicament, vérifiez la dose.'};
+  if(mo<1)return{warn:true,txt:'Nouveau-né : avis spécialisé, pas de calcul automatique.'};const kg=num(poids);if(!kg)return{warn:true,txt:'Indiquez le poids (étape Sécurité ou fiche) pour calculer la dose.'};
+  return Object.assign({kg},r.f(kg,a,l,mo))}
+// Interactions majeures (médicaments prescrits + traitement en cours du patient)
+const INTER=[
+ [/ibuprof|diclof|ketoprof|acide acetylsal|aspirine/,/ibuprof|diclof|ketoprof|acide acetylsal|aspirine/,'Deux anti-inflammatoires : risque d\'ulcère et d\'insuffisance rénale.',true],
+ [/ibuprof|diclof|ketoprof/,/enalap|captop|lisinop|ramip|perindop|losart|valsart|telmis|furosem|hydrochloroth|indapam|spironol/,'Anti-inflammatoire + IEC/ARA2/diurétique : risque d\'insuffisance rénale aiguë.'],
+ [/clarithro|erythro/,/simvast|atorvast/,'Macrolide + statine : risque de rhabdomyolyse (suspendre la statine).'],
+ [/fluconaz|clarithro|erythro|azithro|ciproflox|levoflox|oflox|ondansetr|lumef|amitript|dompéridon|domperid/,/fluconaz|clarithro|erythro|azithro|ciproflox|levoflox|oflox|ondansetr|lumef|amitript|domperid/,'Association de médicaments qui allongent le QT : risque de trouble du rythme.',true],
+ [/spironol/,/enalap|captop|lisinop|ramip|perindop|losart|valsart|telmis/,'Spironolactone + IEC/ARA2 : risque d\'hyperkaliémie (contrôler le potassium).'],
+ [/ciproflox|oflox|levoflox|doxycyc/,/fer|calcium|hydroxyde d.alumin|magnesium|zinc|alginate/,'Fluoroquinolone ou doxycycline + fer/calcium/antiacide : espacer les prises d\'au moins 2 heures.'],
+ [/tramadol/,/fluoxet|sertral|amitript/,'Tramadol + antidépresseur : risque de syndrome sérotoninergique et de convulsions.'],
+ [/diazepam|bromazep|phenobarb/,/tramadol|codeine/,'Benzodiazépine/barbiturique + opioïde : risque de dépression respiratoire.'],
+ [/clopidog/,/omepraz|esomepraz/,'Clopidogrel + oméprazole/ésoméprazole : efficacité réduite ; préférer le pantoprazole.'],
+ [/glibencl|glicla|glimep/,/fluconaz|cotrimox/,'Sulfamide hypoglycémiant + fluconazole/cotrimoxazole : risque d\'hypoglycémie.'],
+ [/carbamaz|phenobarb/,/levonorg|progester|oestro/,'Inducteur enzymatique : contraception hormonale moins efficace.'],
+ [/metronid|tinidaz|secnidaz/,/metronid|tinidaz|secnidaz/,'Deux nitro-imidazolés prescrits ensemble.',true]];
+function interactions(lines,trt){const L=lines.map(l=>({n:norm(l.dci),t:l.dci}));norm(trt).split(/[,;\n+]+/).map(s=>s.trim()).filter(s=>s.length>3).forEach(s=>L.push({n:s,t:s+' (traitement en cours)'}));const out=new Set();
+  INTER.forEach(([a,b,msg,same])=>{for(let i=0;i<L.length;i++)for(let j=0;j<L.length;j++){if(i===j)continue;if(same&&j<i)continue;if(a.test(L[i].n)&&b.test(L[j].n)){if(same&&L[i].n.split(' ')[0]===L[j].n.split(' ')[0])continue;out.add(L[i].t+' + '+L[j].t+' : '+msg)}}});return[...out]}
+// Diagnostics de l'enfant et de la grossesse
+DX.push(
+ {c:'B50.9',id:'B50.9e',ped:1,t:'Paludisme simple de l\'enfant (confirmé)',m:'fievre',k:'palu enfant',ex:['TDR paludisme','NFS (hémogramme complet)'],rx:[['Artéméther + luméfantrine','cp disp.','20 mg/120 mg','','3 jours',''],['Paracétamol','sirop','120 mg/5 mL','','3 jours','1 flacon']],cons:'Donner l\'antipaludique avec du lait ou un repas. Si l\'enfant vomit dans l\'heure, redonner la même dose. Consulter en urgence si convulsions, somnolence, vomissements répétés, refus de boire ou respiration rapide.',warn:'Recommandations du PNLP Togo : AL ou ASAQ en 1re intention. Enfant de moins de 5 ans fébrile : un examen physique reste préférable.'},
+ {c:'A09',id:'A09e',ped:1,t:'Diarrhée aiguë de l\'enfant (sans déshydratation)',m:'dig',k:'diarrhee enfant',ex:[],rx:[['Sels de réhydratation orale (SRO)','sachet','1 L','','4 jours','6'],['Zinc','cp disp.','20 mg','','10 jours','10']],cons:'Continuer l\'allaitement et l\'alimentation. Laver les mains. Consulter en urgence si l\'enfant ne boit plus, vomit tout, a du sang dans les selles, des yeux enfoncés ou est très somnolent.',warn:'Signes de déshydratation : examen physique.'},
+ {c:'J00',id:'J00e',ped:1,t:'Rhinopharyngite de l\'enfant',m:'resp',k:'rhume enfant',ex:[],rx:[['Paracétamol','sirop','120 mg/5 mL','','3 jours','1 flacon'],['Sérum physiologique','unidoses','0,9 %','Lavage de nez 4 à 6 fois par jour, surtout avant les tétées et repas','5 jours','1 boîte']],cons:'Pas d\'antibiotique. Faire boire souvent. Consulter si respiration rapide ou difficile, fièvre au-delà de 3 jours, refus de boire, otalgie.',warn:'Tirage ou respiration rapide : examen physique.'},
+ {c:'H66.9',id:'H66.9e',ped:1,t:'Otite moyenne aiguë de l\'enfant (après otoscopie)',m:'autre',k:'otite enfant',ex:[],rx:[['Amoxicilline','susp. buv.','250 mg/5 mL','','8 jours','2 flacons'],['Paracétamol','sirop','120 mg/5 mL','','3 jours','1 flacon']],cons:'Terminer l\'antibiotique. Ne rien introduire dans l\'oreille.',warn:'Diagnostic qui demande une otoscopie. Avant 2 ans : 80 à 90 mg/kg/j pendant 8 à 10 jours.'},
+ {c:'Z34.9',id:'Z34',preg:1,t:'Bilan prénatal (consultation prénatale)',m:'grossesse',k:'cpn grossesse bilan',ex:['Groupe sanguin ABO + Rhésus','NFS (hémogramme complet)','Toxoplasmose (IgG, IgM)','Rubéole (IgG)','Sérologie VIH (avec consentement)','AgHBs','TPHA / VDRL','Glycémie à jeun','Bandelette urinaire','Échographie obstétricale'],rx:[['Fer + acide folique','cp','200 mg/0,4 mg','1 cp par jour, à distance du thé et du café','3 mois','90']],cons:'Moustiquaire imprégnée chaque nuit. Consultations prénatales régulières. Consulter en urgence si saignement, douleurs, maux de tête intenses, troubles de la vue, gonflement brutal, perte de liquide ou bébé qui bouge moins.',warn:'Le suivi de grossesse comporte un examen obstétrical en présentiel.'},
+ {c:'O21.0',id:'O21',preg:1,t:'Nausées et vomissements du début de grossesse',m:'grossesse',k:'nausees grossesse',ex:['Bandelette urinaire'],rx:[],cons:'Fractionner les repas, manger sec au réveil, boire par petites quantités.',warn:'Vomissements incoercibles, perte de poids ou déshydratation : examen.'},
+ {c:'O23.4',id:'O23',preg:1,t:'Infection urinaire pendant la grossesse',m:'uro',k:'cystite grossesse',ex:['ECBU + antibiogramme'],rx:[['Fosfomycine-trométamol','sachet','3 g','1 sachet en une prise, le soir','1 jour','1']],cons:'Boire 1,5 L par jour. ECBU de contrôle après traitement.',warn:'Fièvre ou douleur lombaire : pyélonéphrite, orientation. Adapter le traitement à l\'antibiogramme.'},
+ {c:'O99.0',id:'O99',preg:1,t:'Anémie de la grossesse',m:'grossesse',k:'anemie grossesse',ex:['NFS (hémogramme complet)','Ferritinémie','Examen parasitologique des selles (KAOP)'],rx:[['Fer + acide folique','cp','200 mg/0,4 mg','1 cp matin et soir, à distance du thé et du café','3 mois','180']],cons:'Aliments riches en fer. Moustiquaire.',warn:'Hémoglobine < 7 g/dL ou mauvaise tolérance : orientation.'},
+ {c:'B54',id:'B54g',preg:1,t:'Paludisme pendant la grossesse',m:'fievre',k:'palu grossesse',ex:['TDR paludisme','NFS (hémogramme complet)'],rx:[],cons:'',warn:'Le paludisme de la femme enceinte est à risque : examen et prise en charge selon le terme et les directives nationales.'});
+
 // ================= documents signés =================
 const rgb=c=>`rgb(${c.join(',')})`;
 const isExam=d=>EXK.includes(d.type)||d.type==='LAB'||d.type==='B';
@@ -3169,6 +3224,7 @@ function payloadOf(d){const m=db.medecin,p=patOf(d.patientId);
   if(d.type==='O'){o.l=d.lignes.map(l=>[l.dci,l.dosage,l.forme,l.posologie,l.duree,l.quantite]);if(d.remarques)o.r=d.remarques}
   if(isExam(d)){o.e=d.examens;if(d.urgent)o.u=1;if(d.renseignements)o.r=d.renseignements;if(d.jeun)o.j=1;if(d.region)o.g=d.region;if(d.question)o.q=d.question;if(d.grossesse)o.gp=1}
   if(d.type==='L'){o.x=d.delai;o.r=d.texte;if(d.destinataire)o.to=d.destinataire}
+  if(d.type==='REC'){o.mt=d.montant;o.mo=d.moyen;if(d.ref)o.rf=d.ref}
   if(d.type==='INF'){o.a=d.actes.map(a=>[a.acte,a.produit,a.frequence,a.duree]);o.li=d.lieu;o.r=d.consignes}
   return o}
 function signDoc(d){const msg=enc.encode(JSON.stringify(payloadOf(d)));const sig=nacl.sign.detached(msg,kp().secretKey);
@@ -3192,6 +3248,7 @@ function logoHTML(){const m=db.medecin;if(m.logoMode==='image'&&m.logo)return `<
 const mono=()=>String(db.medecin.cabinet||'Consultation Médicale').split(/\s+/).filter(w=>w.length>2||/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'C';
 function bodyHTML(d){const p=patOf(d.patientId)||{};
   if(d.type==='O')return `<ol class="meds">${d.lignes.map(l=>`<li><b>${esc(l.dci)} ${esc(l.dosage)}</b> <i>${esc(l.forme)}</i><span>${esc(l.posologie)}</span><small>Durée : ${esc(l.duree)}${l.quantite?'&ensp;|&ensp;Quantité : '+esc(l.quantite):''}</small></li>`).join('')}</ol>${d.remarques?`<p class="rem">${esc(d.remarques)}</p>`:''}`;
+  if(d.type==='REC')return `<p style="font-size:15px">Reçu de ${esc(patName(p))} la somme de</p><p style="font-size:28px;font-weight:800;margin:4px 0">${esc(Number(d.montant).toLocaleString('fr-FR'))} FCFA</p><p>au titre d'une téléconsultation médicale du ${esc(frDate(d.date))}.</p><p><span class="lab">Mode de règlement</span>${esc(d.moyen)}${d.ref?' · réf. '+esc(d.ref):''}</p>`;
   if(d.type==='INF')return `<ol class="meds">${d.actes.map(a=>`<li><b>${esc(a.acte)}</b>${a.produit?`<span>${esc(a.produit)}</span>`:''}<small>${esc(a.frequence)}&ensp;|&ensp;Durée : ${esc(a.duree)}</small></li>`).join('')}</ol>${d.lieu?`<p><span class="lab">Lieu des soins</span>${esc(d.lieu)}</p>`:''}${d.consignes?`<p class="rem">${esc(d.consignes)}</p>`:''}`;
   if(isExam(d)){return `${d.jeun?'<p class="pill">Prélèvement à jeun (8 à 12 h)</p>':''}${examGrid(d).map(([k,l])=>`<h5>${esc(k)}</h5><ul class="ex2">${l.map(([e,on])=>`<li class="${on?'on':''}">${esc(e)}</li>`).join('')}</ul>`).join('')}
    ${d.region?`<p><span class="lab">Précisions</span>${esc(d.region)}</p>`:''}${d.question?`<p><span class="lab">Question posée</span>${esc(d.question)}</p>`:''}${d.grossesse?'<p class="pill">Grossesse possible</p>':''}${d.renseignements?`<p><span class="lab">Renseignements cliniques</span>${esc(d.renseignements)}</p>`:''}`}
@@ -3201,7 +3258,7 @@ function sheetHTML(d){const m=db.medecin,p=patOf(d.patientId)||{},T=T_(d);
   <div class="tl"><div><h4>${esc(T.t)}</h4><div class="nd">N° ${esc(d.numero)}&emsp;${esc(frDate(d.date))}</div></div>${d.urgent?'<em>Urgent</em>':''}</div>
   ${d.statut==='annulee'?'<div class="ann">Document annulé</div>':''}${d.brouillon?'<div class="draft">Aperçu avant signature</div>':''}
   <div class="pt"><div><span class="lab">Patient</span><b>${esc(patName(p))}</b></div><div><span class="lab">Âge</span>${esc(age(p.naissance))||'—'}</div><div><span class="lab">Sexe</span>${esc(p.sexe||'—')}</div>${d.poids||d.allergies?`<div class="px">${d.poids?`Poids : <b>${esc(d.poids)} kg</b>`:''}${d.poids&&d.allergies?'&emsp;':''}${d.allergies?`Allergies : <b class="al">${esc(d.allergies)}</b>`:''}</div>`:''}</div>
-  <div class="bd">${bodyHTML(d)}${d.type==='O'||d.type==='INF'?`<p class="cnt">${(d.type==='O'?d.lignes:d.actes).length} ${d.type==='O'?'médicament(s) prescrit(s)':'acte(s) prescrit(s)'}</p>`:''}<svg class="z" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="35,3 100,3 0,97 65,97" fill="none" stroke="#c4c9d4" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg></div>
+  <div class="bd">${bodyHTML(d)}${d.type==='O'||d.type==='INF'?`<p class="cnt">${(d.type==='O'?d.lignes:d.actes).length} ${d.type==='O'?'médicament(s) prescrit(s)':'acte(s) prescrit(s)'}</p>`:''}${['O','INF'].includes(d.type)?`<svg class="z" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="35,3 100,3 0,97 65,97" fill="none" stroke="#c4c9d4" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`:''}</div>
   <div class="ftr"><div class="qr">${d.payload?`<div class="qrb">${qrSVG(verifLink(d))}</div><span>Vérification<br>${esc(d.code)}</span>`:'<div class="qrb ph"></div><span>QR code<br>après signature</span>'}</div>
   <div class="sg"><span class="lab">Signature et cachet du médecin</span><div class="sgz${m.cachetForme==='griffe'?' gr':''}">${m.signature?`<img class="sgi" src="${esc(m.signature)}" alt="">`:''}${m.cachet?`<img class="stp" src="${esc(m.cachet)}" alt="">`:''}</div></div></div>
   <div class="strip">Document établi en téléconsultation · ${esc(d.numero)}</div></div>`}
@@ -3240,6 +3297,7 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
       write(l.posologie,x,Rm-x,9.4,'normal',INK,4.4);write('Durée : '+l.duree+(l.quantite?'     Quantité : '+l.quantite:''),x,Rm-x,8,'normal',MUTE,4);
       y+=2;if(i<d.lignes.length-1){pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(x,y,Rm,y)}y+=5});
     if(d.remarques){y+=1;need(10);const t0=y;write(d.remarques,Lm+4,Rm-Lm-4,8.8,'normal',[60,66,80],4.3);pdf.setFillColor(...C);pdf.rect(Lm,t0-3.4,.7,y-t0+1,'F');y+=2}}
+  if(d.type==='REC'){write('Reçu de '+patName(p)+' la somme de',Lm,ZW,10,'normal',INK,5);y+=3;F('bold',22,INK);pdf.text(String(d.montant).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' FCFA',Lm,y+4);y+=14;write('au titre d\'une téléconsultation médicale du '+frDate(d.date)+'.',Lm,ZW,10,'normal',INK,5);y+=4;F('normal',6.4,MUTE);pdf.text('MODE DE RÈGLEMENT',Lm,y);y+=4;write(d.moyen+(d.ref?'  ·  réf. '+d.ref:''),Lm,ZW,10,'bold',INK,5)}
   if(d.type==='INF'){d.actes.forEach((a,i)=>{need(14);F('bold',9,C);pdf.text((i+1)+'.',Lm,y);const x=Lm+6;write(a.acte,x,Rm-x,10.4,'bold',INK,4.9);if(a.produit)write(a.produit,x,Rm-x,9.4,'normal',INK,4.4);write(a.frequence+'     Durée : '+a.duree,x,Rm-x,8,'normal',MUTE,4);y+=2;if(i<d.actes.length-1){pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(x,y,Rm,y)}y+=5});
     if(d.lieu){need(9);F('normal',6.4,MUTE);pdf.text('LIEU DES SOINS',Lm,y);y+=3.8;write(d.lieu,Lm,Rm-Lm,9.2,'normal',INK,4.3);y+=2}
     if(d.consignes){y+=1;need(10);const t0=y;write(d.consignes,Lm+4,Rm-Lm-4,8.6,'normal',[60,66,80],4.2);pdf.setFillColor(...C);pdf.rect(Lm,t0-3.4,.7,y-t0+1,'F')}}
@@ -3257,7 +3315,7 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
     write(d.texte,Lm,Rm-Lm,9.4,'normal',INK,4.5);y+=2;write('Je vous remercie de votre prise en charge. Bien confraternellement.',Lm,Rm-Lm,9.4,'normal',INK,4.5)}
   // espace libre rendu inutilisable (trait en Z) et décompte
   if(['O','INF'].includes(d.type)){const n=d.type==='O'?d.lignes.length:d.actes.length;F('normal',7.4,MUTE);need(6);pdf.text(n+(d.type==='O'?(n>1?' médicaments prescrits':' médicament prescrit'):(n>1?' actes prescrits':' acte prescrit')),Rm,y,{align:'right'});if(d.type==='O'){pdf.text('Ordonnance valable 3 mois',Lm,y)}y+=3}
-  if(FOOT-4-y>14){const z0=y+2,z1=FOOT-5;pdf.setDrawColor(196,201,212);pdf.setLineWidth(.25);pdf.line(Lm+ZW*.35,z0,Rm,z0);pdf.line(Rm,z0,Lm,z1);pdf.line(Lm,z1,Lm+ZW*.65,z1)}
+  if(['O','INF'].includes(d.type)&&FOOT-4-y>14){const z0=y+2,z1=FOOT-5;pdf.setDrawColor(196,201,212);pdf.setLineWidth(.25);pdf.line(Lm+ZW*.35,z0,Rm,z0);pdf.line(Rm,z0,Lm,z1);pdf.line(Lm,z1,Lm+ZW*.65,z1)}
   // pied de page
   const y0=FOOT;pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y0,Rm,y0);
   if(d.payload){try{const q=qrcode(0,'L');q.addData(verifLink(d),'Byte');q.make();const n=q.getModuleCount(),sz=24/n;pdf.setFillColor(...INK);for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))pdf.rect(Lm+c*sz,y0+5+r*sz,sz+.01,sz+.01,'F')}catch(e){}
@@ -3516,13 +3574,15 @@ window.exgAdd=c=>{const x=EXG[exgOpen],t=$('tcExam');t.value=(t.value?t.value+'\
 window.frStart=()=>{if(frT)return;frN=0;$('frV').textContent='0';let s=30;$('frB').textContent='30 s';frT=setInterval(()=>{s--;const b=$('frB');if(b)b.textContent=s+' s';if(s<=0){clearInterval(frT);frT=null;const fr=frN*2;exgAdd(fr+' / min'+(fr>24?' (élevée)':fr<10?' (basse)':''))}},1000)};
 window.frTap=()=>{if(!frT)return;frN++;$('frV').textContent=frN};
 // ---- aide à la décision
-function dxMatch(q){q=norm(q);if(!q)return[];return DX.filter(x=>norm(x.c+' '+x.t+' '+x.k).includes(q)).slice(0,8)}
-$('tcDx').addEventListener('input',()=>{const l=dxMatch($('tcDx').value);$('dxList').hidden=!l.length;$('dxList').innerHTML=l.map(x=>`<button type="button" onmousedown="event.preventDefault()" onclick="pickDx('${x.c}')"><code>${x.c}</code>${esc(x.t)}</button>`).join('');if(C)C.dx=null;$('aid').innerHTML=''});
+const dxCtx=()=>{const p=patOf($('tcPat').value),a=p&&p.naissance?ageY(p.naissance):99,g=$('tcEnceinte').checked;return x=>(a<15?!x.preg&&(x.ped||!DX.some(y=>y.ped&&y.c===x.c)):!x.ped)&&(!x.preg||g)};
+const dxId=x=>x.id||x.c;
+function dxMatch(q){q=norm(q);if(!q)return[];const f=dxCtx();return DX.filter(x=>f(x)&&norm(x.c+' '+x.t+' '+x.k).includes(q)).slice(0,8)}
+$('tcDx').addEventListener('input',()=>{const l=dxMatch($('tcDx').value);$('dxList').hidden=!l.length;$('dxList').innerHTML=l.map(x=>`<button type="button" onmousedown="event.preventDefault()" onclick="pickDx('${dxId(x)}')"><code>${x.c}</code>${esc(x.t)}</button>`).join('');if(C)C.dx=null;$('aid').innerHTML=''});
 $('tcDx').addEventListener('blur',()=>setTimeout(()=>$('dxList').hidden=true,150));
 const setHTML=(el,h)=>{if(el._h!==h){el.innerHTML=h;el._h=h}};
-function dxSuggest(){if(!C||C.mode!=='tele'||C.dx){setHTML($('dxSug'),'');return}const cat=$('tcCat').value;const l=DX.filter(x=>x.m===cat).slice(0,8);
-  setHTML($('dxSug'),l.length?`<div class="note" style="margin-top:8px">Diagnostics fréquents pour ce motif :</div><div class="sugg">${l.map(x=>`<button type="button" onclick="pickDx('${x.c}')">${esc(x.t)}</button>`).join('')}</div>`:'')}
-window.pickDx=c=>{const x=DX.find(d=>d.c===c);if(!x)return;C.dx=x;$('tcDx').value=x.c+' — '+x.t;$('dxList').hidden=true;setHTML($('dxSug'),'');
+function dxSuggest(){if(!C||C.mode!=='tele'||C.dx){setHTML($('dxSug'),'');return}const cat=$('tcCat').value;const f=dxCtx(),l=DX.filter(x=>f(x)&&(x.m===cat||(x.preg&&$('tcEnceinte').checked&&cat==='grossesse'))).slice(0,8);
+  setHTML($('dxSug'),l.length?`<div class="note" style="margin-top:8px">Diagnostics fréquents pour ce motif :</div><div class="sugg">${l.map(x=>`<button type="button" onclick="pickDx('${dxId(x)}')">${esc(x.t)}</button>`).join('')}</div>`:'')}
+window.pickDx=c=>{const x=DX.find(d=>dxId(d)===c);if(!x)return;C.dx=x;$('tcDx').value=x.c+' — '+x.t;$('dxList').hidden=true;setHTML($('dxSug'),'');
   const ex=x.ex.filter(e=>EX_CAT[e]);$('aid').innerHTML=`<div class="aid"><h3>Aide à la décision <code>${x.c}</code></h3>${x.warn?`<div class="warn" style="margin:8px 0">${esc(x.warn)}</div>`:''}
    ${ex.length?`<div class="note" style="font-weight:800;margin-top:8px">Examens suggérés</div><div class="sugg">${ex.map(e=>`<button type="button" onclick="addEx('${esc(e).replace(/'/g,"\\'")}',this)">+ ${esc(e)}</button>`).join('')}</div><div class="acts" style="margin-top:8px"><button class="sm" onclick="addAllEx()">Ajouter tous les examens</button></div>`:''}
    ${x.rx.length?`<div class="note" style="font-weight:800;margin-top:12px">Traitement proposé (adulte, à adapter)</div><ul class="rxl">${x.rx.map(r=>`<li><b>${esc(r[0])} ${esc(r[2])} ${esc(r[1])}</b>${esc(r[3])} — ${esc(r[4])}</li>`).join('')}</ul><div class="acts" style="margin-top:6px"><button class="p sm" onclick="addRx()">Ajouter à l'ordonnance</button></div>`:''}
@@ -3532,14 +3592,14 @@ window.pickDx=c=>{const x=DX.find(d=>d.c===c);if(!x)return;C.dx=x;$('tcDx').valu
 window.addEx=(e,b)=>{const k=EX_CAT[e];if(!k)return;exSel[k].add(e);if(b)b.disabled=true;C.tab=k;renderEx();refresh()};
 window.addAllEx=()=>{C.dx.ex.forEach(e=>{const k=EX_CAT[e];if(k)exSel[k].add(e)});document.querySelectorAll('#aid .sugg button').forEach(b=>b.disabled=true);C.tab=EX_CAT[C.dx.ex[0]]||C.tab;renderEx();refresh();toast('Examens ajoutés')};
 window.addRx=()=>{if($('rxBox').hidden){toast('Ordonnance désactivée par le tri');return}const empty=[...document.querySelectorAll('#oLines .ln')].filter(r=>!r.querySelector('.l-dci').value);empty.forEach(r=>r.remove());
-  C.dx.rx.forEach(r=>{addLine();const ln=[...document.querySelectorAll('#oLines .ln')].pop();[['.l-dci',r[0]],['.l-forme',r[1]],['.l-dos',r[2]],['.l-pos',r[3]],['.l-dur',r[4]],['.l-qte',r[5]]].forEach(([s,v])=>ln.querySelector(s).value=v)});
+  const PP=patOf($('tcPat').value),kg=$('cP').value||PP?.poids;C.dx.rx.forEach(r=>{addLine();const ln=[...document.querySelectorAll('#oLines .ln')].pop();[['.l-dci',r[0]],['.l-forme',r[1]],['.l-dos',r[2]],['.l-pos',r[3]],['.l-dur',r[4]],['.l-qte',r[5]]].forEach(([s,v])=>ln.querySelector(s).value=v);const i=pedInfo({dci:r[0],forme:r[1],dosage:r[2]},PP,kg);if(i&&i.pos&&!r[3]){ln.querySelector('.l-pos').value=i.pos;if(i.dos)ln.querySelector('.l-dos').value=i.dos;if(i.qte)ln.querySelector('.l-qte').value=i.qte}});
   refresh();$('s4').scrollIntoView({behavior:'smooth'});toast('Traitement ajouté : relisez et adaptez')};
 window.addCons=()=>{const t=$('tcCatx');t.value=(t.value?t.value+'\n':'')+C.dx.cons;refresh()};
 
 // ---- ordonnance
 const ANTIPALU=/artem|artes|lumef|amodiaq|quinin|dihydroart|piperaq|mefloq|atovaq|primaq|sulfadox/,ANTIHTA=/amlodip|nifedip|hydrochlorothiaz|enalap|captop|lisinop|ramip|perindop|losart|valsart|telmis|atenol|bisopro|propranol|furosem|indapam|methyldopa|spironol/,ANTIDIAB=/metform|glibencl|glicla|glimep|insulin|sitaglip/,INJ=/\binj|injectable|\bim\b|\biv\b|perf|ampoule|seringue|flacon/;
 const GROSS=/doxycyc|ciproflox|oflox|levoflox|fluconaz|misopro|methotrex|ibuprof|diclof|ketoprof|enalap|captop|lisinop|ramip|perindop|losart|valsart|telmis|atorvast|rosuvast|simvast|valpro|carbamaz|griseoful|albendaz|mebendaz/;
-function lineHTML(){return `<div class="ln"><div class="dl"><label>Médicament</label><input class="l-dci" placeholder="Rechercher (DCI)" autocomplete="off"><div class="dxl" hidden></div></div><div><label>Forme</label><input class="l-forme"></div><div><label>Dosage</label><input class="l-dos"></div><div><label>Posologie</label><input class="l-pos" placeholder="ex. 1 cp matin et soir"></div><div><label>Durée</label><input class="l-dur" placeholder="5 jours"></div><div><label>Qté</label><input class="l-qte"></div><button class="d" title="Retirer" onclick="this.parentElement.remove();refresh()">✕</button></div>`}
+function lineHTML(){return `<div class="ln"><div class="dl"><label>Médicament</label><input class="l-dci" placeholder="Rechercher (DCI)" autocomplete="off"><div class="dxl" hidden></div><div class="pedh"></div></div><div><label>Forme</label><input class="l-forme"></div><div><label>Dosage</label><input class="l-dos"></div><div><label>Posologie</label><input class="l-pos" placeholder="ex. 1 cp matin et soir"></div><div><label>Durée</label><input class="l-dur" placeholder="5 jours"></div><div><label>Qté</label><input class="l-qte"></div><button class="d" title="Retirer" onclick="this.parentElement.remove();refresh()">✕</button></div>`}
 window.addLine=()=>$('oLines').insertAdjacentHTML('beforeend',lineHTML());
 $('oLines').addEventListener('input',e=>{warnOk=false;const i=e.target;if(!i.classList.contains('l-dci'))return;const q=norm(i.value),box=i.nextElementSibling;
   const l=q.length<2?[]:allDrugs().filter(x=>norm(x.d).includes(q)).slice(0,10);box.hidden=!l.length;
@@ -3558,6 +3618,10 @@ function ordCheck(){const p=patOf($('tcPat').value),lines=C&&C.mode!=='ex'&&!$('
   if(p&&p.allergies){const al=norm(p.allergies).split(/[,;\/]+/).map(s=>s.trim()).filter(s=>s.length>2);
     lines.forEach(l=>{const d=norm(l.dci);if(al.some(a=>d.includes(a)||a.includes(d)))W.push(l.dci+' : allergie notée ('+p.allergies+').')});
     if(/penicil|amoxi/.test(norm(p.allergies))&&lines.some(l=>/amoxi|ampi|penicil|cloxa|oxacil/.test(norm(l.dci))))W.push('Allergie aux pénicillines et pénicilline prescrite.')}
+  const PP2=patOf($('tcPat').value),kg2=$('cP').value||PP2?.poids;
+  document.querySelectorAll('#oLines .ln').forEach((r,i)=>{const l={dci:r.querySelector('.l-dci').value,forme:r.querySelector('.l-forme').value,dosage:r.querySelector('.l-dos').value},h=r.querySelector('.pedh');if(!h)return;const I=l.dci?pedInfo(l,PP2,kg2):null;
+    setHTML(h,I?`<div class="ped ${I.warn?'w':''}"><b>Enfant${I.kg?' · '+String(I.kg).replace('.',',')+' kg':''}</b> ${esc(I.txt)}${I.pos?`<br><span>${esc(I.pos)}</span> <button type="button" class="sm" onclick="usePed(${i})">Utiliser</button>`:''}</div>`:'')});
+  if(lines.length)interactions(lines,PP2?.traitements||'').forEach(x=>W.push('Interaction : '+x));
   const seen={};lines.forEach(l=>{const k=norm(l.dci).split(' ')[0];if(seen[k])W.push(l.dci+' : prescrit deux fois.');seen[k]=1});
   if(tele)lines.forEach(l=>{const d=norm(l.dci+' '+l.forme);
     if(INJ.test(d))B.push(l.dci+' : pas d\'injectable en téléconsultation.');
@@ -3569,6 +3633,7 @@ function ordCheck(){const p=patOf($('tcPat').value),lines=C&&C.mode!=='ex'&&!$('
   lines.forEach(l=>{if(!l.posologie||!l.duree)B.push(l.dci+' : posologie et durée obligatoires.')});
   setHTML($('oChecks'),B.map(x=>`<div class="alert">${esc(x)}</div>`).join('')+W.map(x=>`<div class="warn">${esc(x)}</div>`).join(''));return{B,W}}
 
+window.usePed=i=>{const r=document.querySelectorAll('#oLines .ln')[i],PP=patOf($('tcPat').value),I=pedInfo({dci:r.querySelector('.l-dci').value,forme:r.querySelector('.l-forme').value,dosage:r.querySelector('.l-dos').value},PP,$('cP').value||PP?.poids);if(!I||!I.pos)return;r.querySelector('.l-pos').value=I.pos;if(I.dos)r.querySelector('.l-dos').value=I.dos;if(I.qte&&!r.querySelector('.l-qte').value)r.querySelector('.l-qte').value=I.qte;warnOk=false;refresh()};
 // ---- examens
 let exSel={},exX={};EXK.forEach(k=>exSel[k]=new Set());
 const exCount=()=>EXK.reduce((s,k)=>s+exSel[k].size,0);
@@ -3619,12 +3684,22 @@ window.signAll=()=>{const tele=C.mode==='tele',pid=$('tcPat').value,p=patOf(pid)
       motif:$('tcMotif').value.trim(),anamnese:$('tcAna').value.trim(),examen:$('tcExam').value.trim(),diagnostic:$('tcDx').value.trim(),cim10:C.dx?.c||'',conduite:$('tcCatx').value.trim(),suiviNote:$('tcSuiviN').value.trim(),honoraires:{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()},demandeId:C.demandeId||''};
     if(C.demandeId){const q=qOf(C.demandeId);if(q){q.statut='faite';q.consultationId=c.id}}
     const sj=$('tcSuivi').value;if(sj){const d=new Date();d.setDate(d.getDate()+(+sj));c.suiviLe=dISO(d)}db.consultations.push(c);cid=c.id}
+  const H=tele?{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()}:null;if(H&&H.montant&&H.moyen&&H.moyen!=='Gratuit')drafts.push({id:uid(),type:'REC',date:todayISO(),patientId:pid,statut:'active',montant:H.montant,moyen:H.moyen,ref:H.ref});
   signed=drafts.map(d=>{delete d.brouillon;d.numero=nextNum(TYPES[d.type].pre,d.date);d.consultationId=cid;signDoc(d);db.documents.push(d);return d});save();warnOk=false;
   $('sentT').textContent=signed.length?signed.length+' document(s) signé(s)':'Consultation enregistrée';$('sentS').textContent=patName(p)+(p.telephone?' · '+p.telephone:'');
   $('sentList').innerHTML=signed.map(d=>`<div><div class="pa"><b>${esc(T_(d).lab)} · ${esc(d.numero)}</b><div class="acts" style="margin:0">${actsHTML(d)}</div></div>${sheetHTML(d)}</div>`).join('');
   lastSum={tel:p.telephone,dx:$('tcDx').value.replace(/^[A-Z]\d{2}(\.\d)?\s*—\s*/,''),cons:$('tcCatx').value.trim(),retour:$('tcSuiviN').value.trim(),rap:$('tcSuivi').value,link:signed[0]?patientLink(signed.find(d=>d.type==='O')||signed[0]):'',nom:p.prenoms||p.nom};
   show('sent');C=null;window.scrollTo(0,0);toast(signed.length?'Signé. Envoyez au patient.':'Consultation enregistrée')};
-let lastSum=null;
+let lastSum=null,rec=null,recChunks=[];
+window.voice=async b=>{if(rec&&rec.state==='recording'){rec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+  rec=new MediaRecorder(st,mt?{mimeType:mt}:{});recChunks=[];rec.ondataavailable=e=>recChunks.push(e.data);
+  rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());b.textContent='Enregistrer une explication vocale';b.classList.remove('d');
+   const ty=rec.mimeType||'audio/webm',ext=/mp4/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm',f=new File([new Blob(recChunks,{type:ty})],'explication-traitement.'+ext,{type:ty});
+   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Explication du traitement'});return}}catch(e){}
+   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('Message vocal téléchargé : joignez-le dans WhatsApp')};
+  rec.start();b.textContent='■ Arrêter et envoyer';b.classList.add('d');toast('Enregistrement… parlez dans la langue du patient')}
+ catch(e){toast('Micro indisponible ici : ouvrez l\'outil depuis votre site (https)')}};
 window.shareAll=()=>{if(signed.length)shareDocs(signed)};
 window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours'}[s.rap]||'quelques jours')+'.','• Consultez immédiatement '+(s.retour?'si '+s.retour+', ou ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.'].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
 
@@ -3642,7 +3717,7 @@ let curP='';
 function spark(vals,label,unit,warn){const v=vals.filter(x=>x.v!==null);if(!v.length)return '';const W=260,H=56,mn=Math.min(...v.map(x=>x.v)),mx=Math.max(...v.map(x=>x.v)),r=mx-mn||1,pts=v.map((x,i)=>[v.length<2?W/2:8+i*(W-16)/(v.length-1),H-8-(x.v-mn)/r*(H-16)]);const last=v[v.length-1];
   return `<div class="li"><div><div class="s">${label}</div><div class="t" style="font-size:20px;color:${warn&&warn(last.v)?'var(--red)':'var(--ink)'}">${String(last.v).replace('.',',')} <span class="s">${unit}</span></div><div class="s">${esc(frDate(last.d))}${v.length>1?' · '+v.length+' mesures':''}</div></div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:55%"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--pri)" stroke-width="2"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--pri)"/>`).join('')}</svg></div>`}
 function renderDossier(id){curP=id;$('dossier').hidden=!id;if(!id)return;const cs=db.consultations.filter(c=>c.patientId===id).sort((a,b)=>a.date.localeCompare(b.date));
-  const ser=f=>cs.map(c=>({d:c.date,v:f(c.constantes||{})}));const sys=k=>{const m=String(k.ta||'').match(/(\d{2,3})/);return m?+m[1]:null};
+  const MS=db.mesures.filter(x=>x.patientId===id);const ser=f=>cs.map(c=>({d:c.date,v:f(c.constantes||{})})).concat(MS.map(x=>({d:x.d,v:f({ta:x.ta,glyc:x.gl,poids:x.po,temp:x.t})}))).sort((a,b)=>String(a.d).localeCompare(String(b.d)));const sys=k=>{const m=String(k.ta||'').match(/(\d{2,3})/);return m?+m[1]:null};
   const rg=db.resultats.filter(r=>r.patientId===id&&/glyc/i.test(r.examen)).map(r=>({d:r.date,v:num(r.valeur)}));
   $('vit').innerHTML=[spark(ser(sys),'TA systolique','mmHg',v=>v>=140),spark(ser(k=>num(k.glyc)).concat(rg).sort((a,b)=>String(a.d).localeCompare(b.d)),'Glycémie','g/L',v=>v>=1.26||v<.7),spark(ser(k=>num(k.poids)),'Poids','kg'),spark(ser(k=>num(k.temp)),'Température','°C',v=>v>=38)].join('')||'<p class="note">Les constantes saisies en consultation apparaîtront ici.</p>';
   const done=new Set(db.resultats.filter(r=>r.patientId===id).map(r=>r.docId+'|'+r.examen));
@@ -3686,7 +3761,8 @@ function renderPP(){const t=todayISO(),Q=db.demandes;
 function reqPatient(r){let p=db.patients.find(x=>(r.tel&&waNum(x.telephone)===waNum(r.tel))||(norm(x.nom)===norm(r.nom)&&norm(x.prenoms)===norm(r.prenoms)));
   if(!p){p={id:uid(),creeLe:todayISO()};db.patients.push(p)}
   Object.assign(p,{nom:r.nom||p.nom,prenoms:r.prenoms||p.prenoms,sexe:r.sexe||p.sexe,naissance:r.naissance||p.naissance,telephone:r.tel||p.telephone,allergies:r.allergies||p.allergies,traitements:r.traitements||p.traitements,antecedents:r.antecedents||p.antecedents});return p}
-window.importReq=()=>{const m=$('ppIn').value.match(/TCPAT1\.([A-Za-z0-9_-]+)/);if(!m){toast('Message non reconnu : collez le message complet du patient');return}
+window.importReq=()=>{const mm=$('ppIn').value.match(/TCMES1\.([A-Za-z0-9_-]+)/);if(mm){let r;try{r=JSON.parse(dec.decode(ub64(mm[1])))}catch(e){toast('Message abîmé');return}const p=reqPatient(r);let n=0;(r.m||[]).forEach(x=>{if(!db.mesures.some(y=>y.patientId===p.id&&y.d===x.d&&y.ta===x.ta&&y.gl===x.gl&&y.po===x.po)){db.mesures.push(Object.assign({patientId:p.id},x));n++}});save();$('ppIn').value='';go('pat');editPatient(p.id);toast(n+' mesure(s) ajoutée(s) au dossier de '+patName(p));return}
+  const m=$('ppIn').value.match(/TCPAT1\.([A-Za-z0-9_-]+)/);if(!m){toast('Message non reconnu : collez le message complet du patient');return}
   let r;try{r=JSON.parse(dec.decode(ub64(m[1])))}catch(e){toast('Message abîmé');return}
   const p=reqPatient(r);db.demandes.push({id:uid(),recueLe:nowLocal(),r,statut:'attente',patientId:p.id,ref:r.ref||'',salle:r.salle||''});save();$('ppIn').value='';renderPP();
   toast(r.signes?.length?'Attention : le patient signale des signes de gravité':'Demande ajoutée à la file')};
