@@ -3405,7 +3405,7 @@ function bodyHTML(d){const p=patOf(d.patientId)||{};
   if(d.type==='O')return `<ol class="meds">${d.lignes.map(l=>`<li><b>${esc(l.dci)} ${esc(l.dosage)}</b> <i>${esc(l.forme)}${l.gen&&norm(l.gen)!==norm(l.dci)?' · '+esc(l.gen):''}</i><span>${esc(l.posologie)}</span><small>Durée : ${esc(l.duree)}${l.quantite?'&ensp;|&ensp;Quantité : '+esc(l.quantite):''}</small></li>`).join('')}</ol>${d.remarques?`<p class="rem">${esc(d.remarques)}</p>`:''}`;
   if(d.type==='REC')return `<p style="font-size:15px">Reçu de ${esc(patName(p))} la somme de</p><p style="font-size:28px;font-weight:800;margin:4px 0">${esc(Number(d.montant).toLocaleString('fr-FR'))} FCFA</p><p>au titre d'une téléconsultation médicale du ${esc(frDate(d.date))}.</p><p><span class="lab">Mode de règlement</span>${esc(d.moyen)}${d.ref?' · réf. '+esc(d.ref):''}</p>`;
   if(d.type==='INF')return `<ol class="meds">${d.actes.map(a=>`<li><b>${esc(a.acte)}</b>${a.produit?`<span>${esc(a.produit)}</span>`:''}<small>${esc(a.frequence)}&ensp;|&ensp;Durée : ${esc(a.duree)}</small></li>`).join('')}</ol>${d.lieu?`<p><span class="lab">Lieu des soins</span>${esc(d.lieu)}</p>`:''}${d.consignes?`<p class="rem">${esc(d.consignes)}</p>`:''}`;
-  if(isExam(d)){return `${d.jeun?'<p class="pill">Prélèvement à jeun (8 à 12 h)</p>':''}${examGrid(d).map(([k,l])=>`<h5>${esc(k)}</h5><ul class="ex2">${l.map(([e,on])=>`<li class="${on?'on':''}">${esc(e)}</li>`).join('')}</ul>`).join('')}
+  if(isExam(d)){return `${d.jeun?'<p class="pill">Prélèvement à jeun (8 à 12 h)</p>':''}${examGrid(d).map(([k,l])=>[k,l.filter(x=>x[1])]).filter(x=>x[1].length).map(([k,l])=>`<h5>${esc(k)}</h5><ul class="ex2">${l.map(([e])=>`<li class="on">${esc(e)}</li>`).join('')}</ul>`).join('')}
    ${d.region?`<p><span class="lab">Précisions</span>${esc(d.region)}</p>`:''}${d.question?`<p><span class="lab">Question posée</span>${esc(d.question)}</p>`:''}${d.grossesse?'<p class="pill">Grossesse possible</p>':''}${d.renseignements?`<p><span class="lab">Renseignements cliniques</span>${esc(d.renseignements)}</p>`:''}`}
   return `<p class="pill">${esc(DELAIS[d.delai])}</p>${d.destinataire?`<p><span class="lab">Adressé à</span>${esc(d.destinataire)}</p>`:''}<p>Cher confrère, je vous adresse ${p.sexe==='F'?'Mme':p.sexe==='M'?'M.':''} ${esc(patName(p))}${p.naissance?', '+esc(age(p.naissance)):''}, vu(e) ce jour en téléconsultation.</p><p style="white-space:pre-wrap">${esc(d.texte)}</p><p>Je vous remercie de votre prise en charge. Bien confraternellement.</p>`}
 function sheetHTML(d){const m=db.medecin,p=patOf(d.patientId)||{},T=T_(d);
@@ -3435,18 +3435,19 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
     pdf.setFont(SF,'normal');pdf.setFontSize(13);pdf.setTextColor(...INK);pdf.text(m.cabinet||'Consultation médicale',x,14.4);if(m.slogan){F('normal',7.6,MUTE);pdf.text(m.slogan,x,19)}
     F('normal',7.8,MUTE);[m.telephone&&'Tél. '+m.telephone,m.email].filter(Boolean).forEach((t,i)=>pdf.text(t,Rm,13.6+i*4.2,{align:'right'}));
     pdf.setDrawColor(...C);pdf.setLineWidth(.6);pdf.line(Lm,25.2,Rm,25.2);pdf.setLineWidth(.15);pdf.line(Lm,26.3,Rm,26.3)};
-  const newPage=()=>{pdf.addPage();header();y=34};const need=h=>{if(y+h>FOOT-3)newPage()};
+  let LIM=FOOT-3;const newPage=()=>{pdf.addPage();header();y=34};const need=h=>{if(y+h>LIM)newPage()};
   const write=(s,x,w,sz,st,col,lh)=>{F(st,sz,col);const t=pdf.splitTextToSize(String(s),w);need(t.length*lh);pdf.text(t,x,y);y+=t.length*lh};
   header();
   pdf.setFont(SF,'normal');pdf.setFontSize(15);pdf.setTextColor(...INK);const tt=pdf.splitTextToSize(T.t,ZW-30);pdf.text(tt,Lm,36.5);y=36.5+(tt.length-1)*6;
   F('normal',7.8,MUTE);pdf.text('N° '+d.numero+'     '+frDate(d.date),Lm,y+5);
   if(d.urgent){pdf.setFillColor(176,38,28);pdf.roundedRect(Rm-19,31.5,19,5.6,2.8,2.8,'F');F('bold',7.4,[255,255,255]);pdf.text('URGENT',Rm-9.5,35.3,{align:'center'})}
+  if(land&&isExam(d)&&d.jeun){const xr=d.urgent?Rm-21:Rm;pdf.setDrawColor(...C);pdf.setLineWidth(.35);pdf.roundedRect(xr-30,31.5,30,5.6,2.8,2.8,'S');F('bold',7,C);pdf.text('À JEUN (8 À 12 H)',xr-15,35.3,{align:'center'})}
   if(d.statut==='annulee'){F('bold',10,[176,38,28]);pdf.text('DOCUMENT ANNULÉ',Rm,42,{align:'right'})}
-  y+=10;const PX=d.poids||d.allergies,PH=PX?19.5:14;pdf.setFillColor(246,247,250);pdf.roundedRect(Lm,y,Rm-Lm,PH,2,2,'F');pdf.setFillColor(...C);pdf.rect(Lm,y+3,.9,PH-6,'F');
-  if(PX){let xx=Lm+5;F('normal',7.6,MUTE);if(d.poids){pdf.text('Poids :',xx,y+16);xx+=pdf.getTextWidth('Poids : ');F('bold',7.6,INK);pdf.text(d.poids+' kg',xx,y+16);xx+=pdf.getTextWidth(d.poids+' kg')+6}if(d.allergies){F('normal',7.6,MUTE);pdf.text('Allergies :',xx,y+16);xx+=pdf.getTextWidth('Allergies : ');F('bold',7.6,[176,38,28]);pdf.text(pdf.splitTextToSize(d.allergies,Rm-xx-3)[0],xx,y+16)}}
+  y+=10;const PX=d.poids||d.allergies,PH=PX||(land&&p.naissance)?19.5:14;pdf.setFillColor(246,247,250);pdf.roundedRect(Lm,y,Rm-Lm,PH,2,2,'F');pdf.setFillColor(...C);pdf.rect(Lm,y+3,.9,PH-6,'F');
+  if(PX){let xx=Lm+5;F('normal',7.6,MUTE);if(d.poids){pdf.text('Poids :',xx,y+16);xx+=pdf.getTextWidth('Poids : ');F('bold',7.6,INK);pdf.text(d.poids+' kg',xx,y+16);xx+=pdf.getTextWidth(d.poids+' kg')+6}if(d.allergies){F('normal',7.6,MUTE);pdf.text('Allergies :',xx,y+16);xx+=pdf.getTextWidth('Allergies : ');F('bold',7.6,[176,38,28]);pdf.text(pdf.splitTextToSize(d.allergies,(land?Lm+ZW*.64:Rm)-xx-3)[0],xx,y+16)}}
   const lab=(t,x,yy)=>{F('normal',6.4,MUTE);pdf.text(t.toUpperCase(),x,yy)};const ax=Lm+ZW*.64,sx=Lm+ZW*.82;lab('Patient',Lm+5,y+5);lab('Âge',ax,y+5);lab('Sexe',sx,y+5);
-  F('bold',10.5,INK);pdf.text(pdf.splitTextToSize(patName(p),ax-Lm-8)[0],Lm+5,y+10.6);F('normal',9.6,INK);pdf.text(age(p.naissance)||'—',ax,y+10.6);pdf.text(p.sexe||'—',sx,y+10.6);
-  y+=PH+10;
+  F('bold',10.5,INK);pdf.text(pdf.splitTextToSize(patName(p),ax-Lm-8)[0],Lm+5,y+10.6);F('normal',9.6,INK);pdf.text(age(p.naissance)||'—',ax,y+10.6);if(land&&p.naissance){F('normal',7.2,MUTE);pdf.text('né(e) le '+frDate(p.naissance),ax,y+15.4)}pdf.text(p.sexe||'—',sx,y+10.6);
+  y+=PH+(land?8:10);
   if(d.type==='O'){d.lignes.forEach((l,i)=>{need(15);F('bold',9,C);pdf.text((i+1)+'.',Lm,y);const x=Lm+6;
       F('bold',10.4,INK);const n1=`${l.dci} ${l.dosage}`.trim();pdf.text(n1,x,y);{const ex=[l.forme,l.gen&&norm(l.gen)!==norm(l.dci)?l.gen:''].filter(Boolean).join(' · ');if(ex){const w=pdf.getTextWidth(n1+' ');F('normal',8.6,MUTE);pdf.text(pdf.splitTextToSize(ex,Rm-x-w)[0],x+w,y)}}y+=4.9;
       write(l.posologie,x,Rm-x,9.4,'normal',INK,4.4);write('Durée : '+l.duree+(l.quantite?'     Quantité : '+l.quantite:''),x,Rm-x,8,'normal',MUTE,4);
@@ -3456,7 +3457,27 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
   if(d.type==='INF'){d.actes.forEach((a,i)=>{need(14);F('bold',9,C);pdf.text((i+1)+'.',Lm,y);const x=Lm+6;write(a.acte,x,Rm-x,10.4,'bold',INK,4.9);if(a.produit)write(a.produit,x,Rm-x,9.4,'normal',INK,4.4);write(a.frequence+'     Durée : '+a.duree,x,Rm-x,8,'normal',MUTE,4);y+=2;if(i<d.actes.length-1){pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(x,y,Rm,y)}y+=5});
     if(d.lieu){need(9);F('normal',6.4,MUTE);pdf.text('LIEU DES SOINS',Lm,y);y+=3.8;write(d.lieu,Lm,Rm-Lm,9.2,'normal',INK,4.3);y+=2}
     if(d.consignes){y+=1;need(10);const t0=y;write(d.consignes,Lm+4,Rm-Lm-4,8.6,'normal',[60,66,80],4.2);pdf.setFillColor(...C);pdf.rect(Lm,t0-3.4,.7,y-t0+1,'F')}}
-  if(isExam(d)){if(d.jeun){need(8);F('bold',8,C);pdf.text('Prélèvement à jeun (8 à 12 h)',Lm,y);y+=6}
+  if(isExam(d)&&land){const LW=ZW*.58,RX=Lm+LW+8,RW=Rm-RX,top=y-4,Y0=H-41,tint=C.map(v=>Math.round(v+(255-v)*.93));LIM=H-8.5;
+    pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(RX-4,top-2,RX-4,H-12);
+    let ry=top;const rl=(t,col)=>{F('bold',6.8,col||C);pdf.text(t.toUpperCase(),RX,ry);ry+=3.9};
+    {F('normal',9.6,INK);let L=pdf.splitTextToSize(d.renseignements||'',RW-8);const maxL=Math.max(1,Math.floor((Y0-4-11-ry)/4.4));if(L.length>maxL){L=L.slice(0,maxL);L[maxL-1]=L[maxL-1].replace(/.{0,2}$/,'…')}
+     const bh=Math.max(19,11+L.length*4.4);pdf.setFillColor(...tint);pdf.roundedRect(RX,ry,RW,bh,2,2,'F');pdf.setFillColor(...C);pdf.rect(RX,ry+2.5,.9,bh-5,'F');
+     F('bold',6.8,C);pdf.text('RENSEIGNEMENTS CLINIQUES',RX+4.5,ry+5.4);
+     if(d.renseignements){F('normal',9.6,INK);pdf.text(L,RX+4.5,ry+10.6)}else{pdf.setDrawColor(190,196,208);pdf.setLineDashPattern([.6,.8],0);pdf.line(RX+4.5,ry+11.5,Rm-4,ry+11.5);pdf.line(RX+4.5,ry+16,Rm-4,ry+16);pdf.setLineDashPattern([],0)}
+     ry+=bh+5}
+    y=top;F('bold',6.8,C);pdf.text('EXAMENS DEMANDÉS',Lm,y);F('normal',6.8,MUTE);pdf.text(d.examens.length+' coché'+(d.examens.length>1?'s':''),Lm+LW-1,y,{align:'right'});y+=6.5;
+
+    const GL=24,IX=Lm+GL,IW=LW-GL-1,cw=IW/2;
+    for(const [k,full] of examGrid(d)){const list=full.filter(x=>x[1]).map(x=>x[0]);if(!list.length)continue;
+      F('bold',6.6,MUTE);const gl=pdf.splitTextToSize(k.toUpperCase(),GL-3);F('bold',9.2,INK);const rows=[];for(let i=0;i<list.length;i+=2)rows.push([list[i],list[i+1]].filter(Boolean).map(e=>pdf.splitTextToSize(e,cw-6)));
+      const rh=rows.map(r=>Math.max(...r.map(t=>t.length))*3.9+1),h=Math.max(gl.length*3.4,rh.reduce((a,b)=>a+b,0))+2;need(h);
+      pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y-3.6,Lm+LW-1,y-3.6);F('bold',6.6,MUTE);pdf.text(gl,Lm,y);
+      let yy=y;rows.forEach((r,ri)=>{r.forEach((t,j)=>{const x=IX+j*cw;pdf.setFillColor(...C);pdf.roundedRect(x,yy-3,3.2,3.2,.5,.5,'F');pdf.setDrawColor(255,255,255);pdf.setLineWidth(.45);pdf.line(x+.7,yy-1.4,x+1.4,yy-.7);pdf.line(x+1.4,yy-.7,x+2.6,yy-2.3);F('bold',9.2,INK);pdf.text(t,x+5,yy)});yy+=rh[ri]});
+      y+=h+1}
+    const lk=(k,v,col)=>{if(!v)return;need(9);F('bold',6.8,MUTE);pdf.text(k.toUpperCase(),Lm,y);y+=3.9;F('normal',9,col||INK);const t=pdf.splitTextToSize(String(v),LW-2);need(t.length*4.2);pdf.text(t,Lm,y);y+=t.length*4.2+2.4};
+    y+=1;lk('Question posée',d.question);lk('Précisions',d.region);if(d.grossesse)lk('Attention','Grossesse possible',[176,38,28]);
+    if(pdf.getNumberOfPages()===1&&y<H-24){const lab=!['IMG','EXP'].includes(d.type);pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,H-22.5,Lm+LW-1,H-22.5);F('bold',6.2,MUTE);pdf.text(lab?'À REMPLIR PAR LE LABORATOIRE':'À REMPLIR PAR LE SERVICE',Lm,H-18.8);F('normal',8,MUTE);pdf.text(lab?'Prélevé le ....../....../.......... à ......h......    Par ..............................':'Réalisé le ....../....../..........    Par ..............................',Lm,H-14)}}
+  else if(isExam(d)){if(d.jeun){need(8);F('bold',8,C);pdf.text('Prélèvement à jeun (8 à 12 h)',Lm,y);y+=6}
     const NC=land?3:2,cw=ZW/NC;
     for(const [k,list] of examGrid(d)){need(12);F('bold',7.2,C);pdf.text(k.toUpperCase(),Lm,y);pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y+1.6,Rm,y+1.6);y+=6;
       for(let i=0;i<list.length;i+=NC){let hmax=1;[...Array(NC).keys()].forEach(j=>{const it=list[i+j];if(!it)return;const [e,on]=it,x=Lm+j*cw;
@@ -3482,7 +3503,14 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
   if(m.cachet){try{if(gr)pdf.addImage(m.cachet,'PNG',Rm-48,y0+(land?16:19),48,land?17.6:19.2);else pdf.addImage(m.cachet,'PNG',Rm-56,y0+7,30,30)}catch(e){}}
   pdf.setDrawColor(...HAIR);pdf.line(0,H-6.5,W,H-6.5);F('normal',6.6,MUTE);pdf.text('Document établi en téléconsultation  ·  '+d.numero,W/2,H-3,{align:'center'});
   };
-  const NP=pdf.getNumberOfPages();pdf.setPage(NP);footer();
+  const footLand=()=>{const RX=Lm+ZW*.58+8,y0=H-41;
+    if(d.payload){try{const q=qrcode(0,'L');q.addData(verifLink(d),'Byte');q.make();const n=q.getModuleCount(),sz=18/n;pdf.setFillColor(...INK);for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))pdf.rect(RX+c*sz,y0+4+r*sz,sz+.01,sz+.01,'F')}catch(e){}
+      F('normal',6.2,MUTE);pdf.text('Scanner pour vérifier',RX,y0+26);F('bold',7,INK);pdf.text(d.code,RX,y0+29.4)}
+    pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(RX,y0,Rm,y0);F('normal',6.2,MUTE);pdf.text('SIGNATURE ET CACHET DU MÉDECIN',Rm,y0+4,{align:'right'});
+    const gr=m.cachetForme==='griffe';if(m.signature){try{pdf.addImage(m.signature,'PNG',Rm-34,gr?y0+4.5:y0+9,34,10.9)}catch(e){}}
+    if(m.cachet){try{if(gr)pdf.addImage(m.cachet,'PNG',Rm-42,y0+14,42,15.4);else pdf.addImage(m.cachet,'PNG',Rm-46,y0+5,26,26)}catch(e){}}
+    pdf.setDrawColor(...HAIR);pdf.line(0,H-6.5,W,H-6.5);F('normal',6.6,MUTE);pdf.text('Document établi en téléconsultation  ·  '+d.numero,W/2,H-3,{align:'center'})};
+  const NP=pdf.getNumberOfPages();if(land&&isExam(d)){pdf.setPage(1);footLand();for(let i=2;i<=NP;i++){pdf.setPage(i);pdf.setDrawColor(...HAIR);pdf.line(0,H-6.5,W,H-6.5);F('normal',6.6,MUTE);pdf.text('Document établi en téléconsultation  ·  '+d.numero,W/2,H-3,{align:'center'})}}else{pdf.setPage(NP);footer()}
   const np=pdf.getNumberOfPages();if(np>1)for(let i=1;i<=np;i++){pdf.setPage(i);F('normal',6.6,MUTE);pdf.text(i+'/'+np,Rm,H-9.5,{align:'right'})}
   return pdf}
 const docName=d=>d.numero+'.pdf';
