@@ -119,6 +119,7 @@ main{padding:30px max(3vw,18px) 70px;max-width:1260px;width:100%}
    <button onclick="go('pp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>Rendez-vous</b><span>Demandes des patients</span></button>
   </div></div>
  <div id="setup"></div>
+ <button class="pastebar" onclick="pasteReq()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 13h6M9 17h4"/></svg><span><b>Coller une demande reçue sur WhatsApp</b><small>Copiez le message du patient, puis touchez ici</small></span></button>
  <div class="kpi" id="kpi"></div>
  <div class="grid2"><div class="card"><h2 style="margin-bottom:4px">Patients à rappeler</h2><div id="hRap"></div></div><div class="card"><h2 style="margin-bottom:4px">Derniers documents</h2><div id="hDocs"></div></div></div>
 </section>
@@ -188,36 +189,36 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
   </div></div>
   <div class="card sec" id="s2"><h2><i>2</i>Appel et sécurité<span class="st" id="st_s2"></span></h2><div class="sum" id="sum_s2"></div><div class="sb">
    <h3 class="sub">Début d'appel <span>à vérifier dans la première minute</span></h3>
-   <label class="ck"><input type="checkbox" id="tcId"> Identité vérifiée : nom et date de naissance redits par le patient</label>
+   <div id="g_open"><label class="ck"><input type="checkbox" id="tcId"> Identité vérifiée : nom et date de naissance redits par le patient</label>
    <label class="ck"><input type="checkbox" id="tcConsent"> Consentement obtenu</label>
    <label for="tcLieu">Où se trouve le patient maintenant ?</label><input id="tcLieu" placeholder="Ville, quartier, maison ou lieu de travail">
    <p class="note" style="margin:4px 0 0">Pour l'envoyer vers les urgences les plus proches si besoin.</p>
-   <div class="row"><div><label for="tcRap">Numéro si ça coupe</label><input id="tcRap" inputmode="tel"></div><div><label for="tcPres">Personne présente</label><input id="tcPres" placeholder="ex. sa sœur, seul"></div></div>
+   <div class="row"><div><label for="tcRap">Numéro si ça coupe</label><input id="tcRap" inputmode="tel"></div><div><label for="tcPres">Personne présente</label><input id="tcPres" placeholder="ex. sa sœur, seul"></div></div></div>
    <div class="acts"><button class="p" id="callBtn" onclick="callStart()">Démarrer l'appel</button></div>
    <h3 class="sub">Motif et signes de gravité</h3>
-   <label class="ck"><input type="checkbox" id="tcConnu"> Patient déjà examiné par moi en présentiel</label>
+   <div id="g_motif"><label class="ck"><input type="checkbox" id="tcConnu"> Patient déjà examiné par moi en présentiel</label>
    <label class="ck"><input type="checkbox" id="tcEnceinte"> Grossesse en cours ou possible</label>
    <label for="tcCat">Motif principal</label><select id="tcCat"></select><div id="catQ"></div>
-   <details class="more" open><summary>Signes de gravité</summary><div id="flags"></div></details>
+   <details class="more" open><summary>Signes de gravité</summary><div id="flags"></div></details></div>
    <h3 class="sub">Localisation <span>zones indiquées par le patient, modifiables</span></h3><div id="body3d"></div>
    <h3 class="sub">Constantes <span>laisser vide si non mesurée</span></h3>
-   <div class="vitals"><div><label for="cT">T° (°C)</label><input id="cT" inputmode="decimal"></div><div><label for="cTA">TA</label><input id="cTA" placeholder="130/80"></div><div><label for="cFC">Pouls</label><input id="cFC" inputmode="numeric"></div><div><label for="cSp">SpO₂ %</label><input id="cSp" inputmode="numeric"></div><div><label for="cG">Glycémie g/L</label><input id="cG" inputmode="decimal"></div><div><label for="cP">Poids kg</label><input id="cP" inputmode="decimal"></div></div>
+   <div id="g_vit"><div class="vitals"><div><label for="cT">T° (°C)</label><input id="cT" inputmode="decimal"></div><div><label for="cTA">TA</label><input id="cTA" placeholder="130/80"></div><div><label for="cFC">Pouls</label><input id="cFC" inputmode="numeric"></div><div><label for="cSp">SpO₂ %</label><input id="cSp" inputmode="numeric"></div><div><label for="cG">Glycémie g/L</label><input id="cG" inputmode="decimal"></div><div><label for="cP">Poids kg</label><input id="cP" inputmode="decimal"></div></div>
    <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTdr"> TDR ou goutte épaisse positif (résultat vu)</label>
-   <label>Douleur (le patient choisit un visage)</label><div class="eva" id="evaBox"></div><input type="hidden" id="cEva">
+   <label>Douleur (le patient choisit un visage)</label><div class="eva" id="evaBox"></div><input type="hidden" id="cEva"></div>
   </div>
   </div>
   <div class="card sec" id="s3"><h2><i>3</i>Consultation et diagnostic<span class="st" id="st_s3"></span></h2><div class="sum" id="sum_s3"></div><div class="sb">
    <div id="tplBox"></div>
    <label for="tcMotif">Motif</label><input id="tcMotif">
    <label for="tcAna">Histoire de la maladie</label><textarea id="tcAna"></textarea>
-   <label for="tcExam">Examen à distance</label><div id="exg"></div><textarea id="tcExam" style="min-height:70px" placeholder="Les constatations de l'examen guidé s'ajoutent ici"></textarea>
+   <div id="g_exam"><label for="tcExam">Examen à distance</label><div id="exg"></div><textarea id="tcExam" style="min-height:70px" placeholder="Les constatations de l'examen guidé s'ajoutent ici"></textarea></div>
    <label>Photos reçues</label><div class="phs" id="phBox"></div><input type="file" id="phIn" accept="image/*" multiple hidden>
-   <label for="tcDx">Diagnostic</label><div class="dxs"><input id="tcDx" placeholder="Tapez un diagnostic ou un code CIM-10" autocomplete="off"><div class="dxl" id="dxList" hidden></div></div>
+   <div id="g_end"><label for="tcDx">Diagnostic</label><div class="dxs"><input id="tcDx" placeholder="Tapez un diagnostic ou un code CIM-10" autocomplete="off"><div class="dxl" id="dxList" hidden></div></div>
    <div id="dxSug"></div><div id="aid"></div>
    <label for="tcCatx">Conseils au patient</label><textarea id="tcCatx" style="min-height:60px"></textarea>
    <div class="row"><div><label for="tcSuivi">Rappeler le patient</label><select id="tcSuivi"><option value="">Pas de rappel</option><option value="1">Dans 24 h</option><option value="2">Dans 48 h</option><option value="3">Dans 72 h</option><option value="7">Dans 7 jours</option><option value="15">Dans 15 jours</option><option value="30">Dans 30 jours</option></select></div></div>
    <label for="tcSuiviN">Revenez si…</label><div class="chips" id="retSug"></div><textarea id="tcSuiviN" style="min-height:56px" placeholder="Signes qui doivent faire revenir ou aller aux urgences"></textarea>
-   <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTeach"> Le patient a redit son traitement avec ses mots, correctement</label>
+   <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTeach"> Le patient a redit son traitement avec ses mots, correctement</label></div>
   </div></div>
   <div class="card sec" id="s4"><h2><i id="s4n">4</i>Prescription<span class="st" id="st_s4"></span></h2><div class="sum" id="sum_s4"></div><div class="sb">
    <div id="rxGate"></div>
@@ -283,7 +284,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 <section class="view" id="v-pp">
  <div class="head"><div><h1>Rendez-vous</h1><p>Les demandes de vos patients, à confirmer puis à consulter.</p></div><button onclick="copyPortal()">Lien de mon espace patient</button></div>
  <div class="grid2"><div>
-  <div class="card"><h2>Ajouter une demande</h2><p class="note" style="margin:4px 0 0">Le plus simple : touchez le lien en bas du message WhatsApp du patient, la demande arrive ici toute seule. Sinon, collez le message complet ci-dessous.</p><textarea id="ppIn" style="min-height:110px;font-size:14px;margin-top:10px"></textarea><div class="acts"><button class="p" onclick="importReq()">Ajouter à la file</button></div></div>
+  <div class="card"><h2>Ajouter une demande</h2><button class="p" style="width:100%;min-height:54px;margin-top:8px" onclick="pasteReq()">Coller la demande reçue sur WhatsApp</button><p class="note" style="margin:8px 0 0">Copiez d'abord le message du patient dans WhatsApp (appui long, Copier), puis touchez ce bouton. Si votre téléphone refuse, collez-le ci-dessous.</p><textarea id="ppIn" style="min-height:110px;font-size:14px;margin-top:10px"></textarea><div class="acts"><button class="p" onclick="importReq()">Ajouter à la file</button></div></div>
   <div class="card"><h2>Demandes à traiter</h2><div id="qList"></div></div>
  </div><div>
   <div class="card"><h2>Agenda</h2><div id="agenda"></div></div>
@@ -447,6 +448,23 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
  #v-cons .cb-q{width:40px;padding:0;display:grid;place-items:center}#v-cons .cb-q span{display:none}#v-cons .cb-q::before{content:"✕";font-size:16px}
  #v-cons .cb-tags span.a{font-size:12px;padding:2px 8px}
 }
+
+.pastebar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 16px;padding:14px 18px;border-radius:16px;border:1.5px dashed var(--pri);background:var(--pri2);color:var(--ink);min-height:64px}
+.pastebar svg{width:28px;height:28px;flex:none;color:var(--pri)}.pastebar b{display:block;font-size:16px}.pastebar small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.pastebar:hover{background:#e3eafb}
+#callv .cv-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+#callv .cv-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:56px;font-size:12px;font-weight:800;border-radius:12px}
+#callv .cv-tabs button i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pri2);color:var(--pri);font-size:12px}
+#callv .cv-tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}#callv .cv-tabs button.on i{background:#fff;color:var(--pri)}
+#callv .cv-tabs button.done:not(.on) i{background:var(--ok);color:#fff}
+#callv .cv-h3{margin:0 0 4px;font-family:LBask,Georgia,serif;font-weight:400;font-size:20px}
+#callv .cv-next{display:flex;justify-content:flex-end;margin-top:14px}#callv .cv-next button{min-height:48px;font-weight:800}
+#callv #cvVer:empty{display:none}#callv #cvVer .verdict{margin:0}
+#callv .cv-msg{display:grid;gap:8px}#callv .cv-msg button{text-align:left;min-height:48px;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center}
+#callv .cv-msg button svg{flex:none;width:18px;height:18px;color:#12704a}
+#callv .vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#callv .vitals>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
+#callv .vitals label{margin:0 0 4px;font-size:12px}#callv .vitals input{font-size:16px;font-weight:800}
+#callv #flags{display:grid;grid-template-columns:1fr}
 </style>
 <div id="callv" hidden role="dialog" aria-label="Appel en cours">
  <div class="cv-h">
@@ -455,9 +473,16 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
   <div class="cv-b"><a id="cvWa" href="#" target="_blank" rel="noopener">Rappeler WhatsApp</a><a id="cvTel" href="#" class="o">Appel normal</a></div>
  </div>
  <div class="cv-body">
-  <div class="card"><label for="cvNotes" style="margin-top:0"><b style="font-size:17px">Notes rapides</b></label><textarea id="cvNotes" style="min-height:120px" placeholder="Ce que dit le patient, en vrac"></textarea><p class="note" style="margin:6px 0 0">Rangées ensuite dans « Histoire de la maladie ».</p></div>
-  <div class="card"><b style="font-size:17px">Douleur</b><p class="note" style="margin:2px 0 8px">Montrez les visages au patient, il choisit.</p><div class="eva" id="cvEva"></div></div>
-  <div class="card"><b style="font-size:17px">Photos reçues</b><p class="note" style="margin:2px 0 8px">Enregistrez la photo depuis WhatsApp, puis touchez « Joindre ».</p><div class="phs" id="cvPh"></div></div>
+  <div id="cvVer"></div>
+  <nav class="cv-tabs" id="cvTabs"><button data-t="0" class="on"><i>1</i>Ouverture</button><button data-t="1"><i>2</i>Questions</button><button data-t="3"><i>3</i>Mesures</button><button data-t="2"><i>4</i>Examen</button><button data-t="4"><i>5</i>Conclusion</button></nav>
+  <div class="card cv-pane" data-p="0"><h3 class="cv-h3">Ouverture de l'appel</h3><p class="note">Présentez-vous, vérifiez l'identité et notez où se trouve le patient.</p><div class="cv-slot" data-g="g_open"></div><div class="cv-next"><button data-go="1">Questions ›</button></div></div>
+  <div class="card cv-pane" data-p="1" hidden><h3 class="cv-h3">Motif, questions et signes de gravité</h3><p class="note">Choisissez le motif : les questions à poser s'affichent. Cochez ce qui est présent.</p><div class="cv-slot" data-g="g_motif"></div><div class="cv-next"><button data-go="3">Mesures ›</button></div></div>
+  <div class="card cv-pane" data-p="3" hidden><h3 class="cv-h3">Constantes et douleur</h3><p class="note">Ce que le patient a mesuré lui-même ou sur place. Laissez vide si non mesuré.</p><div class="cv-slot" data-g="g_vit"></div><div class="cv-next"><button data-go="2">Examen ›</button></div></div>
+  <div class="card cv-pane" data-p="2" hidden><h3 class="cv-h3">Examen à distance</h3><p class="note">Touchez un examen : la consigne à donner au patient s'affiche, puis notez ce que vous voyez.</p><div class="cv-slot" data-g="g_exam"></div>
+   <b style="display:block;margin-top:14px">Photos reçues</b><p class="note" style="margin:2px 0 8px">Enregistrez la photo depuis WhatsApp, puis touchez « Joindre ».</p><div class="phs" id="cvPh"></div><div class="cv-next"><button data-go="4">Conclusion ›</button></div></div>
+  <div class="card cv-pane" data-p="4" hidden><h3 class="cv-h3">Conclusion avec le patient</h3><p class="note">Diagnostic, conseils, signes qui doivent le faire revenir, puis faites-lui redire le traitement.</p><div class="cv-slot" data-g="g_end"></div></div>
+  <div class="card"><label for="cvNotes" style="margin-top:0"><b style="font-size:17px">Notes rapides</b></label><textarea id="cvNotes" style="min-height:90px" placeholder="Ce que dit le patient, en vrac"></textarea><p class="note" style="margin:6px 0 0">Rangées ensuite dans « Histoire de la maladie ».</p></div>
+  <div class="card"><b style="font-size:17px">Messages au patient</b><p class="note" style="margin:2px 0 8px">Envoyés par WhatsApp pendant l'appel : le patient les lit sans raccrocher.</p><div class="cv-msg" id="cvMsg"></div><div class="eva" id="cvEva" hidden></div></div>
   <button class="p" style="width:100%;min-height:56px;font-size:17px" onclick="callEnd()">Terminer l'appel et compléter</button>
   <p class="note" style="text-align:center">Examen, diagnostic et ordonnance se font après, au calme.</p>
  </div>
@@ -4154,6 +4179,31 @@ $('steps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)retu
 {const _cf2=clearForm;clearForm=function(){_cf2();document.querySelectorAll('#v-cons .sec.closed').forEach(x=>x.classList.remove('closed'))}}
 {const _tk=tick;tick=function(){_tk();updateBand()}}
 {const _ce=window.callEnd;window.callEnd=()=>{_ce();updateBand()}}
+
+// ---- guide d'appel : les blocs du formulaire passent dans l'écran d'appel le temps de l'appel
+const CV_G=['g_open','g_motif','g_vit','g_exam','g_end'],cvHome={};
+function cvMount(){CV_G.forEach(g=>{const el=$(g);if(!el||cvHome[g])return;const ph=document.createComment(g);el.parentNode.insertBefore(ph,el);cvHome[g]=ph;document.querySelector('#callv .cv-slot[data-g="'+g+'"]').appendChild(el)})}
+function cvUnmount(){CV_G.forEach(g=>{const el=$(g),ph=cvHome[g];if(el&&ph){ph.parentNode.insertBefore(el,ph);ph.remove()}delete cvHome[g]})}
+function cvTab(t){document.querySelectorAll('#callv .cv-pane').forEach(p=>p.hidden=p.dataset.p!==String(t));document.querySelectorAll('#cvTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===String(t)));$('callv').scrollTop=0}
+function cvState(){if($('callv').hidden)return;const done={0:$('tcId').checked&&$('tcConsent').checked&&!!$('tcLieu').value.trim(),1:!!$('tcCat').value,3:['cT','cTA','cFC','cSp','cG','cP'].some(i=>$(i)&&$(i).value.trim())||$('cEva').value!=='',2:!!(C&&C.exgDone&&Object.keys(C.exgDone).length)||!!$('tcExam').value.trim(),4:!!$('tcDx').value.trim()};
+  document.querySelectorAll('#cvTabs button').forEach(b=>b.classList.toggle('done',!!done[b.dataset.t]));
+  const v=$('verdict');$('cvVer').innerHTML='';if(v&&v.textContent.trim()&&$('tcCat').value){const c=v.cloneNode(true);c.removeAttribute('id');$('cvVer').appendChild(c)}}
+$('cvTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cvTab(b.dataset.t)});
+$('callv').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)cvTab(b.dataset.go)});
+const CV_MSG=[['Mettez-vous face à une fenêtre ou une lampe, s\'il vous plaît, pour que je vous voie bien.'],['Pouvez-vous m\'envoyer une photo de la zone qui vous gêne : de près, puis de plus loin, à la lumière du jour ?'],['Envoyez-moi une photo de vos boîtes de médicaments ou de votre ordonnance actuelle.'],['Envoyez-moi une photo de vos résultats d\'examens, posés à plat, toute la page lisible.'],['Si vous avez un thermomètre ou un tensiomètre, prenez la mesure maintenant et écrivez-moi le chiffre.'],['La connexion est mauvaise : je vous rappelle tout de suite en appel normal.'],['Restez disponible, je vous rappelle dans 5 minutes.']];
+function cvMsgs(){const p=patOf($('tcPat').value),n=waNum($('tcRap').value.trim()||(p&&p.telephone)||'');
+  $('cvMsg').innerHTML=CV_MSG.map((m,i)=>`<button type="button" onclick="cvSend(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>${esc(m[0])}</button>`).join('');cvSend.n=n}
+window.cvSend=i=>{window.open('https://wa.me/'+(cvSend.n||'')+'?text='+encodeURIComponent(CV_MSG[i][0]),'_blank')};
+{const _cs=window.callStart;window.callStart=()=>{_cs();if($('callv').hidden)return;cvMount();cvMsgs();cvTab(0);cvState()}}
+{const _ce3=window.callEnd;window.callEnd=()=>{cvUnmount();_ce3()}}
+{const _cc=window.cancelConsult;window.cancelConsult=()=>{if(!$('callv').hidden&&!(C&&db.brouillon&&!cancelConsult.ok)){cvUnmount()}_cc()}}
+{const _rf3=refresh;refresh=function(){_rf3();cvState()}}
+$('callv').addEventListener('input',e=>{if(e.target.closest('.cv-slot'))refresh();else cvState()});$('callv').addEventListener('change',e=>{if(e.target.id==='tcCat')renderCatQ();refresh();dirty()});
+// ---- coller une demande reçue sur WhatsApp en un geste
+window.pasteReq=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+  go('pp');if(t&&/(TCPAT1\.|TCMES1\.|[#&][dm]=)[A-Za-z0-9_-]+/.test(t)){$('ppIn').value=t;importReq();return}
+  setTimeout(()=>{$('ppIn').focus();$('ppIn').scrollIntoView({behavior:'smooth',block:'center'})},200);
+  toast(t?'Le presse-papiers ne contient pas une demande : copiez le message entier du patient':'Collez le message du patient dans le cadre (appui long, Coller)')};
 // ================= démarrage =================
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
