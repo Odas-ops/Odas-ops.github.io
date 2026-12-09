@@ -166,10 +166,15 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .prev{display:grid;gap:22px}.prev .pa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <section class="view" id="v-cons">
- <div class="head"><div><h1 id="cTitle">Téléconsultation</h1><p id="cSub"></p><span id="saveSt" class="savest" hidden></span></div><button onclick="cancelConsult()">Quitter</button></div>
- <nav class="steps" id="steps"></nav>
- <div id="edit" class="cons"><div>
-  <div class="card sec" id="s1"><h2><i>1</i>Patient</h2>
+ <div class="cband" id="cBand">
+  <div class="cb-top">
+   <div class="cb-id"><span class="cb-k" id="cTitle">Téléconsultation</span><div class="cb-n" id="cbName">Nouveau patient</div><div class="cb-m" id="cbMeta">Choisissez ou ajoutez le patient</div><div class="cb-tags" id="cbTags"></div><p id="cSub" hidden></p></div>
+   <div class="cb-act"><span id="saveSt" class="savest" hidden></span><button class="cb-call" id="cbCall" onclick="callStart()" hidden></button><button class="cb-q" onclick="cancelConsult()" aria-label="Quitter la consultation"><span>Quitter</span></button></div>
+  </div>
+  <nav class="steps" id="steps"></nav>
+ </div>
+ <div id="edit" class="cons"><div class="cbar" id="cBar"><div id="cbNote"></div><button class="p" onclick="toPreview()">Aperçu des documents</button></div><div>
+  <div class="card sec" id="s1"><h2><i>1</i>Patient<span class="st" id="st_s1"></span></h2><div class="sum" id="sum_s1"></div><div class="sb">
    <input type="hidden" id="tcPat">
    <div id="patPick"><input id="pq" placeholder="Rechercher par nom ou téléphone" autocomplete="off"><div class="pick" id="pRes"></div>
     <details class="more" id="pNewBox"><summary>Nouveau patient</summary>
@@ -180,26 +185,28 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <div id="patChosen"></div><div id="brief"></div>
    <div id="modeBox"><label>Moyen</label><div class="seg" id="modeSeg"></div><input type="hidden" id="tcMode" value="Vidéo WhatsApp">
     <div class="acts" style="margin-top:8px"><button class="sm" onclick="sendRoom()">Envoyer un lien vidéo par WhatsApp</button></div><div id="roomBox" class="note" style="margin-top:6px"></div></div>
-  </div>
-  <div class="card sec" id="s2"><h2><i>2</i>Début d'appel et sécurité</h2>
-   <p class="note" style="margin:0 0 4px">À vérifier dans la première minute de l'appel.</p>
+  </div></div>
+  <div class="card sec" id="s2"><h2><i>2</i>Appel et sécurité<span class="st" id="st_s2"></span></h2><div class="sum" id="sum_s2"></div><div class="sb">
+   <h3 class="sub">Début d'appel <span>à vérifier dans la première minute</span></h3>
    <label class="ck"><input type="checkbox" id="tcId"> Identité vérifiée : nom et date de naissance redits par le patient</label>
    <label class="ck"><input type="checkbox" id="tcConsent"> Consentement obtenu</label>
    <label for="tcLieu">Où se trouve le patient maintenant ?</label><input id="tcLieu" placeholder="Ville, quartier, maison ou lieu de travail">
    <p class="note" style="margin:4px 0 0">Pour l'envoyer vers les urgences les plus proches si besoin.</p>
    <div class="row"><div><label for="tcRap">Numéro si ça coupe</label><input id="tcRap" inputmode="tel"></div><div><label for="tcPres">Personne présente</label><input id="tcPres" placeholder="ex. sa sœur, seul"></div></div>
    <div class="acts"><button class="p" id="callBtn" onclick="callStart()">Démarrer l'appel</button></div>
+   <h3 class="sub">Motif et signes de gravité</h3>
    <label class="ck"><input type="checkbox" id="tcConnu"> Patient déjà examiné par moi en présentiel</label>
    <label class="ck"><input type="checkbox" id="tcEnceinte"> Grossesse en cours ou possible</label>
    <label for="tcCat">Motif principal</label><select id="tcCat"></select><div id="catQ"></div>
    <details class="more" open><summary>Signes de gravité</summary><div id="flags"></div></details>
-   <label>Zones indiquées par le patient (modifiables)</label><div id="body3d"></div>
-   <label>Constantes mesurées (vide si non mesurée)</label>
-   <div class="row"><div><label for="cT">T° (°C)</label><input id="cT" inputmode="decimal"></div><div><label for="cTA">TA</label><input id="cTA" placeholder="130/80"></div><div><label for="cFC">Pouls</label><input id="cFC" inputmode="numeric"></div><div><label for="cSp">SpO₂ %</label><input id="cSp" inputmode="numeric"></div><div><label for="cG">Glycémie g/L</label><input id="cG" inputmode="decimal"></div><div><label for="cP">Poids kg</label><input id="cP" inputmode="decimal"></div></div>
+   <h3 class="sub">Localisation <span>zones indiquées par le patient, modifiables</span></h3><div id="body3d"></div>
+   <h3 class="sub">Constantes <span>laisser vide si non mesurée</span></h3>
+   <div class="vitals"><div><label for="cT">T° (°C)</label><input id="cT" inputmode="decimal"></div><div><label for="cTA">TA</label><input id="cTA" placeholder="130/80"></div><div><label for="cFC">Pouls</label><input id="cFC" inputmode="numeric"></div><div><label for="cSp">SpO₂ %</label><input id="cSp" inputmode="numeric"></div><div><label for="cG">Glycémie g/L</label><input id="cG" inputmode="decimal"></div><div><label for="cP">Poids kg</label><input id="cP" inputmode="decimal"></div></div>
    <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTdr"> TDR ou goutte épaisse positif (résultat vu)</label>
    <label>Douleur (le patient choisit un visage)</label><div class="eva" id="evaBox"></div><input type="hidden" id="cEva">
   </div>
-  <div class="card sec" id="s3"><h2><i>3</i>Consultation et diagnostic</h2>
+  </div>
+  <div class="card sec" id="s3"><h2><i>3</i>Consultation et diagnostic<span class="st" id="st_s3"></span></h2><div class="sum" id="sum_s3"></div><div class="sb">
    <div id="tplBox"></div>
    <label for="tcMotif">Motif</label><input id="tcMotif">
    <label for="tcAna">Histoire de la maladie</label><textarea id="tcAna"></textarea>
@@ -211,8 +218,8 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <div class="row"><div><label for="tcSuivi">Rappeler le patient</label><select id="tcSuivi"><option value="">Pas de rappel</option><option value="1">Dans 24 h</option><option value="2">Dans 48 h</option><option value="3">Dans 72 h</option><option value="7">Dans 7 jours</option><option value="15">Dans 15 jours</option><option value="30">Dans 30 jours</option></select></div></div>
    <label for="tcSuiviN">Revenez si…</label><div class="chips" id="retSug"></div><textarea id="tcSuiviN" style="min-height:56px" placeholder="Signes qui doivent faire revenir ou aller aux urgences"></textarea>
    <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTeach"> Le patient a redit son traitement avec ses mots, correctement</label>
-  </div>
-  <div class="card sec" id="s4"><h2><i id="s4n">4</i>Prescription</h2>
+  </div></div>
+  <div class="card sec" id="s4"><h2><i id="s4n">4</i>Prescription<span class="st" id="st_s4"></span></h2><div class="sum" id="sum_s4"></div><div class="sb">
    <div id="rxGate"></div>
    <div id="rxBox"><h3 style="margin-top:10px">Ordonnance</h3><div id="lastRx"></div><div id="oLines"></div>
     <div class="acts" style="margin-top:10px"><button class="sm" onclick="addLine()">+ Médicament</button></div>
@@ -227,7 +234,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <div id="oriBox" hidden><h3 style="margin-top:22px;color:var(--red)">Lettre d'orientation</h3>
     <div class="row"><div><label for="lUrg">Délai</label><select id="lUrg"><option value="U">Urgence : immédiatement</option><option value="24">Dans les 24 h</option><option value="72">Dans les 72 h</option></select></div><div><label for="lDest">Adressé à</label><input id="lDest" placeholder="Urgences, confrère, centre de santé"></div></div>
     <label class="ck"><input type="checkbox" id="lMake" checked> Établir la lettre d'orientation</label></div>
-  </div>
+  </div></div>
  </div><div class="sticky">
   <div class="card" id="vCard" style="padding:16px"><div id="verdict"></div></div>
   <div class="card" style="padding:16px" id="feeCard"><h3>Honoraires</h3><div class="row"><div><label for="fM">Montant (FCFA)</label><input id="fM" inputmode="numeric"></div><div><label for="fMoy">Règlement</label><select id="fMoy"><option value="">Non payé</option><option>Flooz</option><option>T-Money</option><option>Espèces</option><option>Gratuit</option></select></div></div><input id="fRef" placeholder="Référence de transaction" style="margin-top:8px"><div id="feeNote"></div></div>
@@ -358,6 +365,88 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .sh .strip{text-align:center;font-size:9.5px;color:#8a909d;border-top:1px solid #eceef3;padding:6px 0 10px}
 @media(max-width:520px){.sh .sgz.gr .stp{width:118px;top:30px}.sh{font-size:11px}.sh .ex2{grid-template-columns:1fr}.sh .sgz{width:130px;height:66px}.sh .stp{height:66px}.sh .sgi{width:90px;top:16px}}
 @media print{body>*:not(#print){display:none!important}#print{display:block!important}.sh{box-shadow:none;max-width:none}@page{size:A5;margin:0}}
+
+/* ===== Consultation : refonte premium ===== */
+#v-cons .cband{position:sticky;top:0;z-index:12;margin:-30px calc(-1*max(3vw,18px)) 18px;padding:16px max(3vw,18px) 12px;background:linear-gradient(180deg,#0a1a36,#0f2552);color:#fff;box-shadow:0 10px 30px rgba(10,26,54,.18)}
+#v-cons .cb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#v-cons .cb-k{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9fb3dd}
+#v-cons .cb-n{font-family:LBask,Georgia,serif;font-size:24px;line-height:1.2;margin-top:2px}
+#v-cons .cb-m{color:#c3cfe6;font-size:14px;margin-top:2px}
+#v-cons .cb-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#v-cons .cb-tags:empty{display:none}
+#v-cons .cb-tags span{font-size:13px;font-weight:700;border-radius:8px;padding:3px 10px;background:rgba(255,255,255,.12)}
+#v-cons .cb-tags .a{background:#c2353f;color:#fff}
+#v-cons .cb-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#v-cons .cb-act .savest{margin:0;background:rgba(18,112,74,.35);color:#c9f0db}
+#v-cons .cb-call{background:#12704a;border-color:#12704a;color:#fff;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:800;font-variant-numeric:tabular-nums}
+#v-cons .cb-call.live{background:#c2353f;border-color:#c2353f}
+#v-cons .cb-q{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);min-height:44px;border-radius:12px}
+#v-cons .cb-q:hover{background:rgba(255,255,255,.1)}
+#v-cons .steps{position:static;background:none;padding:0;margin:14px 0 0;gap:8px}
+#v-cons .steps a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#c3cfe6}
+#v-cons .steps a i{background:rgba(255,255,255,.16);color:#fff}
+#v-cons .steps a.done{color:#fff}#v-cons .steps a.done i{background:#2fa36b}
+#v-cons .steps a:hover{background:rgba(255,255,255,.14)}
+#v-cons .sticky{top:190px}
+#v-cons .sec{padding:0;overflow:hidden;border-radius:18px}
+#v-cons .sec>h2{margin:0;padding:18px 22px;font-family:LBask,Georgia,serif;font-weight:400;font-size:21px;cursor:pointer;user-select:none;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+#v-cons .sec>h2 i{font-family:Manrope,system-ui,sans-serif;font-weight:800;width:30px;height:30px;border-radius:50%;font-size:14px}
+#v-cons .sec>h2::after{content:"";margin-left:8px;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+#v-cons .sec.closed>h2::after{transform:rotate(-45deg)}
+#v-cons .sec>h2 .st{margin-left:auto;font-family:Manrope,system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 10px;background:var(--bg);color:var(--mute)}
+#v-cons .sec>h2 .st.ok{background:var(--ok2);color:var(--ok)}#v-cons .sec>h2 .st.warn{background:var(--org2);color:var(--org)}#v-cons .sec>h2 .st.bad{background:var(--red2);color:var(--red)}
+#v-cons .sec .sum{display:none;padding:12px 22px 16px;color:var(--mute);font-size:14px}
+#v-cons .sec.closed .sum{display:block}#v-cons .sec.closed .sb{display:none}#v-cons .sec.closed>h2{border-bottom:0}
+#v-cons .sec .sb{padding:6px 22px 22px}
+#v-cons .sub{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 4px;padding-top:18px;border-top:1px dashed var(--line);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+#v-cons .sb>.sub:first-child{margin-top:8px;padding-top:0;border-top:0}
+#v-cons .sub span{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute)}
+#v-cons #flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 16px}
+#v-cons .vitals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#v-cons .vitals>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px 10px}
+#v-cons .vitals label{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--mute)}
+#v-cons .vitals input{background:#fff;font-size:18px;font-weight:800;padding:8px 10px;min-height:44px;font-variant-numeric:tabular-nums}
+#v-cons .vitals>div:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri2)}
+#v-cons #body3d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+#v-cons #body3d .b3{height:320px}#v-cons #body3d .b3chips{margin:0;align-content:flex-start}
+#v-cons .chosen{background:var(--bg);border:1px solid var(--line)}
+#v-cons .brief{background:#fff}
+#v-cons .cbar{display:none}
+@media(max-width:1080px){#v-cons .sticky{position:static}#v-cons .vitals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:880px){
+ #v-cons .cband{margin:-20px -14px 14px;padding:12px 14px 10px}
+ #v-cons .cb-n{font-size:20px}#v-cons .cb-top{flex-direction:column;gap:10px}#v-cons .cb-act{justify-content:flex-start}
+ #v-cons .sec>h2{padding:15px 16px;font-size:19px}#v-cons .sec .sb{padding:4px 16px 18px}#v-cons .sec .sum{padding:10px 16px 14px}
+ #v-cons #body3d{grid-template-columns:1fr}
+ #v-cons .cbar{display:flex;position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:19;gap:10px;align-items:center;padding:10px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,26,54,.08)}
+ #v-cons .cbar #cbNote{flex:1;font-size:13px;color:var(--mute);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #v-cons .cbar button{flex:none;min-height:48px;padding:10px 16px;width:auto}
+ #v-cons #edit{padding-bottom:80px}
+}
+@media(max-width:520px){#v-cons .vitals{grid-template-columns:repeat(2,minmax(0,1fr))}#v-cons .steps a{padding:8px 6px}}
+
+#v-cons .chosen .note,#v-cons .chosen>div>div[style]{display:none}#v-cons .chosen{padding:10px 14px}
+#v-cons .acts:has(#callBtn){display:none}
+@media(max-width:880px){
+ #v-cons .cb-top{flex-direction:row;align-items:center}#v-cons .cb-k,#v-cons .cb-m{display:none}
+ #v-cons .cb-tags{margin-top:4px}#v-cons .cb-tags span:not(.a){display:none}
+ #v-cons .cb-act .savest{display:none!important}#v-cons .cb-call,#v-cons .cb-q{min-height:40px;padding:6px 12px;font-size:13px}
+ #v-cons .steps{margin-top:10px}
+}
+
+#v-cons .vitals input{font-size:16px;padding:8px;min-width:0}
+#v-cons .sec>h2 .st{white-space:nowrap}
+#v-cons .cb-id{flex:1;min-width:0}
+#v-cons .tpl>div{min-width:0}#v-cons .tpl button{flex:none}
+@media(max-width:880px){
+ #v-cons .cb-n{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #v-cons .cb-act{flex-wrap:nowrap;flex:none}
+ #v-cons .tpl{flex-wrap:wrap}
+}
+
+@media(max-width:880px){
+ #v-cons .cb-q{width:40px;padding:0;display:grid;place-items:center}#v-cons .cb-q span{display:none}#v-cons .cb-q::before{content:"✕";font-size:16px}
+ #v-cons .cb-tags span.a{font-size:12px;padding:2px 8px}
+}
 </style>
 <div id="callv" hidden role="dialog" aria-label="Appel en cours">
  <div class="cv-h">
@@ -4010,6 +4099,27 @@ function draftPrompt(){const s=db.brouillon;if(!s)return;const p=patOf(s.pid);if
 window.cancelConsult=()=>{if(C&&db.brouillon&&!cancelConsult.ok){cancelConsult.ok=1;toast('Touchez encore « Quitter » pour abandonner cette consultation. Sinon, elle reste enregistrée.');setTimeout(()=>{cancelConsult.ok=0},5000);return}
   cancelConsult.ok=0;clearInterval(callT);$('callv').hidden=true;document.body.style.overflow='';delete db.brouillon;save();C=null;go('home')};
 
+
+// ---- bandeau patient, état des sections, sections repliables
+function updateBand(){if(!C)return;const p=patOf($('tcPat').value),tele=C.mode==='tele';
+  $('cbName').textContent=p?patName(p):'Nouveau patient';$('cbMeta').textContent=p?[p.sexe,age(p.naissance),p.telephone].filter(Boolean).join(' · ')||'—':'Choisissez ou ajoutez le patient';
+  $('cbTags').innerHTML=p?[p.allergies&&`<span class="a">Allergie : ${esc(p.allergies)}</span>`,p.antecedents&&`<span>${esc(p.antecedents.length>40?p.antecedents.slice(0,40)+'…':p.antecedents)}</span>`,p.traitements&&`<span>Traitement : ${esc(p.traitements.length>36?p.traitements.slice(0,36)+'…':p.traitements)}</span>`].filter(Boolean).join(''):'';
+  const b=$('cbCall');b.hidden=!(tele&&p);const live=C.call&&C.call.t0;b.classList.toggle('live',!!live);const sm=innerWidth<880;b.textContent=live?(sm?'':'En appel · ')+mmss(callSecs()):C.call?(sm?'Reprendre ':'Reprendre l\'appel · ')+mmss(callSecs()):sm?'Appel':'Démarrer l\'appel';
+  $('cbNote').textContent=$('finishNote').textContent}
+{const _st=steps;steps=function(){_st();if(!C)return;const t=tri(),tele=C.mode==='tele',p=patOf($('tcPat').value),n=readLines().length,e=exCount(),a=readActs().length;
+  const set=(id,cls,txt,sum)=>{const el=$('st_'+id);if(el){el.className='st'+(cls?' '+cls:'');el.textContent=txt}const sm=$('sum_'+id);if(sm)sm.textContent=sum||''};
+  set('s1',p?'ok':'',p?'Fait':'À faire',p?patName(p)+(tele?' · '+String($('tcMode').value).replace(' (Jitsi Meet)',''):''):'Aucun patient choisi');
+  if(tele){const cat=$('tcCat').value,ok=$('tcId').checked&&$('tcConsent').checked&&!!cat;
+    set('s2',t.urgence?'bad':t.niveau>=2?'warn':ok?'ok':'',t.urgence?'Urgence':t.niveau>=2?'À examiner':ok?'Fait':'À faire',[cat&&CATS[cat]?.t,$('tcLieu').value.trim(),$('cTA').value&&'TA '+$('cTA').value,$('cT').value&&$('cT').value+' °C'].filter(Boolean).join(' · ')||'Identité, consentement et motif à renseigner');
+    const dx=$('tcDx').value.trim();set('s3',dx?'ok':'',dx?'Fait':'À faire',dx||$('tcMotif').value.trim()||'Diagnostic à poser')}
+  const tot=n+e+a;set('s4',tot?'ok':'',tot?tot+' élément'+(tot>1?'s':''):'Vide',$('finishNote').textContent)}}
+document.querySelectorAll('#v-cons .sec>h2').forEach(h=>h.addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;h.parentElement.classList.toggle('closed')}));
+$('steps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const t=$(a.getAttribute('href').slice(1));if(t)t.classList.remove('closed')},true);
+{const _tp=window.toPreview;window.toPreview=()=>{document.querySelectorAll('#v-cons .sec.closed').forEach(x=>x.classList.remove('closed'));_tp()}}
+{const _rf2=refresh;refresh=function(){_rf2();updateBand()}}
+{const _cf2=clearForm;clearForm=function(){_cf2();document.querySelectorAll('#v-cons .sec.closed').forEach(x=>x.classList.remove('closed'))}}
+{const _tk=tick;tick=function(){_tk();updateBand()}}
+{const _ce=window.callEnd;window.callEnd=()=>{_ce();updateBand()}}
 // ================= démarrage =================
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
