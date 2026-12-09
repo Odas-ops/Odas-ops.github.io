@@ -105,7 +105,7 @@ function carnet(){$('hc').textContent=K.titre||'Espace patient';$('ht').textCont
     s.forEach(x=>x.sent=1);sv();window.open('https://wa.me/'+(K.tel||'')+'?text='+encodeURIComponent(txt),'_blank')}}
 function home(){$('hc').textContent='Espace patient';$('ht').textContent=K.titre||'Téléconsultation médicale';
   const d=myDocs();
-  out.innerHTML=`<div class="card">${K.sous?`<p style="margin:0 0 6px;font-weight:700">${esc(K.sous)}</p>`:''}${K.message?`<p class="note" style="margin:0 0 10px">${esc(K.message)}</p>`:''}
+  out.innerHTML=`${apGet()?`<div class="card ap-cur"><div><b>Ma téléconsultation en cours</b><span>Demande envoyée à ${new Date(apGet().at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span></div><button class="p" onclick="location.hash='appel'">Ouvrir</button></div>`:''}<div class="card">${K.sous?`<p style="margin:0 0 6px;font-weight:700">${esc(K.sous)}</p>`:''}${K.message?`<p class="note" style="margin:0 0 10px">${esc(K.message)}</p>`:''}
    <div class="info">${K.horaires?`<div><span>Horaires</span><b>${esc(K.horaires)}</b></div>`:''}${K.tarif?`<div><span>Consultation</span><b>${esc(Number(K.tarif).toLocaleString('fr-FR'))} FCFA</b></div>`:''}${(K.paiements||[]).length?`<div><span>Paiement</span><b>${esc(K.paiements.map(p=>p.op).join(' · '))}</b></div>`:''}</div>
    ${K.tel?'<button class="p" onclick="location.hash=\'demande\'">Demander une consultation</button>':'<p class="warn">Cet espace est en cours de configuration.</p>'}</div>
    <div class="card"><h2>Quand consulter à distance ?</h2><div class="two"><div class="yes"><b>Oui</b><ul><li>Fièvre, rhume, toux légère</li><li>Peau, urines, diarrhée simple</li><li>Suivi tension, diabète</li><li>Renouvellement, résultats</li></ul></div><div class="no"><b>Urgences</b><ul><li>Douleur dans la poitrine</li><li>Difficulté à respirer</li><li>Perte de connaissance</li><li>Saignement important</li></ul></div></div></div>
@@ -152,22 +152,51 @@ function form(D){const tel=String(D.t||K.tel||'').replace(/\D/g,'');$('hc').text
     const mes=[r.temp&&'T '+r.temp+' °C',r.ta&&'TA '+r.ta,r.spo2&&'SpO2 '+r.spo2+' %',r.poids&&r.poids+' kg'].filter(Boolean).join(' · ');
     const txt=['*Demande de téléconsultation*','§',[(r.nom||'').toUpperCase()+' '+r.prenoms,r.sexe,age].filter(Boolean).join(' · '),'*Motif :* '+r.motif,r.desc&&'« '+r.desc+' »',r.signes.length&&'⚠ *Signes de gravité :* '+r.signes.join(', '),r.enceinte&&'Enceinte',mes&&'*Mesures :* '+mes,r.allergies&&'*Allergies :* '+r.allergies,r.traitements&&'*Traitement en cours :* '+r.traitements,'*Appel :* '+(mo==='tel'?'téléphone':mo==='wa'?'WhatsApp':'vidéo, sur ce lien : '+room),r.ref&&'*Paiement :* réf. '+r.ref,'§','Pour le médecin, ajout au dossier :',new URL('../medecin/#d='+packReq(r,mo,rid),location.href).href].filter(x=>typeof x==='string'&&x).map(x=>x==='§'?'':x).join('\n');
     window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(txt),'_blank');
-    $('f1').hidden=true;$('f2').hidden=false;window.scrollTo(0,0);
-    $('f2').innerHTML=`<div class="card"><h2>1. Message envoyé ?</h2><p class="note" style="margin-top:0">WhatsApp s'est ouvert avec votre demande : touchez « Envoyer ». Le lien en bas du message est pour le médecin : vous n'avez pas à l'ouvrir. Si WhatsApp ne s'est pas ouvert : <a href="https://wa.me/${tel}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">ouvrir WhatsApp</a>.</p></div>
-     <div class="card"><h2>2. Lancez l'appel</h2>${mo==='tel'?`<a class="big" href="tel:+${tel}">Appeler le médecin</a>`:mo==='wa'?`<a class="big" href="https://wa.me/${tel}" target="_blank" rel="noopener">Ouvrir la conversation WhatsApp</a><p class="note">Puis touchez l'icône caméra ou téléphone en haut de la conversation.</p>`:`<a class="big" href="${room}" target="_blank" rel="noopener">Rejoindre la vidéo</a><p class="note">Le médecin vous rejoint sur ce lien.</p>`}
-     <p class="note">Si le médecin est occupé, il vous rappellera dès que possible${K.horaires?' ('+esc(K.horaires)+')':''}.</p></div>
-     <div class="card"><h2>3. Pendant l'appel</h2><ul class="tick"><li>Restez dans un endroit calme et bien éclairé.</li><li>Le médecin peut vous demander de montrer la gorge, la peau, de compter votre respiration ou d'appuyer sur votre ventre : suivez ses consignes.</li><li>Gardez de quoi noter ses conseils.</li></ul>
-      <label class="photo"><input type="file" id="ph" accept="image/*" capture="environment" hidden><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;margin-right:8px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Prendre une photo et l'envoyer au médecin</span></label>
-      <p class="note">Pour une bonne photo : lumière du jour, de près puis de plus loin, sans flash sur la peau. Pour des résultats : à plat, toute la page lisible.</p><div id="phr"></div></div>
-     <div class="card"><h2>4. Après l'appel</h2><p class="note" style="margin:0">Vous recevrez vos documents sur WhatsApp. Ouvrez le lien : votre traitement y est expliqué, jour par jour. Revenez vers le médecin si vous n'allez pas mieux.</p></div>
-     <p style="text-align:center"><a href="#">← Mon espace patient</a></p>`;
-    $('f2').querySelector('.prog')?.remove();$('f2').insertAdjacentHTML('afterbegin','<div class="prog"><span>1 · Préparer</span><span>2 · Me présenter</span><span class="on">3 · Appeler</span></div>');
-    $('ph').onchange=async e=>{const f=[...e.target.files];if(!f.length)return;try{if(navigator.canShare&&navigator.canShare({files:f})){await navigator.share({files:f,text:'Photo pour le médecin — '+r.nom+' '+r.prenoms});$('phr').innerHTML='<p class="okb">Photo envoyée.</p>';return}}catch(x){}
-      $('phr').innerHTML='<p class="warn">Votre téléphone ne permet pas l\'envoi direct depuis cette page. Ouvrez la conversation WhatsApp avec le médecin, touchez le trombone puis « Galerie » et choisissez la photo.</p><a class="big" href="https://wa.me/'+tel+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a>'}}}
+    apSet({at:Date.now(),tel,mo,room,txt,p:r.prenoms,nom:r.nom+' '+r.prenoms,ptel:r.tel,enfant:!!age&&parseInt(age)<15,ck:{}});if(location.hash==='#appel')route();else location.hash='appel'}}
+// ---- écran « Ma téléconsultation » : avant, pendant et après l'appel (gardé sur le téléphone 24 h)
+const AP_KEY='appel';
+function apGet(){try{const s=JSON.parse(localStorage.getItem(AP_KEY)||'null');return s&&Date.now()-s.at<864e5?s:null}catch(e){return null}}
+function apSet(s){try{localStorage.setItem(AP_KEY,JSON.stringify(s))}catch(e){}}
+const SV=(d,w)=>`<svg width="${w||22}" height="${w||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const AP_IC={ok:'<path d="M5 12l5 5 9-10"/>',vid:'<path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',
+ gorge:'<path d="M5 9a7 7 0 0 1 14 0c0 5-3 9-7 9s-7-4-7-9z"/><path d="M9 12q3 3 6 0"/>',peau:'<path d="M7 21V8a2 2 0 0 1 4 0v5M11 12V5a2 2 0 0 1 4 0v8M15 13V7a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6H11a4 4 0 0 1-4-4"/>',souffle:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',ventre:'<circle cx="12" cy="13" r="7"/><path d="M12 13h.01M9 6l3 3 3-3"/>',marche:'<circle cx="13" cy="4" r="2"/><path d="M11 21l2-6 3 3v3M8 12l3-4 3 2 3 1M13 15l-2-3"/>',
+ lum:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',calme:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M6 10v4M9 10v4M12 10v4"/>',med:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V6h8v3M12 12v5M9.5 14.5h5"/>',enf:'<circle cx="9" cy="7" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 21a6 6 0 0 1 12 0M14 21a4 4 0 0 1 7 0"/>'};
+function callView(){const S=apGet();if(!S){home();return}const tel=S.tel,mo=S.mo,ck=S.ck||{};
+  $('hc').textContent=S.p?'Bonjour '+S.p:(K.titre||'Téléconsultation');$('ht').textContent='Ma téléconsultation';
+  const sent=new Date(S.at),hh=sent.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const call=mo==='tel'?`<a class="big" href="tel:+${tel}">${SV(AP_IC.tel,22)}Appeler le médecin</a>`:mo==='vid'?`<a class="big" href="${esc(S.room)}" target="_blank" rel="noopener">${SV(AP_IC.vid,22)}Rejoindre la vidéo</a>`:`<a class="big" href="https://wa.me/${tel}" target="_blank" rel="noopener">${SV(AP_IC.vid,22)}Ouvrir WhatsApp pour l'appel</a>`;
+  const how=mo==='wa'?`<div class="wa-how" aria-hidden="true"><div class="wa-bar"><span class="wa-back">‹</span><span class="wa-av">Dr</span><span class="wa-nm">Votre médecin<small>en ligne</small></span><span class="wa-ic hl">${SV(AP_IC.vid,20)}</span><span class="wa-ic">${SV(AP_IC.tel,18)}</span></div><div class="wa-tip">Touchez la caméra pour l'appel vidéo</div></div><p class="note" style="margin:8px 0 0">Dans la conversation avec le médecin, en haut à droite. Pas de vidéo possible ? Le téléphone à côté suffit.</p>`:mo==='vid'?'<p class="note" style="margin:8px 0 0">Le lien s\'ouvre dans votre navigateur, sans rien installer. Autorisez la caméra et le micro.</p>':'';
+  const PREP=[['lum','Face à une fenêtre ou une lampe'],['calme','Un endroit calme, où parler librement'],['bat','Téléphone chargé, bon réseau'],['med','Vos médicaments, carnets et résultats à portée de main']].concat(S.enfant?[['enf','L\'enfant est avec vous']]:[]),nOk=PREP.filter(x=>ck[x[0]]).length;
+  const ASK=[['gorge','Montrer la gorge','avec la lampe d\'un autre téléphone'],['peau','Montrer la peau ou la plaie','de près, puis de plus loin'],['souffle','Laisser compter la respiration','torse visible, sans parler'],['ventre','Appuyer sur le ventre','et dire où ça fait mal'],['marche','Faire quelques pas','devant la caméra']];
+  out.innerHTML=`
+  <div class="card ap-st"><ol class="ap-tr">
+   <li class="done"><i>${SV(AP_IC.ok,16)}</i><div><b>Demande envoyée</b><span>à ${esc(hh)} par WhatsApp · <a href="https://wa.me/${tel}?text=${encodeURIComponent(S.txt||'')}" target="_blank" rel="noopener">pas envoyée ? la renvoyer</a></span></div></li>
+   <li class="now"><i>2</i><div><b>Le médecin vous répond</b><span>Il confirme l'heure sur WhatsApp${K.horaires?' ('+esc(K.horaires)+')':''}. Gardez votre téléphone près de vous.</span></div></li>
+   <li><i>3</i><div><b>${mo==='tel'?'Appel':'Appel vidéo'}</b><span>${mo==='tel'?'Au téléphone.':mo==='vid'?'Sur le lien vidéo.':'Sur WhatsApp.'}</span></div></li>
+   <li><i>4</i><div><b>Vos documents</b><span>Ordonnance et examens arrivent sur WhatsApp et s'ouvrent ici.</span></div></li></ol></div>
+  <div class="card"><h2>Lancer l'appel</h2>${call}${how}</div>
+  <div class="card"><div class="ap-h"><h2>Prêt pour l'appel ?</h2><span class="ap-n">${nOk} / ${PREP.length}</span></div>
+   <div class="ap-ck">${PREP.map(([k,t])=>`<button type="button" class="${ck[k]?'on':''}" data-ck="${k}" aria-pressed="${ck[k]?'true':'false'}">${SV(AP_IC[k],22)}<span>${esc(t)}</span><em>${ck[k]?SV(AP_IC.ok,16):''}</em></button>`).join('')}</div></div>
+  <div class="card"><h2>Pendant l'appel</h2><p class="note" style="margin-top:0">Le médecin ne peut pas vous toucher : il peut vous demander de</p>
+   <div class="ap-ask">${ASK.map(([k,t,s])=>`<div><i>${SV(AP_IC[k],22)}</i><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+   <label class="photo" style="margin-top:14px"><input type="file" id="ph" accept="image/*" capture="environment" hidden><span>${SV('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',20)}&nbsp; Prendre une photo pour le médecin</span></label>
+   <p class="note">Lumière du jour, de près puis de plus loin, sans flash sur la peau. Pour des résultats : à plat, toute la page lisible.</p><div id="phr"></div></div>
+  <div class="card"><h2>Si l'appel coupe</h2><p style="margin:0 0 10px">Restez où vous êtes : le médecin vous rappelle au <b>${esc(S.ptel||'numéro donné')}</b>. Sans nouvelles après 5 minutes :</p>
+   <a class="big" style="background:var(--pri)" href="${mo==='tel'?'tel:+'+tel:'https://wa.me/'+tel}" ${mo==='tel'?'':'target="_blank" rel="noopener"'}>${SV(mo==='tel'?AP_IC.tel:AP_IC.msg,20)}Rappeler le médecin</a></div>
+  <div class="alert">Si ça s'aggrave maintenant (douleur dans la poitrine, difficulté à respirer, malaise) : allez aux urgences, sans attendre l'appel.</div>
+  <div class="card"><h2>Après l'appel</h2><p class="note" style="margin:0 0 12px">Vos documents arrivent sur WhatsApp. Ouvrez le lien : votre traitement y est expliqué jour par jour, et il reste dans « Mon espace patient ».</p>
+   <button type="button" id="apEnd">J'ai terminé ma téléconsultation</button></div>
+  <p style="text-align:center"><a href="#">← Mon espace patient</a></p>`;
+  out.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const s=apGet();if(!s)return;s.ck=s.ck||{};s.ck[b.dataset.ck]=!s.ck[b.dataset.ck];apSet(s);const y=window.scrollY;callView();window.scrollTo(0,y)});
+  $('apEnd').onclick=()=>{try{localStorage.removeItem(AP_KEY)}catch(e){}location.hash=''};
+  $('ph').onchange=async e=>{const f=[...e.target.files];if(!f.length)return;try{if(navigator.canShare&&navigator.canShare({files:f})){await navigator.share({files:f,text:'Photo pour le médecin — '+(S.nom||'')});$('phr').innerHTML='<p class="okb">Photo envoyée.</p>';return}}catch(x){}
+    $('phr').innerHTML='<p class="warn">Votre téléphone ne permet pas l\'envoi direct depuis cette page. Ouvrez la conversation WhatsApp avec le médecin, touchez le trombone puis « Galerie » et choisissez la photo.</p><a class="big" href="https://wa.me/'+tel+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a>'}}
+
 function route(){const h=location.hash.slice(1);window.scrollTo(0,0);
   if(h.startsWith('c=')||h.startsWith('i=')){let D={};try{D=JSON.parse(dec.decode(ub64(h.slice(2))))}catch(e){}form(D)}
   else if(h==='demande')form({});
   else if(h==='carnet')carnet();
+  else if(h==='appel')callView();
   else if(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(h))docv(h);
   else home()}
 function docv(h){const m=h.match(/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);

@@ -177,7 +177,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
      <label for="qAll">Allergies</label><input id="qAll">
      <div class="acts"><button class="p" onclick="quickPatient()">Ajouter</button></div></details></div>
    <div id="patChosen"></div><div id="brief"></div>
-   <div id="modeBox"><label>Moyen</label><div class="seg" id="modeSeg"></div><input type="hidden" id="tcMode" value="Vidéo (Jitsi Meet)">
+   <div id="modeBox"><label>Moyen</label><div class="seg" id="modeSeg"></div><input type="hidden" id="tcMode" value="Vidéo WhatsApp">
     <div class="acts" style="margin-top:8px"><button class="sm" onclick="sendRoom()">Envoyer un lien vidéo par WhatsApp</button></div><div id="roomBox" class="note" style="margin-top:6px"></div></div>
   </div>
   <div class="card sec" id="s2"><h2><i>2</i>Début d'appel et sécurité</h2>
@@ -3574,7 +3574,7 @@ function triage(){
 
 // ================= consultation =================
 let C=null,drafts=[],signed=[],body3d=null;
-const MODES=['Vidéo (Jitsi Meet)','Vidéo WhatsApp','Appel téléphonique','Messagerie'];
+const MODES=['Vidéo WhatsApp','Appel téléphonique','Vidéo (Jitsi Meet)','Messagerie'];
 $('modeSeg').innerHTML=MODES.map(m=>`<button type="button" data-v="${esc(m)}">${esc(m.replace(' (Jitsi Meet)',''))}</button>`).join('');
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tcMode').value=b.dataset.v;segSet('modeSeg',b.dataset.v);refresh()});
 function show(part){$('edit').hidden=part!=='edit';$('preview').hidden=part!=='preview';$('sent').hidden=part!=='sent';$('steps').hidden=part!=='edit'}
