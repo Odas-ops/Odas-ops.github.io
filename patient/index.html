@@ -9,11 +9,33 @@
 <title>Mon espace patient</title>
 <link rel="preload" href="../fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/baskerville-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../ui.css">
+<style>
+#vz{position:fixed;inset:0;z-index:50;background:#05080f;color:#fff;display:flex;flex-direction:column}
+#vz video{display:block}#vzR{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05080f}
+#vzL{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:28vw;max-width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.4);background:#1a2236;z-index:2}
+#vzL.mir{transform:scaleX(-1)}
+.vz-h{position:relative;z-index:1;padding:calc(14px + env(safe-area-inset-top)) 16px 30px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+.vz-h b{display:block;font-size:17px}.vz-h span{font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+.vz-st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 38%,#1d2b4f,#05080f)}
+.vz-st[hidden]{display:none}.vz-st p{margin:0;font-size:17px;line-height:1.45;max-width:340px}
+.vz-st .sp{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;animation:vzs 1s linear infinite}@keyframes vzs{to{transform:rotate(360deg)}}
+.vz-st a,.vz-st button{min-height:52px;border-radius:14px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;text-decoration:none;border:0;background:#fff;color:#0a1a36;cursor:pointer}
+.vz-tip{position:absolute;left:12px;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;background:rgba(0,0,0,.6);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;text-align:center}
+.vz-tip[hidden]{display:none}
+.vz-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;gap:14px;padding:16px 12px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.vz-bar button{width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;padding:0;position:relative}
+.vz-bar button svg{width:26px;height:26px}.vz-bar button.off,.vz-bar button.on{background:#fff;color:#0a1a36}.vz-bar button.end{background:#d92d20;width:66px}
+.vz-bar button small{position:absolute;top:100%;margin-top:4px;font-size:11px;font-weight:700;white-space:nowrap;left:50%;transform:translateX(-50%)}
+.vz-bar button[hidden]{display:none}
+.vjoin .ck2{display:grid;gap:10px;margin:12px 0}.vjoin .ck2 div{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.vjoin .ck2 i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#edf1fd;color:#1d3a9e;font-style:normal;font-weight:800}
+</style>
 </head>
 <body>
 <header><small id="hc">Espace patient</small><h1 id="ht">Chargement…</h1></header>
 <main id="out"></main>
 <script src="../verif/registre.js"></script>
+<script src="../peerjs.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"></script>
 <script>
@@ -202,7 +224,72 @@ function callView(){const S=apGet();if(!S){home();return}const tel=S.tel,mo=S.mo
   $('ph').onchange=async e=>{const f=[...e.target.files];if(!f.length)return;try{if(navigator.canShare&&navigator.canShare({files:f})){await navigator.share({files:f,text:'Photo pour le médecin — '+(S.nom||'')});$('phr').innerHTML='<p class="okb">Photo envoyée.</p>';return}}catch(x){}
     $('phr').innerHTML='<p class="warn">Votre téléphone ne permet pas l\'envoi direct depuis cette page. Ouvrez la conversation WhatsApp avec le médecin, touchez le trombone puis « Galerie » et choisissez la photo.</p><a class="big" href="https://wa.me/'+tel+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a>'}}
 
+// ================= vidéo avec le médecin =================
+const VZ={peer:null,call:null,loc:null,face:'user',t0:0,ti:0,retry:0,tries:0,torch:false,lock:null,ended:false};
+const VZI={mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',micOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>',
+ flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9v2h-2M10 17v-2h2"/></svg>',
+ torch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5H9zM9 8l1 13h4l1-13M12 12v2"/></svg>',
+ end:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-3.3 0-6.3.9-8.6 2.6-.6.4-.7 1.2-.3 1.8l1.4 2c.4.5 1.1.7 1.7.4l2.3-1.1c.5-.2.8-.7.8-1.2v-1.6c1.7-.5 3.7-.5 5.4 0v1.6c0 .5.3 1 .8 1.2l2.3 1.1c.6.3 1.3.1 1.7-.4l1.4-2c.4-.6.3-1.4-.3-1.8C18.3 9.9 15.3 9 12 9z"/></svg>'};
+const vzTel=()=>String(K.tel||'').replace(/\D/g,'').replace(/^(?!228)(\d{8})$/,'228$1');
+function visio(room){$('hc').textContent=K.titre||'Espace patient';$('ht').textContent='Vidéo avec votre médecin';
+  const ok=!!(navigator.mediaDevices&&window.RTCPeerConnection);
+  out.innerHTML=`<div class="card vjoin"><h2>Votre médecin vous attend en vidéo</h2><p class="note" style="margin-top:0">La vidéo s'ouvre dans cette page : rien à installer, aucun compte. Elle n'est pas enregistrée.</p>
+   <div class="ck2"><div><i>1</i><span>Mettez-vous au calme, face à une fenêtre ou une lampe.</span></div><div><i>2</i><span>Posez le téléphone contre un objet pour avoir les mains libres.</span></div><div><i>3</i><span>Quand le téléphone demande la <b>caméra</b> et le <b>micro</b>, touchez <b>Autoriser</b>.</span></div></div>
+   ${ok?'<button class="p" id="vzGo" style="width:100%;min-height:58px;font-size:18px">Rejoindre la vidéo</button>':'<p class="warn">Ce navigateur ne permet pas la vidéo. Ouvrez ce lien avec Chrome, ou attendez l\'appel WhatsApp du médecin.</p>'}
+   ${vzTel()?`<p class="note" style="text-align:center;margin:14px 0 0">Un problème ? <a href="https://wa.me/${vzTel()}" target="_blank" rel="noopener">Écrire au médecin sur WhatsApp</a></p>`:''}</div>
+   <div class="card"><p class="note" style="margin:0">En cas de douleur dans la poitrine, de difficulté à respirer ou de perte de connaissance, n'attendez pas : allez aux urgences.</p></div>
+   <p style="text-align:center"><a href="#">← Mon espace patient</a></p>`;
+  if($('vzGo'))$('vzGo').onclick=()=>vzJoin(room)}
+function vzStage(){if($('vz'))return;const d=document.createElement('div');d.id='vz';d.setAttribute('role','dialog');d.setAttribute('aria-label','Vidéo avec le médecin');
+  d.innerHTML=`<video id="vzR" playsinline autoplay></video><video id="vzL" class="mir" playsinline autoplay muted></video><div class="vz-h"><b>${esc(K.titre||'Votre médecin')}</b><span id="vzT">Connexion…</span></div>
+   <div class="vz-st" id="vzSt"></div><div class="vz-tip" id="vzTip" hidden></div>
+   <div class="vz-bar"><button type="button" id="vzMic" aria-label="Couper mon micro">${VZI.mic}<small>Micro</small></button><button type="button" id="vzFlip" aria-label="Changer de caméra">${VZI.flip}<small>Caméra</small></button><button type="button" id="vzTorch" hidden aria-label="Lampe">${VZI.torch}<small>Lampe</small></button><button type="button" id="vzEnd" class="end" aria-label="Raccrocher">${VZI.end}<small>Raccrocher</small></button></div>`;
+  document.body.appendChild(d);document.body.style.overflow='hidden';
+  $('vzMic').onclick=()=>{const t=VZ.loc&&VZ.loc.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$('vzMic').classList.toggle('off',!t.enabled);$('vzMic').innerHTML=(t.enabled?VZI.mic:VZI.micOff)+'<small>Micro</small>'};
+  $('vzFlip').onclick=vzFlip;$('vzTorch').onclick=vzTorch;$('vzEnd').onclick=()=>{if(confirm('Quitter la vidéo ?'))vzEnd('Vous avez quitté la vidéo.')}}
+function vzSt(t,o){const s=$('vzSt');if(!s)return;if(!t){s.hidden=true;s.innerHTML='';return}s.hidden=false;
+  s.innerHTML=(o&&o.spin?'<div class="sp"></div>':'')+`<p>${t}</p>`+(o&&o.btn||'')}
+function vzTip(t){const e=$('vzTip');if(!e)return;e.hidden=!t;e.textContent=t||''}
+async function vzCam(face){const v={facingMode:face,width:{ideal:640},height:{ideal:480}};
+  for(const c of [{audio:{echoCancellation:true,noiseSuppression:true},video:v},{audio:true,video:false}]){try{return await navigator.mediaDevices.getUserMedia(c)}catch(e){if(e&&e.name==='NotAllowedError')return 'denied'}}return null}
+function vzTorchShow(){const t=VZ.loc&&VZ.loc.getVideoTracks()[0];let c={};try{c=t&&t.getCapabilities?t.getCapabilities():{}}catch(e){}$('vzTorch').hidden=!c.torch;$('vzTorch').classList.toggle('on',!!VZ.torch)}
+async function vzFlip(){const nf=VZ.face==='user'?'environment':'user';let s=null;try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:nf},width:{ideal:1280},height:{ideal:720}}})}catch(e){try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:nf}})}catch(x){}}
+  if(!s){vzTip('Une seule caméra disponible sur ce téléphone.');setTimeout(()=>vzTip(''),3000);return}
+  const nt=s.getVideoTracks()[0],old=VZ.loc.getVideoTracks()[0];
+  try{const snd=VZ.call&&VZ.call.peerConnection&&VZ.call.peerConnection.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd)await snd.replaceTrack(nt)}catch(e){}
+  if(old){VZ.loc.removeTrack(old);old.stop()}VZ.loc.addTrack(nt);VZ.face=nf;VZ.torch=false;$('vzL').srcObject=VZ.loc;$('vzL').classList.toggle('mir',nf==='user');vzTorchShow();
+  vzTip(nf==='environment'?'Caméra arrière : montrez la zone au médecin, de près puis de loin.':'');if(nf==='environment')setTimeout(()=>vzTip(''),5000)}
+async function vzTorch(){const t=VZ.loc&&VZ.loc.getVideoTracks()[0];if(!t)return;try{await t.applyConstraints({advanced:[{torch:!VZ.torch}]});VZ.torch=!VZ.torch;vzTorchShow()}catch(e){vzTip('Lampe indisponible');setTimeout(()=>vzTip(''),2500)}}
+function vzTick(){const e=$('vzT');if(e)e.textContent=VZ.t0?(()=>{const s=Math.round((Date.now()-VZ.t0)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')})():'Connexion…'}
+async function vzJoin(room){VZ.ended=false;vzStage();vzSt('Ouverture de votre caméra…',{spin:1});
+  const s=await vzCam('user');
+  if(s==='denied'||!s){vzSt(s==='denied'?'La caméra et le micro sont bloqués. Touchez le cadenas à gauche de l\'adresse, autorisez-les, puis rechargez la page.':'Impossible d\'ouvrir la caméra ni le micro de ce téléphone.',{btn:`<button onclick="location.reload()">Réessayer</button>${vzTel()?`<a href="https://wa.me/${vzTel()}" target="_blank" rel="noopener" style="background:#25d366;color:#fff">Écrire au médecin</a>`:''}`});return}
+  VZ.loc=s;VZ.face='user';$('vzL').srcObject=s;vzTorchShow();$('vzFlip').hidden=!s.getVideoTracks().length;
+  try{VZ.lock=await navigator.wakeLock.request('screen')}catch(e){}
+  if(typeof Peer==='undefined'){await new Promise(ok=>{let n=0;const i=setInterval(()=>{if(typeof Peer!=='undefined'||++n>40){clearInterval(i);ok()}},150)})}
+  if(typeof Peer==='undefined'){vzSt('Connexion internet trop faible pour la vidéo.',{btn:'<button onclick="location.reload()">Réessayer</button>'});return}
+  vzSt('Connexion au médecin…',{spin:1});
+  VZ.peer=new Peer(Object.assign({config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]},debug:0},window.PEER_SRV||{}));
+  VZ.peer.on('open',()=>vzDial(room));
+  VZ.peer.on('disconnected',()=>{if(!VZ.ended&&VZ.peer&&!VZ.peer.destroyed)setTimeout(()=>{try{VZ.peer.reconnect()}catch(e){}},1500)});
+  VZ.peer.on('error',e=>{if(VZ.ended)return;if(e.type==='peer-unavailable'){VZ.tries++;vzSt(VZ.tries>2?'Le médecin n\'a pas encore ouvert la vidéo.<br><small style="opacity:.8">Restez sur cette page : la connexion se fera dès qu\'il sera prêt.</small>':'Connexion au médecin…',{spin:1});clearTimeout(VZ.retry);VZ.retry=setTimeout(()=>vzDial(room),4000)}
+    else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){vzSt('Connexion internet perdue.',{btn:'<button onclick="location.reload()">Réessayer</button>'})}});
+  clearInterval(VZ.ti);VZ.ti=setInterval(vzTick,1000);addEventListener('pagehide',()=>{try{VZ.call&&VZ.call.close();VZ.peer&&VZ.peer.destroy()}catch(e){}})}
+function vzDial(room){if(VZ.ended||!VZ.peer||VZ.peer.destroyed)return;const c=VZ.peer.call(room,VZ.loc);if(!c){VZ.retry=setTimeout(()=>vzDial(room),4000);return}VZ.call=c;
+  c.on('stream',r=>{const v=$('vzR');if(v.srcObject!==r){v.srcObject=r;v.play().catch(()=>{vzSt('Touchez pour entendre le médecin',{btn:'<button onclick="document.getElementById(\'vzR\').play();this.parentNode.hidden=true">Activer le son</button>'})})}VZ.t0=VZ.t0||Date.now();VZ.tries=0;vzSt('');vzTick()});
+  c.on('close',()=>{if(VZ.call!==c||VZ.ended)return;vzEnd('Le médecin a terminé la vidéo.')});
+  const pc=c.peerConnection;if(pc)pc.addEventListener('iceconnectionstatechange',()=>{const s=pc.iceConnectionState;
+    if(s==='disconnected')vzTip('Connexion instable… ne quittez pas.');else if(s==='connected'||s==='completed')vzTip('');
+    else if(s==='failed'&&!VZ.ended){vzEnd('La vidéo ne passe pas sur ce réseau. Le médecin va vous rappeler sur WhatsApp.')}})}
+function vzEnd(msg){VZ.ended=true;clearTimeout(VZ.retry);clearInterval(VZ.ti);try{VZ.call&&VZ.call.close()}catch(e){}try{VZ.peer&&VZ.peer.destroy()}catch(e){}try{VZ.loc&&VZ.loc.getTracks().forEach(t=>t.stop())}catch(e){}try{VZ.lock&&VZ.lock.release()}catch(e){}
+  const d=VZ.t0?Math.round((Date.now()-VZ.t0)/60000):0;Object.assign(VZ,{peer:null,call:null,loc:null,t0:0,lock:null});
+  const z=$('vz');if(z)z.remove();document.body.style.overflow='';
+  out.innerHTML=`<div class="card"><h2>${esc(msg)}</h2>${d?`<p class="note" style="margin-top:0">Durée : environ ${d} minute${d>1?'s':''}.</p>`:''}<p>Votre médecin vous envoie l'ordonnance et les documents sur WhatsApp, avec un lien pour les retrouver ici.</p>
+   <button class="p" onclick="location.reload()" style="width:100%">Revenir dans la vidéo</button>${vzTel()?`<a class="big" href="https://wa.me/${vzTel()}" target="_blank" rel="noopener" style="margin-top:10px">Écrire au médecin sur WhatsApp</a>`:''}</div>
+   <div class="card"><p class="note" style="margin:0">Si vous allez plus mal, n'attendez pas : consultez ou allez aux urgences.</p></div><p style="text-align:center"><a href="#">← Mon espace patient</a></p>`;window.scrollTo(0,0)}
+
 function route(){const h=location.hash.slice(1);window.scrollTo(0,0);
+  if(h.startsWith('v=')&&/^v=[a-z0-9]{6,24}$/.test(h)){visio(h.slice(2));return}
   if(h.startsWith('c=')||h.startsWith('i=')){let D={};try{D=JSON.parse(dec.decode(ub64(h.slice(2))))}catch(e){}form(D)}
   else if(h==='demande')form({});
   else if(h==='carnet')carnet();
