@@ -43,6 +43,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset
 :focus-visible{outline:3px solid #7a2fd0;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 h1,h2{font-family:LBask,"Libre Baskerville",Georgia,serif;font-weight:400;letter-spacing:-.005em}
+
+.savest{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:var(--ok);background:var(--ok2);border-radius:999px;padding:3px 10px}
+.brief{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;background:var(--card)}
+.brief .k{font-size:13px;font-weight:700;color:var(--mute)}.brief .alg{background:var(--red);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:4px 10px;display:inline-block}
+.brief .ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.brief .ms>div{background:var(--pri2);border-radius:10px;padding:8px 10px}.brief .ms b{display:block;font-size:17px}.brief .ms span{font-size:13px;color:var(--mute)}
+.brief .pend{background:var(--org2);color:var(--org);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.eva{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.eva button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:6px 0;font-size:13px;font-weight:800}.eva button.on{border:2px solid var(--pri);background:var(--pri2);color:var(--pri)}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.phs .ph{aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:0;min-height:0;position:relative}.phs .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.phs .add{aspect-ratio:1;border:1.5px dashed var(--mute);border-radius:10px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--pri);font-size:13px}
+.tpl{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pri2);border-radius:12px;padding:10px 12px;margin-bottom:6px}.tpl b{display:block}.tpl span{font-size:13px;color:var(--mute)}
+.lastrx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.lastrx .s{font-size:13px;color:var(--mute)}
+#retSug{margin:4px 0 8px}#retSug .chip{font-size:13px}
+#callv{position:fixed;inset:0;z-index:35;background:var(--bg);overflow:auto}
+#callv .cv-h{background:#0a1a36;color:#fff;padding:18px 16px;display:grid;gap:12px}
+#callv .cv-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.cv-k{font-size:13px;font-weight:700;letter-spacing:.08em;color:#c3cfe6}.cv-n{font-family:LBask,Georgia,serif;font-size:20px;margin-top:2px}
+.cv-t{text-align:right}.cv-t b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1}.cv-t span{font-size:13px;color:#c3cfe6}
+.cv-tags{display:flex;gap:6px;flex-wrap:wrap}.cv-tags span{background:rgba(255,255,255,.12);font-weight:700;font-size:13px;border-radius:8px;padding:4px 10px}.cv-tags .a{background:#a8262f}
+.cv-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cv-b a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#fff;color:#0a1a36;font-weight:800;text-decoration:none;font-size:14px}.cv-b a.o{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+#callv .cv-body{max-width:640px;margin:0 auto;padding:12px;display:grid;gap:12px}#callv .card{margin:0}
 </style>
 </head>
 <body>
@@ -146,7 +165,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .prev{display:grid;gap:22px}.prev .pa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <section class="view" id="v-cons">
- <div class="head"><div><h1 id="cTitle">Téléconsultation</h1><p id="cSub"></p></div><button onclick="cancelConsult()">Quitter</button></div>
+ <div class="head"><div><h1 id="cTitle">Téléconsultation</h1><p id="cSub"></p><span id="saveSt" class="savest" hidden></span></div><button onclick="cancelConsult()">Quitter</button></div>
  <nav class="steps" id="steps"></nav>
  <div id="edit" class="cons"><div>
   <div class="card sec" id="s1"><h2><i>1</i>Patient</h2>
@@ -157,12 +176,18 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
      <div class="row"><div><label for="qSexe">Sexe</label><select id="qSexe"><option value="">—</option><option>F</option><option>M</option></select></div><div><label for="qNai">Date de naissance</label><input id="qNai" type="date"></div><div><label for="qTel">Téléphone</label><input id="qTel" inputmode="tel"></div></div>
      <label for="qAll">Allergies</label><input id="qAll">
      <div class="acts"><button class="p" onclick="quickPatient()">Ajouter</button></div></details></div>
-   <div id="patChosen"></div>
+   <div id="patChosen"></div><div id="brief"></div>
    <div id="modeBox"><label>Moyen</label><div class="seg" id="modeSeg"></div><input type="hidden" id="tcMode" value="Vidéo (Jitsi Meet)">
     <div class="acts" style="margin-top:8px"><button class="sm" onclick="sendRoom()">Envoyer un lien vidéo par WhatsApp</button></div><div id="roomBox" class="note" style="margin-top:6px"></div></div>
   </div>
-  <div class="card sec" id="s2"><h2><i>2</i>Sécurité et localisation</h2>
-   <label class="ck"><input type="checkbox" id="tcConsent"> Consentement obtenu, identité vérifiée</label>
+  <div class="card sec" id="s2"><h2><i>2</i>Début d'appel et sécurité</h2>
+   <p class="note" style="margin:0 0 4px">À vérifier dans la première minute de l'appel.</p>
+   <label class="ck"><input type="checkbox" id="tcId"> Identité vérifiée : nom et date de naissance redits par le patient</label>
+   <label class="ck"><input type="checkbox" id="tcConsent"> Consentement obtenu</label>
+   <label for="tcLieu">Où se trouve le patient maintenant ?</label><input id="tcLieu" placeholder="Ville, quartier, maison ou lieu de travail">
+   <p class="note" style="margin:4px 0 0">Pour l'envoyer vers les urgences les plus proches si besoin.</p>
+   <div class="row"><div><label for="tcRap">Numéro si ça coupe</label><input id="tcRap" inputmode="tel"></div><div><label for="tcPres">Personne présente</label><input id="tcPres" placeholder="ex. sa sœur, seul"></div></div>
+   <div class="acts"><button class="p" id="callBtn" onclick="callStart()">Démarrer l'appel</button></div>
    <label class="ck"><input type="checkbox" id="tcConnu"> Patient déjà examiné par moi en présentiel</label>
    <label class="ck"><input type="checkbox" id="tcEnceinte"> Grossesse en cours ou possible</label>
    <label for="tcCat">Motif principal</label><select id="tcCat"></select><div id="catQ"></div>
@@ -171,19 +196,24 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <label>Constantes mesurées (vide si non mesurée)</label>
    <div class="row"><div><label for="cT">T° (°C)</label><input id="cT" inputmode="decimal"></div><div><label for="cTA">TA</label><input id="cTA" placeholder="130/80"></div><div><label for="cFC">Pouls</label><input id="cFC" inputmode="numeric"></div><div><label for="cSp">SpO₂ %</label><input id="cSp" inputmode="numeric"></div><div><label for="cG">Glycémie g/L</label><input id="cG" inputmode="decimal"></div><div><label for="cP">Poids kg</label><input id="cP" inputmode="decimal"></div></div>
    <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTdr"> TDR ou goutte épaisse positif (résultat vu)</label>
+   <label>Douleur (le patient choisit un visage)</label><div class="eva" id="evaBox"></div><input type="hidden" id="cEva">
   </div>
   <div class="card sec" id="s3"><h2><i>3</i>Consultation et diagnostic</h2>
+   <div id="tplBox"></div>
    <label for="tcMotif">Motif</label><input id="tcMotif">
    <label for="tcAna">Histoire de la maladie</label><textarea id="tcAna"></textarea>
    <label for="tcExam">Examen à distance</label><div id="exg"></div><textarea id="tcExam" style="min-height:70px" placeholder="Les constatations de l'examen guidé s'ajoutent ici"></textarea>
+   <label>Photos reçues</label><div class="phs" id="phBox"></div><input type="file" id="phIn" accept="image/*" multiple hidden>
    <label for="tcDx">Diagnostic</label><div class="dxs"><input id="tcDx" placeholder="Tapez un diagnostic ou un code CIM-10" autocomplete="off"><div class="dxl" id="dxList" hidden></div></div>
    <div id="dxSug"></div><div id="aid"></div>
    <label for="tcCatx">Conseils au patient</label><textarea id="tcCatx" style="min-height:60px"></textarea>
-   <div class="row"><div><label for="tcSuivi">Rappeler le patient</label><select id="tcSuivi"><option value="">Pas de rappel</option><option value="1">Dans 24 h</option><option value="2">Dans 48 h</option><option value="3">Dans 72 h</option><option value="7">Dans 7 jours</option></select></div><div><label for="tcSuiviN">Revenir si…</label><input id="tcSuiviN"></div></div>
+   <div class="row"><div><label for="tcSuivi">Rappeler le patient</label><select id="tcSuivi"><option value="">Pas de rappel</option><option value="1">Dans 24 h</option><option value="2">Dans 48 h</option><option value="3">Dans 72 h</option><option value="7">Dans 7 jours</option><option value="15">Dans 15 jours</option><option value="30">Dans 30 jours</option></select></div></div>
+   <label for="tcSuiviN">Revenez si…</label><div class="chips" id="retSug"></div><textarea id="tcSuiviN" style="min-height:56px" placeholder="Signes qui doivent faire revenir ou aller aux urgences"></textarea>
+   <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTeach"> Le patient a redit son traitement avec ses mots, correctement</label>
   </div>
   <div class="card sec" id="s4"><h2><i id="s4n">4</i>Prescription</h2>
    <div id="rxGate"></div>
-   <div id="rxBox"><h3 style="margin-top:10px">Ordonnance</h3><div id="oLines"></div>
+   <div id="rxBox"><h3 style="margin-top:10px">Ordonnance</h3><div id="lastRx"></div><div id="oLines"></div>
     <div class="acts" style="margin-top:10px"><button class="sm" onclick="addLine()">+ Médicament</button></div>
     <label for="oRem">Remarque</label><input id="oRem" placeholder="ex. à prendre au cours des repas"><div id="oChecks"></div></div>
    <div id="infBox"><h3 style="margin-top:22px">Soins infirmiers</h3><p class="note" style="margin:2px 0 0">Protocole réalisé par un infirmier (injections, pansements, prise de tension, glycémie…). Document séparé.</p><div id="iLines"></div><datalist id="actes"></datalist>
@@ -326,6 +356,20 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 @media(max-width:520px){.sh .sgz.gr .stp{width:118px;top:30px}.sh{font-size:11px}.sh .ex2{grid-template-columns:1fr}.sh .sgz{width:130px;height:66px}.sh .stp{height:66px}.sh .sgi{width:90px;top:16px}}
 @media print{body>*:not(#print){display:none!important}#print{display:block!important}.sh{box-shadow:none;max-width:none}@page{size:A5;margin:0}}
 </style>
+<div id="callv" hidden role="dialog" aria-label="Appel en cours">
+ <div class="cv-h">
+  <div class="cv-top"><div><div class="cv-k" id="cvMode">APPEL EN COURS</div><div class="cv-n" id="cvName"></div></div><div class="cv-t"><b id="cvTime">00:00</b><span>durée notée au dossier</span></div></div>
+  <div class="cv-tags" id="cvTags"></div>
+  <div class="cv-b"><a id="cvWa" href="#" target="_blank" rel="noopener">Rappeler WhatsApp</a><a id="cvTel" href="#" class="o">Appel normal</a></div>
+ </div>
+ <div class="cv-body">
+  <div class="card"><label for="cvNotes" style="margin-top:0"><b style="font-size:17px">Notes rapides</b></label><textarea id="cvNotes" style="min-height:120px" placeholder="Ce que dit le patient, en vrac"></textarea><p class="note" style="margin:6px 0 0">Rangées ensuite dans « Histoire de la maladie ».</p></div>
+  <div class="card"><b style="font-size:17px">Douleur</b><p class="note" style="margin:2px 0 8px">Montrez les visages au patient, il choisit.</p><div class="eva" id="cvEva"></div></div>
+  <div class="card"><b style="font-size:17px">Photos reçues</b><p class="note" style="margin:2px 0 8px">Enregistrez la photo depuis WhatsApp, puis touchez « Joindre ».</p><div class="phs" id="cvPh"></div></div>
+  <button class="p" style="width:100%;min-height:56px;font-size:17px" onclick="callEnd()">Terminer l'appel et compléter</button>
+  <p class="note" style="text-align:center">Examen, diagnostic et ordonnance se font après, au calme.</p>
+ </div>
+</div>
 <div id="modal" hidden onclick="if(event.target===this)closeModal()"><div class="box"><div id="mBody"></div><div class="acts" id="mActs"></div></div></div>
 <div id="print" hidden></div><div id="toast" role="status"></div>
 
@@ -3570,9 +3614,9 @@ function refresh(){if(!C)return;const t=tri(),hasP=!!$('tcPat').value;let html;
   $('rxGate').innerHTML=red?`<div class="alert">Ordonnance désactivée : le patient doit être examiné.${t.urgence?' En urgence, ne le faites pas attendre pour des examens.':''}</div>`:'';if(red&&t.urgence)$('lUrg').value='U';
   if(C.mode==='tele'&&t.niveau===1&&!$('tcSuivi').value)$('tcSuivi').value='2';
   ordCheck();infCheck();dxSuggest();
-  const n=readLines().length,e=exCount(),ni=$('infBox').hidden?0:readActs().length;$('finishNote').textContent=[n?n+' médicament(s)':'',ni?ni+' acte(s) infirmier(s)':'',e?e+' examen(s)':'',red&&$('lMake').checked?'lettre d\'orientation':''].filter(Boolean).join(' · ')||(C.mode==='tele'?'La consultation sera enregistrée.':'Ajoutez un médicament ou un examen.');
+  const n=readLines().length,e=exCount(),ni=$('infBox').hidden?0:readActs().length;$('finishNote').textContent=[n?n+' médicament(s)':'',ni?ni+' acte(s) infirmier(s)':'',e?e+' examen(s)':'',red&&$('lMake').checked?'lettre d\'orientation':''].filter(Boolean).join(' · ')||(C.mode==='tele'?'La consultation sera enregistrée.':'Ajoutez un médicament ou un examen.');if(C.mode==='tele'&&n&&!$('tcTeach').checked)$('finishNote').textContent+=' · Faites redire le traitement au patient.';if(C.mode==='tele'&&!$('tcLieu').value.trim())$('finishNote').textContent+=' · Lieu du patient non noté.';
   steps()}
-function steps(){const p=!!$('tcPat').value,s2=$('tcConsent').checked&&!!$('tcCat').value,s3=!!$('tcDx').value,s4=readLines().length+exCount()+readActs().length>0;
+function steps(){const p=!!$('tcPat').value,s2=$('tcConsent').checked&&$('tcId').checked&&!!$('tcCat').value,s3=!!$('tcDx').value,s4=readLines().length+exCount()+readActs().length>0;
   const L=C.mode==='tele'?[['s1','Patient',p],['s2','Sécurité',s2],['s3','Diagnostic',s3],['s4','Prescription',s4]]:[['s1','Patient',p],['s4',C.mode==='ord'?'Ordonnance':'Examens',s4]];
   $('steps').innerHTML=L.map(([id,t,ok],i)=>`<a href="#${id}" onclick="event.preventDefault();$('${id}').scrollIntoView({behavior:'smooth'})" class="${ok?'done':''}"><i>${ok?'✓':i+1}</i><span>${t}</span></a>`).join('')}
 $('edit').addEventListener('input',e=>{if(e.target.closest('#s2,#s3,#s4'))refresh()});
@@ -3677,6 +3721,7 @@ window.exAdd=()=>{const v=$('exAutre').value.trim();if(!v)return;exSel[C.tab].ad
 function needSetup(){const m=db.medecin;if(!m.cachet){FONTS_READY.then(()=>{stampDefaults();m.cachet=makeStamp(m.stamp);m.cachetForme=m.stamp.forme==='rond'?'rond':'griffe';save()})}if(!m.nom||!m.onmt){toast('Renseignez d\'abord votre nom et votre NIMT');go('set');return true}return false}
 window.toPreview=()=>{if(!C)return;const pid=$('tcPat').value;if(!pid){toast('Choisissez le patient');$('s1').scrollIntoView({behavior:'smooth'});return}
   if(needSetup())return;const tele=C.mode==='tele',t=tri(),red=tele&&t.niveau>=2;
+  if(tele&&!$('tcId').checked){toast('Vérifiez l\'identité du patient (nom et date de naissance)');$('s2').scrollIntoView({behavior:'smooth'});return}
   if(tele&&!$('tcConsent').checked){toast('Cochez le consentement');$('s2').scrollIntoView({behavior:'smooth'});return}
   if(tele&&!$('tcCat').value){toast('Choisissez le motif principal');$('s2').scrollIntoView({behavior:'smooth'});return}
   const lines=red||C.mode==='ex'?[]:readLines(),k=ordCheck();
@@ -3702,15 +3747,15 @@ window.backEdit=()=>{show('edit');window.scrollTo(0,0)};
 window.signAll=()=>{const tele=C.mode==='tele',pid=$('tcPat').value,p=patOf(pid),t=tri();let cid='';p.vuLe=todayISO();
   if(tele){const cat=CATS[$('tcCat').value];const c={id:uid(),patientId:pid,date:nowLocal(),mode:$('tcMode').value,connu:$('tcConnu').checked,enceinte:$('tcEnceinte').checked,categorie:$('tcCat').value,
       reponses:[...document.querySelectorAll('.cq:checked')].map(x=>cat.q[x.value][0]),alertes:[...document.querySelectorAll('.flag:checked')].map(x=>FLAGS[x.value]),localisation:body3d.get(),
-      constantes:{temp:$('cT').value,ta:$('cTA').value,fc:$('cFC').value,spo2:$('cSp').value,glyc:$('cG').value,poids:$('cP').value},tdrPositif:$('tcTdr').checked,tri:t,
-      motif:$('tcMotif').value.trim(),anamnese:$('tcAna').value.trim(),examen:$('tcExam').value.trim(),diagnostic:$('tcDx').value.trim(),cim10:C.dx?.c||'',conduite:$('tcCatx').value.trim(),suiviNote:$('tcSuiviN').value.trim(),honoraires:{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()},demandeId:C.demandeId||''};
+      constantes:{temp:$('cT').value,ta:$('cTA').value,fc:$('cFC').value,spo2:$('cSp').value,glyc:$('cG').value,poids:$('cP').value,eva:$('cEva').value},tdrPositif:$('tcTdr').checked,tri:t,
+      motif:$('tcMotif').value.trim(),anamnese:$('tcAna').value.trim(),examen:$('tcExam').value.trim(),diagnostic:$('tcDx').value.trim(),cim10:C.dx?.c||'',conduite:$('tcCatx').value.trim(),suiviNote:$('tcSuiviN').value.trim(),honoraires:{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()},demandeId:C.demandeId||'',identite:$('tcId').checked,lieu:$('tcLieu').value.trim(),rappelNum:$('tcRap').value.trim(),presente:$('tcPres').value.trim(),dureeAppel:callSecs(),photos:C.photos||[],reformule:$('tcTeach').checked};
     if(C.demandeId){const q=qOf(C.demandeId);if(q){q.statut='faite';q.consultationId=c.id}}
     const sj=$('tcSuivi').value;if(sj){const d=new Date();d.setDate(d.getDate()+(+sj));c.suiviLe=dISO(d)}db.consultations.push(c);cid=c.id}
   const H=tele?{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()}:null;if(H&&H.montant&&H.moyen&&H.moyen!=='Gratuit')drafts.push({id:uid(),type:'REC',date:todayISO(),patientId:pid,statut:'active',montant:H.montant,moyen:H.moyen,ref:H.ref});
-  signed=drafts.map(d=>{delete d.brouillon;d.numero=nextNum(TYPES[d.type].pre,d.date);d.consultationId=cid;signDoc(d);db.documents.push(d);return d});save();warnOk=false;
+  delete db.brouillon;clearInterval(callT);savedAt=0;$('saveSt').hidden=true;signed=drafts.map(d=>{delete d.brouillon;d.numero=nextNum(TYPES[d.type].pre,d.date);d.consultationId=cid;signDoc(d);db.documents.push(d);return d});save();warnOk=false;
   $('sentT').textContent=signed.length?signed.length+' document(s) signé(s)':'Consultation enregistrée';$('sentS').textContent=patName(p)+(p.telephone?' · '+p.telephone:'');
   $('sentList').innerHTML=signed.map(d=>`<div><div class="pa"><b>${esc(T_(d).lab)} · ${esc(d.numero)}</b><div class="acts" style="margin:0">${actsHTML(d)}</div></div>${sheetHTML(d)}</div>`).join('');
-  lastSum={tel:p.telephone,dx:$('tcDx').value.replace(/^[A-Z]\d{2}(\.\d)?\s*—\s*/,''),cons:$('tcCatx').value.trim(),retour:$('tcSuiviN').value.trim(),rap:$('tcSuivi').value,link:signed[0]?patientLink(signed.find(d=>d.type==='O')||signed[0]):'',nom:p.prenoms||p.nom};
+  lastSum={tel:p.telephone,dx:$('tcDx').value.replace(/^[A-Z]\d{2}(\.\d)?\s*—\s*/,''),cons:$('tcCatx').value.trim(),retour:retLines().map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join(', '),lieu:$('tcLieu').value.trim(),rap:$('tcSuivi').value,link:signed[0]?patientLink(signed.find(d=>d.type==='O')||signed[0]):'',nom:p.prenoms||p.nom};
   show('sent');C=null;window.scrollTo(0,0);toast(signed.length?'Signé. Envoyez au patient.':'Consultation enregistrée')};
 let lastSum=null,rec=null,recChunks=[];
 window.voice=async b=>{if(rec&&rec.state==='recording'){rec.stop();return}
@@ -3723,7 +3768,7 @@ window.voice=async b=>{if(rec&&rec.state==='recording'){rec.stop();return}
   rec.start();b.textContent='■ Arrêter et envoyer';b.classList.add('d');toast('Enregistrement… parlez dans la langue du patient')}
  catch(e){toast('Micro indisponible ici : ouvrez l\'outil depuis votre site (https)')}};
 window.shareAll=()=>{if(signed.length)shareDocs(signed)};
-window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours'}[s.rap]||'quelques jours')+'.','• Consultez immédiatement '+(s.retour?'si '+s.retour+', ou ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.'].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
+window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours',15:'15 jours',30:'30 jours'}[s.rap]||'quelques jours')+'.','• Revenez ou allez aux urgences les plus proches '+(s.retour?'si : '+s.retour+'. Et aussi ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.'].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
 
 // ================= patients =================
 const PF={nom:'pNom',prenoms:'pPre',sexe:'pSexe',naissance:'pNai',telephone:'pTel',allergies:'pAll',antecedents:'pAnt',traitements:'pTrt'};
@@ -3741,7 +3786,7 @@ function spark(vals,label,unit,warn){const v=vals.filter(x=>x.v!==null);if(!v.le
 function renderDossier(id){curP=id;$('dossier').hidden=!id;if(!id)return;const cs=db.consultations.filter(c=>c.patientId===id).sort((a,b)=>a.date.localeCompare(b.date));
   const MS=db.mesures.filter(x=>x.patientId===id);const ser=f=>cs.map(c=>({d:c.date,v:f(c.constantes||{})})).concat(MS.map(x=>({d:x.d,v:f({ta:x.ta,glyc:x.gl,poids:x.po,temp:x.t})}))).sort((a,b)=>String(a.d).localeCompare(String(b.d)));const sys=k=>{const m=String(k.ta||'').match(/(\d{2,3})/);return m?+m[1]:null};
   const rg=db.resultats.filter(r=>r.patientId===id&&/glyc/i.test(r.examen)).map(r=>({d:r.date,v:num(r.valeur)}));
-  $('vit').innerHTML=[spark(ser(sys),'TA systolique','mmHg',v=>v>=140),spark(ser(k=>num(k.glyc)).concat(rg).sort((a,b)=>String(a.d).localeCompare(b.d)),'Glycémie','g/L',v=>v>=1.26||v<.7),spark(ser(k=>num(k.poids)),'Poids','kg'),spark(ser(k=>num(k.temp)),'Température','°C',v=>v>=38)].join('')||'<p class="note">Les constantes saisies en consultation apparaîtront ici.</p>';
+  $('vit').innerHTML=[spark(ser(sys),'TA systolique','mmHg',v=>v>=140),spark(ser(k=>num(k.glyc)).concat(rg).sort((a,b)=>String(a.d).localeCompare(b.d)),'Glycémie','g/L',v=>v>=1.26||v<.7),spark(ser(k=>num(k.poids)),'Poids','kg'),spark(ser(k=>num(k.temp)),'Température','°C',v=>v>=38),spark(ser(k=>num(k.eva)),'Douleur','/10',v=>v>=7)].join('')||'<p class="note">Les constantes saisies en consultation apparaîtront ici.</p>';
   const done=new Set(db.resultats.filter(r=>r.patientId===id).map(r=>r.docId+'|'+r.examen));
   const pend=db.documents.filter(d=>d.patientId===id&&isExam(d)&&d.statut==='active').flatMap(d=>d.examens.map(e=>({d,e}))).filter(x=>!done.has(x.d.id+'|'+x.e));
   $('pend').innerHTML=pend.map(x=>`<div class="li"><div><div class="t">${esc(x.e)}</div><div class="s">${esc(T_(x.d).lab)} · demandé le ${esc(frDate(x.d.date))}</div></div><button class="sm" onclick="resForm('${esc(x.e).replace(/'/g,"\\'")}','${x.d.id}')">Saisir</button></div>`).join('')||'<p class="note">Aucun examen en attente.</p>';
@@ -3749,7 +3794,7 @@ function renderDossier(id){curP=id;$('dossier').hidden=!id;if(!id)return;const c
   $('resL').innerHTML=rs.map(r=>`<div class="li"><div><div class="t">${esc(r.examen)} ${r.anormal?'<span class="tag" style="background:var(--red2);color:var(--red)">Anormal</span>':''}</div><div class="s">${esc(frDate(r.date))}${r.note?' · '+esc(r.note):''}</div>${(r.fichiers||[]).map(f=>`<button class="sm" style="margin:6px 6px 0 0" onclick="openFile('${f.id}')">${f.type==='application/pdf'?'PDF':'Image'} · ${esc(f.name.slice(0,24))}</button>`).join('')}</div><div style="text-align:right"><div class="t" style="font-size:18px;color:${r.anormal?'var(--red)':'var(--ink)'}">${esc(r.valeur)} <span class="s">${esc(r.unite||'')}</span></div><button class="sm d" style="margin-top:6px" onclick="delRes('${r.id}',this)">Supprimer</button></div></div>`).join('')||'<p class="note">Aucun résultat enregistré. Le patient peut vous envoyer une photo de ses résultats par WhatsApp : enregistrez-la ici.</p>';
   $('exlist').innerHTML=Object.keys(EX_CAT).map(e=>`<option value="${esc(e)}">`).join('');
   const ds=db.documents.filter(o=>o.patientId===id).reverse();
-  $('pHist').innerHTML=cs.slice().reverse().map(c=>`<div class="li"><div><div class="t">${esc(frDate(c.date))} · ${esc(c.diagnostic||c.motif||CATS[c.categorie]?.t||'')}</div><div class="s">${esc([c.mode,(c.localisation||[]).join(', '),c.honoraires?.moyen&&c.honoraires.montant+' F ('+c.honoraires.moyen+')'].filter(Boolean).join(' · '))}</div></div></div>`).join('')+ds.map(docRow).join('')||'<p class="note">Rien pour l\'instant.</p>'}
+  $('pHist').innerHTML=cs.slice().reverse().map(c=>`<div class="li"><div><div class="t">${esc(frDate(c.date))} · ${esc(c.diagnostic||c.motif||CATS[c.categorie]?.t||'')}</div><div class="s">${esc([c.mode,c.dureeAppel?'appel '+mmss(c.dureeAppel):'',(c.localisation||[]).join(', '),c.honoraires?.moyen&&c.honoraires.montant+' F ('+c.honoraires.moyen+')'].filter(Boolean).join(' · '))}</div>${(c.photos||[]).map(f=>`<button class="sm" style="margin:6px 6px 0 0" onclick="openFile('${f.id}')">Photo</button>`).join('')}</div></div>`).join('')+ds.map(docRow).join('')||'<p class="note">Rien pour l\'instant.</p>'}
 let resDoc='';
 window.resForm=(ex,docId)=>{resDoc=docId||'';$('resF').hidden=false;$('rEx').value=ex||'';['rVal','rUn','rNote'].forEach(i=>$(i).value='');$('rAb').checked=false;$('rFile').value='';$('rDate').value=todayISO();$('resF').scrollIntoView({behavior:'smooth',block:'center'});$(ex?'rVal':'rEx').focus()};
 window.saveRes=async()=>{const ex=$('rEx').value.trim();if(!ex){toast('Indiquez l\'examen');return}const files=[...$('rFile').files],fl=[];
@@ -3849,6 +3894,117 @@ function dl(name,data,type){try{const a=document.createElement('a');a.href=URL.c
 window.exportJSON=async()=>{db.lastExport=todayISO();save();const F=await fall(),files={};for(const k in F){const v=F[k];files[k]={type:v.type,name:v.name,data:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(v.blob)})}}dl('cabinet-sauvegarde-'+todayISO()+'.json',JSON.stringify(Object.assign({},db,{_fichiers:files})),'application/json');renderSet()};
 $('impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.patients)||!d.medecin||!d.medecin.seed)throw 0;const F=d._fichiers||{};delete d._fichiers;for(const k in F){fetch(F[k].data).then(x=>x.blob()).then(b=>fput(k,{blob:b,type:F[k].type,name:F[k].name})).catch(()=>{})}db=d;fix();save();renderBrand();renderSet();toast('Restauré : '+db.patients.length+' patients')}catch(err){toast('Fichier non reconnu')}};r.readAsText(f)});
 
+// ================= consultation : sauvegarde, dossier en bref, appel, modèles, fin sûre =================
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+// ---- échelle de douleur à visages
+const EVA_F=[[0,'#12704a','#e7f5ee','M10 19q6 6 12 0'],[2,'#4d7d1e','#eef7e4','M11 20q5 3 10 0'],[4,'#6d5200','#fbf4dc','M11 20h10'],[6,'#8a4a00','#fff5e6','M11 21q5 -3 10 0'],[8,'#a3440f','#fdeee6','M11 22q5 -5 10 0'],[10,'#a8262f','#fcecee','M11 23q5 -6 10 0']];
+function renderEva(){const v=$('cEva').value,h=EVA_F.map(([n,c,bg,m])=>`<button type="button" class="${v!==''&&+v===n?'on':''}" onclick="setEva(${n})" aria-label="Douleur ${n} sur 10"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${bg}" stroke="${c}" stroke-width="1.5"/><circle cx="11" cy="13" r="1.6" fill="${c}"/><circle cx="21" cy="13" r="1.6" fill="${c}"/><path d="${m}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/></svg>${n}</button>`).join('');$('evaBox').innerHTML=h;$('cvEva').innerHTML=h}
+window.setEva=n=>{$('cEva').value=$('cEva').value!==''&&+$('cEva').value===n?'':String(n);renderEva();dirty()};
+
+// ---- dossier en bref
+function pendingEx(id){const done=new Set(db.resultats.filter(r=>r.patientId===id).map(r=>r.docId+'|'+r.examen));return db.documents.filter(d=>d.patientId===id&&isExam(d)&&d.statut==='active').flatMap(d=>d.examens.map(e=>({d,e}))).filter(x=>!done.has(x.d.id+'|'+x.e))}
+function lastVals(id){const all=db.consultations.filter(c=>c.patientId===id).map(c=>({d:c.date,...(c.constantes||{})})).concat(db.mesures.filter(x=>x.patientId===id).map(x=>({d:x.d,ta:x.ta,glyc:x.gl,poids:x.po,temp:x.t}))).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  const pick=k=>all.filter(x=>x[k]!=null&&String(x[k]).trim()!=='').slice(0,2).map(x=>({d:x.d,v:String(x[k])}));return{ta:pick('ta'),glyc:pick('glyc'),poids:pick('poids'),eva:pick('eva')}}
+function renderBrief(){const id=$('tcPat').value,b=$('brief');if(!id||!C){b.innerHTML='';return}const p=patOf(id);
+  const lc=db.consultations.filter(c=>c.patientId===id).sort((a,x)=>x.date.localeCompare(a.date))[0],V=lastVals(id),pe=pendingEx(id);
+  const tile=(lab,l,u)=>l.length?`<div><span>${lab}</span><b>${esc(l[0].v.replace('.',','))}${u?' <small style="font-size:13px">'+u+'</small>':''}</b><span>${l[1]?'avant : '+esc(l[1].v.replace('.',',')):esc(frDate(String(l[0].d).slice(0,10)))}</span></div>`:'';
+  const ms=[tile('Tension',V.ta,''),tile('Glycémie',V.glyc,'g/L'),tile('Poids',V.poids,'kg'),tile('Douleur',V.eva,'/10')].join('');
+  const rows=[p.antecedents&&`<div><div class="k">Antécédents</div>${esc(p.antecedents)}</div>`,lc&&`<div><div class="k">Dernière consultation · ${esc(frDate(lc.date.slice(0,10)))}</div>${esc(lc.diagnostic||lc.motif||CATS[lc.categorie]?.t||'')}</div>`,ms&&`<div class="ms">${ms}</div>`,pe.length&&`<div class="pend">Examens en attente : ${esc(pe.map(x=>x.e).join(', '))} (demandés le ${esc(frDate(pe[0].d.date))})</div>`].filter(Boolean);
+  b.innerHTML=`<div class="brief">${rows.length?rows.join(''):'<div class="note">Premier contact : aucune consultation ni mesure enregistrée.</div>'}<div><button class="sm" onclick="go('pat');editPatient('${esc(id)}')">Dossier complet</button></div></div>`}
+
+// ---- photos jointes à la consultation
+function renderPh(){const l=(C&&C.photos)||[];const h=l.map(f=>`<button type="button" class="ph" onclick="openFile('${f.id}')" aria-label="Voir la photo"><img data-ph="${f.id}" alt=""></button>`).join('')+`<button type="button" class="add" onclick="$('phIn').click()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Joindre</button>`;
+  $('phBox').innerHTML=h;$('cvPh').innerHTML=h;l.forEach(async f=>{const x=await fget(f.id);if(x)document.querySelectorAll('[data-ph="'+f.id+'"]').forEach(im=>im.src=URL.createObjectURL(x.blob))})}
+$('phIn').addEventListener('change',async e=>{if(!C)return;const fs=[...e.target.files];C.photos=C.photos||[];let n=0;try{for(const f of fs){const id=uid();await fput(id,{blob:f,type:f.type,name:f.name});C.photos.push({id,type:f.type,name:f.name});n++}}catch(x){toast('Impossible d\'enregistrer la photo sur cet appareil')}e.target.value='';renderPh();dirty();if(n)toast(n+' photo(s) jointe(s) au dossier')});
+
+// ---- mode « appel en cours »
+let callT=null;
+function callSecs(){return C&&C.call?C.call.dur+(C.call.t0?Math.round((Date.now()-C.call.t0)/1000):0):0}
+function tick(){$('cvTime').textContent=mmss(callSecs())}
+window.callStart=()=>{const id=$('tcPat').value;if(!id){toast('Choisissez d\'abord le patient');$('s1').scrollIntoView({behavior:'smooth'});return}const p=patOf(id);
+  C.call=C.call||{dur:0};C.call.t0=Date.now();
+  $('cvName').textContent=patName(p);$('cvMode').textContent='APPEL EN COURS · '+String($('tcMode').value||'').replace(' (Jitsi Meet)','').toUpperCase();
+  const tel=$('tcRap').value.trim()||p.telephone||'',n=waNum(tel);$('cvWa').href='https://wa.me/'+n;$('cvTel').href=n?'tel:+'+n:'#';
+  $('cvTags').innerHTML=[p.allergies&&`<span class="a">Allergie : ${esc(p.allergies)}</span>`,$('tcLieu').value.trim()&&`<span>${esc($('tcLieu').value.trim())}</span>`,tel&&`<span>Rappel ${esc(tel)}</span>`,$('tcPres').value.trim()&&`<span>Avec : ${esc($('tcPres').value.trim())}</span>`].filter(Boolean).join('');
+  renderEva();renderPh();$('callv').hidden=false;$('callv').scrollTop=0;document.body.style.overflow='hidden';tick();clearInterval(callT);callT=setInterval(tick,1000);dirty()};
+window.callEnd=()=>{clearInterval(callT);if(C&&C.call&&C.call.t0){C.call.dur=callSecs();C.call.t0=0}
+  const n=$('cvNotes').value.trim();if(n){const a=$('tcAna');a.value=(a.value?a.value+'\n':'')+n;$('cvNotes').value=''}
+  $('callv').hidden=true;document.body.style.overflow='';if(C&&C.call)$('callBtn').textContent='Reprendre l\'appel ('+mmss(C.call.dur)+')';refresh();dirty();$('s3').scrollIntoView({behavior:'smooth'})};
+
+// ---- modèles par motif (à valider et adapter par le médecin)
+const TPL={
+ hta:{t:'Suivi tension',ana:'À demander : prise du traitement et oublis, effets gênants (œdèmes, toux), maux de tête, vue trouble, essoufflement, douleur dans la poitrine, mesures récentes (carnet, pharmacie).',cons:'Réduire le sel (cube, poisson salé, conserves), marcher 30 minutes par jour, limiter l\'alcool, ne pas arrêter le traitement sans avis, mesurer la tension et la noter.',suivi:'30'},
+ diab:{t:'Suivi diabète',ana:'À demander : prise du traitement, glycémies récentes, malaises (sueurs, tremblements), soif, urines fréquentes, plaies des pieds, vision.',cons:'Repas réguliers sans sucres rapides, activité physique chaque jour, regarder ses pieds tous les jours, garder du sucre sur soi en cas de malaise.',suivi:'30'},
+ renouv:{t:'Renouvellement',ana:'À demander : efficacité du traitement, oublis, effets indésirables, nouveaux symptômes, autres médicaments pris.',cons:'Continuer le traitement tel que prescrit, ne pas l\'arrêter sans avis.',suivi:'30'},
+ fievre:{t:'Fièvre',ana:'À demander : début, température mesurée, frissons, vomissements, diarrhée, toux, brûlures urinaires, maux de tête, raideur de nuque, TDR fait ou non, médicaments déjà pris.',cons:'Boire beaucoup, paracétamol si besoin, dormir sous moustiquaire, faire un TDR s\'il n\'est pas fait.',suivi:'2'},
+ resp:{t:'Toux, rhume, gorge',ana:'À demander : durée, fièvre, toux grasse ou sèche, essoufflement, douleur dans la poitrine, entourage malade, tabac.',cons:'Boire chaud, lavages de nez, repos ; consulter vite en cas de gêne pour respirer.',suivi:'3'},
+ dig:{t:'Diarrhée, vomissements',ana:'À demander : nombre de selles et de vomissements par jour, sang dans les selles, fièvre, capacité à boire, urines (quantité, couleur).',cons:'SRO après chaque selle liquide, continuer à manger, se laver les mains, boire une eau traitée.',suivi:'2'},
+ resultats:{t:'Lecture de résultats',ana:'Résultats reçus : \nSymptômes actuels : ',cons:'',suivi:''}};
+function renderTpl(){const b=$('tplBox'),k=C&&C.mode==='tele'?$('tcCat').value:'',T=TPL[k];if(!T){b.innerHTML='';return}
+  setHTML(b,C.tplDone===k?`<div class="tpl"><div><b>Modèle « ${esc(T.t)} » appliqué</b><span>Corrigez librement les champs.</span></div></div>`:`<div class="tpl"><div><b>Modèle : ${esc(T.t)}</b><span>Préremplit les questions, les conseils et le rappel.</span></div><button class="sm p" onclick="applyTpl()">Appliquer</button></div>`)}
+window.applyTpl=()=>{const k=$('tcCat').value,T=TPL[k];if(!T)return;const a=$('tcAna');a.value=(a.value?a.value+'\n':'')+T.ana;if(T.cons&&!$('tcCatx').value.trim())$('tcCatx').value=T.cons;if(T.suivi&&!$('tcSuivi').value)$('tcSuivi').value=T.suivi;if(!$('tcMotif').value.trim())$('tcMotif').value=CATS[k]?.t||T.t;C.tplDone=k;refresh();dirty();toast('Modèle appliqué : relisez et complétez')};
+
+// ---- reprendre la dernière ordonnance
+function renderLastRx(){const id=$('tcPat').value,b=$('lastRx');const d=id&&C&&C.mode!=='ex'?db.documents.filter(x=>x.patientId===id&&x.type==='O'&&x.statut==='active').sort((a,x)=>String(a.date).localeCompare(String(x.date))).pop():null;
+  if(!d||C.lastRxUsed===d.id){setHTML(b,'');return}setHTML(b,`<div class="lastrx"><div><b>Dernière ordonnance · ${esc(frDate(d.date))}</b><div class="s">${esc(d.lignes.map(l=>l.dci+(l.dosage?' '+l.dosage:'')).join(' · '))}</div></div><button class="sm p" onclick="useLastRx('${d.id}')">Reprendre</button></div>`)}
+window.useLastRx=id=>{const d=docById(id);if(!d)return;[...document.querySelectorAll('#oLines .ln')].filter(r=>!r.querySelector('.l-dci').value.trim()).forEach(r=>r.remove());
+  d.lignes.forEach(l=>{addLine();const ln=[...document.querySelectorAll('#oLines .ln')].pop();[['.l-dci',l.dci],['.l-forme',l.forme],['.l-dos',l.dosage],['.l-pos',l.posologie],['.l-dur',l.duree],['.l-qte',l.quantite]].forEach(([s,v])=>{ln.querySelector(s).value=v||''})});
+  if(d.remarques&&!$('oRem').value)$('oRem').value=d.remarques;C.lastRxUsed=id;warnOk=false;refresh();dirty();toast('Ordonnance reprise : relisez chaque ligne')};
+
+// ---- « Revenez si… » proposés selon le motif ou le diagnostic (à valider par le médecin)
+const RET={fievre:['Fièvre qui persiste après 48 h de traitement','Vomissements qui empêchent de prendre les médicaments','Convulsions, confusion ou somnolence anormale','Urines foncées ou yeux jaunes','Difficulté à respirer'],
+ resp:['Difficulté à respirer ou respiration rapide','Douleur dans la poitrine','Fièvre au-delà de 3 jours','Crachats de sang'],
+ dig:['Sang dans les selles','Impossible de boire ou vomit tout','Urines rares ou foncées, bouche sèche','Fièvre élevée ou forte douleur au ventre'],
+ abdo:['Douleur qui augmente ou devient permanente','Ventre dur, vomissements','Fièvre','Arrêt des gaz et des selles'],
+ cephal:['Mal de tête brutal et violent','Raideur de la nuque avec fièvre','Faiblesse d\'un côté, trouble de la parole ou de la vue','Vomissements répétés'],
+ peau:['Rougeur qui s\'étend, chaleur, gonflement','Fièvre','Pus ou mauvaise odeur','Plaie qui ne s\'améliore pas en 3 jours'],
+ uro:['Fièvre ou frissons','Douleur dans le dos ou le flanc','Vomissements','Sang dans les urines'],
+ hta:['Mal de tête violent ou vue trouble','Douleur dans la poitrine, essoufflement','Faiblesse d\'un bras ou difficulté à parler','Tension au-dessus de 18/11 à deux mesures'],
+ diab:['Malaise avec sueurs ou tremblements','Soif intense, urines abondantes, grande fatigue','Plaie du pied qui rougit ou s\'infecte','Vomissements, impossible de manger'],
+ grossesse:['Saignement','Douleurs du ventre ou contractions','Perte de liquide','Bébé qui bouge moins','Maux de tête, vue trouble, visage gonflé'],
+ psy:['Idées noires ou envie de se faire du mal','Plus de sommeil du tout depuis plusieurs nuits','Agitation ou propos inhabituels'],
+ renouv:['Effet gênant d\'un médicament','Nouveaux symptômes ou aggravation'],resultats:['Nouveaux symptômes ou aggravation'],autre:['Aggravation, fièvre élevée ou malaise']};
+const retLines=()=>$('tcSuiviN').value.split('\n').map(x=>x.trim()).filter(Boolean);
+function renderRet(){const b=$('retSug'),k=(C&&C.dx&&C.dx.m)||(C?$('tcCat').value:''),L=C&&C.mode==='tele'?RET[k]||[]:[],cur=retLines();
+  setHTML(b,L.map((x,i)=>`<button type="button" class="chip${cur.includes(x)?' on':''}" onclick="togRet(${i})">${esc(x)}</button>`).join(''))}
+window.togRet=i=>{const k=(C.dx&&C.dx.m)||$('tcCat').value,x=(RET[k]||[])[i];if(!x)return;let l=retLines();l=l.includes(x)?l.filter(y=>y!==x):l.concat(x);$('tcSuiviN').value=l.join('\n');renderRet();dirty()};
+
+// ---- sauvegarde automatique et reprise
+function snapshot(){const v={};document.querySelectorAll('#edit input[id],#edit select[id],#edit textarea[id]').forEach(e=>{if(e.type!=='file')v[e.id]=e.type==='checkbox'?e.checked:e.value});v.cvNotes=$('cvNotes').value;
+  const rows=sel=>[...document.querySelectorAll(sel+' .ln')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value)),ex={};EXK.forEach(k=>{if(exSel[k].size)ex[k]=[...exSel[k]]});
+  return{v:1,mode:C.mode,pid:$('tcPat').value,demandeId:C.demandeId||'',vals:v,cq:[...document.querySelectorAll('.cq')].map(x=>x.checked),flags:[...document.querySelectorAll('.flag')].map(x=>x.checked),
+    lines:rows('#oLines'),acts:rows('#iLines'),ex,exX,body:body3d?body3d.get():[],exgDone:C.exgDone||{},call:C.call?{dur:callSecs()}:null,photos:C.photos||[],lastRxUsed:C.lastRxUsed||'',tplDone:C.tplDone||'',room}}
+let lastSnap='',savedAt=0;
+function dirty(){clearTimeout(dirty.t);dirty.t=setTimeout(autosave,600)}
+function autosave(){if(!C||$('edit').hidden)return;const s=snapshot();if(!s.pid)return;const j=JSON.stringify(s);if(j===lastSnap)return;lastSnap=j;s.t=Date.now();db.brouillon=s;save();savedAt=Date.now();saveLabel()}
+function saveLabel(){const e=$('saveSt');if(!C||!savedAt){e.hidden=true;return}const s=Math.round((Date.now()-savedAt)/1000);e.hidden=false;e.textContent='✓ Enregistré '+(s<5?'à l\'instant':s<60?'il y a '+s+' s':'à '+new Date(savedAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}
+$('v-cons').addEventListener('input',dirty);$('v-cons').addEventListener('change',dirty);$('callv').addEventListener('input',dirty);
+setInterval(()=>{if(C){autosave();saveLabel()}},5000);
+function restoreDraft(){const s=db.brouillon;if(!s)return;const p=patOf(s.pid);closeModal();if(!p){delete db.brouillon;save();return}
+  if(s.mode==='tele')startConsult(s.pid);else{startQuick(s.mode);choosePat(s.pid)}C.demandeId=s.demandeId||'';
+  $('oLines').innerHTML='';(s.lines.length?s.lines:[[]]).forEach(r=>{addLine();const ins=[...document.querySelectorAll('#oLines .ln')].pop().querySelectorAll('input');r.forEach((x,i)=>{if(ins[i])ins[i].value=x})});
+  $('iLines').innerHTML='';(s.acts||[]).forEach(r=>{addAct();const ins=[...document.querySelectorAll('#iLines .ln')].pop().querySelectorAll('input');r.forEach((x,i)=>{if(ins[i])ins[i].value=x})});
+  for(const id in s.vals){if(id==='cvNotes'){$('cvNotes').value=s.vals[id];continue}const e=$(id);if(!e)continue;if(e.type==='checkbox')e.checked=!!s.vals[id];else e.value=s.vals[id]}
+  segSet('modeSeg',$('tcMode').value);renderCatQ();document.querySelectorAll('.cq').forEach((x,i)=>{x.checked=!!(s.cq||[])[i]});document.querySelectorAll('.flag').forEach((x,i)=>{x.checked=!!(s.flags||[])[i]});
+  EXK.forEach(k=>{exSel[k]=new Set((s.ex||{})[k]||[])});if(s.exX)exX=s.exX;renderEx();if(body3d)body3d.set(s.body||[]);C.exgDone=s.exgDone||{};renderExg();
+  if(s.call)C.call={dur:s.call.dur||0};C.photos=s.photos||[];C.lastRxUsed=s.lastRxUsed||'';C.tplDone=s.tplDone||'';room=s.room||'';if(room)$('roomBox').innerHTML=`Lien : <a href="${esc(room)}" target="_blank" rel="noopener">${esc(room)}</a>`;
+  renderEva();renderPh();if(C.call)$('callBtn').textContent='Reprendre l\'appel ('+mmss(C.call.dur)+')';refresh();lastSnap='';autosave();toast('Consultation reprise')}
+window.restoreDraft=restoreDraft;
+window.dropDraft=b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer l\'abandon';return}delete db.brouillon;save();closeModal();renderHome()};
+function draftPrompt(){const s=db.brouillon;if(!s)return;const p=patOf(s.pid);if(!p){delete db.brouillon;save();return}
+  const v=s.vals||{},nl=(s.lines||[]).filter(r=>r[0]).length,parts=[s.call&&s.call.dur?'Appel : '+mmss(s.call.dur):'',v.tcAna?'Histoire de la maladie saisie':'',v.tcDx?'Diagnostic : '+v.tcDx:'',nl?nl+' médicament(s), non signé':''].filter(Boolean);
+  $('mBody').innerHTML=`<h2 style="margin:0 0 6px">Reprendre la consultation de ${esc(patName(p))} ?</h2><p class="note" style="margin:0 0 10px">Enregistrée le ${esc(new Date(s.t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}. Rien n'a été perdu.</p>${parts.length?'<ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}`;
+  $('mActs').innerHTML='<button class="p" onclick="restoreDraft()">Reprendre</button><button onclick="closeModal()">Plus tard</button><button class="d" onclick="dropDraft(this)">Abandonner ce brouillon</button>';$('modal').hidden=false}
+
+// ---- branchements sur l'existant
+{const _cf=clearForm;clearForm=function(){_cf();$('cvNotes').value='';$('callBtn').textContent='Démarrer l\'appel';$('brief').innerHTML='';$('tplBox').innerHTML='';$('lastRx').innerHTML='';$('retSug').innerHTML='';C.photos=[];C.call=null;renderEva();renderPh();savedAt=0;lastSnap='';$('saveSt').hidden=true}}
+{const _rf=refresh;refresh=function(){_rf();if(C){renderTpl();renderLastRx();renderRet()}}}
+{const _cp=window.choosePat;window.choosePat=id=>{_cp(id);if(!C)return;const p=patOf(id);if(p&&!$('tcRap').value)$('tcRap').value=p.telephone||'';renderBrief();refresh()}}
+{const _rh=renderHome;renderHome=function(){_rh();const s=db.brouillon,p=s&&patOf(s.pid);if(p&&!C)$('setup').insertAdjacentHTML('afterbegin',`<div class="setup" style="margin-bottom:12px"><div><b>Consultation en cours : ${esc(patName(p))}</b><div class="note">Enregistrée le ${esc(new Date(s.t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}, rien n'a été perdu.</div></div><button class="p" onclick="restoreDraft()">Reprendre</button></div>`)}}
+window.cancelConsult=()=>{if(C&&db.brouillon&&!cancelConsult.ok){cancelConsult.ok=1;toast('Touchez encore « Quitter » pour abandonner cette consultation. Sinon, elle reste enregistrée.');setTimeout(()=>{cancelConsult.ok=0},5000);return}
+  cancelConsult.ok=0;clearInterval(callT);$('callv').hidden=true;document.body.style.overflow='';delete db.brouillon;save();C=null;go('home')};
+
 // ================= démarrage =================
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
@@ -3858,6 +4014,7 @@ function linkIn(h){const lk=(h||'').match(/^([dm])=([A-Za-z0-9_-]+)/);if(!lk)ret
   else{go('home');lk[1]==='d'?addReq(lk[2]):addMes(lk[2])}return true}
 window.addEventListener('hashchange',()=>{try{linkIn(location.hash.slice(1))}catch(e){}});
 if(!linkIn(start))go(['home','pat','docs','set','pp'].includes(start)?start:'home');
+setTimeout(()=>{if(db.brouillon&&!C&&$('modal').hidden)draftPrompt()},400);
 
 }
 </script>
