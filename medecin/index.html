@@ -356,7 +356,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .sh .meds b{font-size:13.5px}.sh .meds i{font-style:normal;color:#6e7584;font-size:12px}.sh .meds span,.sh .meds small{display:block}.sh .meds small{color:#6e7584;font-size:11px}
 .sh .rem{border-left:2px solid var(--c);padding:2px 0 2px 10px;color:#3c4250;font-size:12px}
 .sh h5{margin:10px 0 5px;color:var(--c);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #eceef3;padding-bottom:3px}
-.sh .ex2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}.sh .ex2 li{position:relative;padding-left:16px;color:#9aa0ac}.sh .ex2 li.on{color:#121826;font-weight:700}.sh .ex2 li::before{content:"";position:absolute;left:0;top:.25em;width:10px;height:10px;border-radius:2px;border:1px solid #c8cdd7;box-sizing:border-box}.sh .ex2 li.on::before{background:var(--c);border-color:var(--c)}.sh .ex2 li.on::after{content:"";position:absolute;left:3.5px;top:.36em;width:3px;height:6px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.sh .ex2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}.sh .ex2 li{position:relative;padding-left:16px;color:#9aa0ac}.sh .ex2 li.on{color:#121826;font-weight:700}.sh .ex2 li::before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--c)}.sh .sh 
 .sh .px{grid-column:1/-1;font-size:10.5px;color:#6e7584}.sh .px b{color:#121826}.sh .px .al{color:#b0261c}
 .sh .pill{display:inline-block;color:var(--c);font-weight:800;font-size:11.5px;margin:0 0 6px}
 .sh .ftr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid #eceef3;padding:10px 0 8px}
@@ -3240,7 +3240,7 @@ const EXAMS={
  BAC:{'Urines et selles':['ECBU + antibiogramme','Coproculture','Antigène H. pylori (selles)'],'Sang':['Hémocultures'],'Génital':['Prélèvement vaginal','Prélèvement urétral'],'Respiratoire':['Crachats : BAAR (Ziehl)','GeneXpert MTB/RIF','Prélèvement de gorge'],'Autres':['Pus / prélèvement de plaie + antibiogramme']},
  HOR:{'Thyroïde':['TSH','T4 libre','T3 libre'],'Grossesse et fertilité':['Bêta-hCG plasmatique','Test de grossesse urinaire','Prolactine','FSH / LH','Œstradiol','Progestérone'],'Autres':['Testostérone','Cortisol de 8 h','PSA total','Vitamine D (25-OH)']},
  IMG:{'Radiographie':['Radiographie du thorax (face)','Radiographie du thorax (face + profil)','Abdomen sans préparation (ASP)','Radiographie du rachis lombaire','Radiographie du rachis cervical','Radiographie du bassin','Radiographie des sinus','Radiographie d\'un membre (préciser)'],'Échographie':['Échographie abdominale','Échographie abdomino-pelvienne','Échographie pelvienne','Échographie obstétricale','Échographie thyroïdienne','Échographie testiculaire','Échographie mammaire','Échographie des parties molles','Doppler veineux des membres inférieurs'],'Scanner et IRM':['Scanner cérébral','Scanner thoracique','Scanner abdomino-pelvien','IRM (préciser la région)']},
- EXP:{'Cœur':['ECG','Échocardiographie','Holter ECG','MAPA (Holter tensionnel)'],'Autres':['Spirométrie','Fond d\'œil','Audiogramme','EEG','Fibroscopie œso-gastro-duodénale']}};
+ EXP:{'Cœur et vaisseaux':['ECG','Échocardiographie','Holter ECG','MAPA (Holter tensionnel)','Épreuve d\'effort','Écho-Doppler des troncs supra-aortiques','Écho-Doppler artériel des membres inférieurs','Écho-Doppler veineux des membres inférieurs'],'Respiratoire':['Spirométrie','Spirométrie avec test de réversibilité','Débit expiratoire de pointe (DEP)','Gazométrie artérielle','Oxymétrie nocturne','Polygraphie du sommeil'],'Neurologie':['EEG','EMG (électromyogramme)','Potentiels évoqués'],'Digestif':['Fibroscopie œso-gastro-duodénale','Coloscopie','Rectosigmoïdoscopie'],'ORL':['Audiogramme','Tympanométrie','Nasofibroscopie'],'Ophtalmologie':['Fond d\'œil','Acuité visuelle','Tonométrie (pression intraoculaire)','Champ visuel']}};
 const EX_CAT={},EX_GROUP={};for(const k in EXAMS)for(const g in EXAMS[k])for(const e of EXAMS[k][g]){EX_CAT[e]=k;EX_GROUP[e]=g}
 
 // Médicaments : DCI | forme | dosage (sélection = forme et dosage remplis, jamais la posologie)
@@ -3465,14 +3465,14 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
      F('bold',6.8,C);pdf.text('RENSEIGNEMENTS CLINIQUES',RX+4.5,ry+5.4);
      if(d.renseignements){F('normal',9.6,INK);pdf.text(L,RX+4.5,ry+10.6)}else{pdf.setDrawColor(190,196,208);pdf.setLineDashPattern([.6,.8],0);pdf.line(RX+4.5,ry+11.5,Rm-4,ry+11.5);pdf.line(RX+4.5,ry+16,Rm-4,ry+16);pdf.setLineDashPattern([],0)}
      ry+=bh+5}
-    y=top;F('bold',6.8,C);pdf.text('EXAMENS DEMANDÉS',Lm,y);F('normal',6.8,MUTE);pdf.text(d.examens.length+' coché'+(d.examens.length>1?'s':''),Lm+LW-1,y,{align:'right'});y+=6.5;
+    y=top;F('bold',6.8,C);pdf.text('EXAMENS DEMANDÉS',Lm,y);F('normal',6.8,MUTE);pdf.text(d.examens.length+' examen'+(d.examens.length>1?'s':''),Lm+LW-1,y,{align:'right'});y+=6.5;
 
     const GL=24,IX=Lm+GL,IW=LW-GL-1,cw=IW/2;
     for(const [k,full] of examGrid(d)){const list=full.filter(x=>x[1]).map(x=>x[0]);if(!list.length)continue;
       F('bold',6.6,MUTE);const gl=pdf.splitTextToSize(k.toUpperCase(),GL-3);F('bold',9.2,INK);const rows=[];for(let i=0;i<list.length;i+=2)rows.push([list[i],list[i+1]].filter(Boolean).map(e=>pdf.splitTextToSize(e,cw-6)));
       const rh=rows.map(r=>Math.max(...r.map(t=>t.length))*3.9+1),h=Math.max(gl.length*3.4,rh.reduce((a,b)=>a+b,0))+2;need(h);
       pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y-3.6,Lm+LW-1,y-3.6);F('bold',6.6,MUTE);pdf.text(gl,Lm,y);
-      let yy=y;rows.forEach((r,ri)=>{r.forEach((t,j)=>{const x=IX+j*cw;pdf.setFillColor(...C);pdf.roundedRect(x,yy-3,3.2,3.2,.5,.5,'F');pdf.setDrawColor(255,255,255);pdf.setLineWidth(.45);pdf.line(x+.7,yy-1.4,x+1.4,yy-.7);pdf.line(x+1.4,yy-.7,x+2.6,yy-2.3);F('bold',9.2,INK);pdf.text(t,x+5,yy)});yy+=rh[ri]});
+      let yy=y;rows.forEach((r,ri)=>{r.forEach((t,j)=>{const x=IX+j*cw;pdf.setFillColor(...C);pdf.circle(x+1,yy-1.25,.85,'F');F('bold',9.2,INK);pdf.text(t,x+4,yy)});yy+=rh[ri]});
       y+=h+1}
     const lk=(k,v,col)=>{if(!v)return;need(9);F('bold',6.8,MUTE);pdf.text(k.toUpperCase(),Lm,y);y+=3.9;F('normal',9,col||INK);const t=pdf.splitTextToSize(String(v),LW-2);need(t.length*4.2);pdf.text(t,Lm,y);y+=t.length*4.2+2.4};
     y+=1;lk('Question posée',d.question);lk('Précisions',d.region);if(d.grossesse)lk('Attention','Grossesse possible',[176,38,28]);
