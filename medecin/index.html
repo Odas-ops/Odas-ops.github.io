@@ -3160,30 +3160,45 @@ const DX=[
 
 const ACTES=['Injection intramusculaire (IM)','Injection sous-cutanée (SC)','Injection intraveineuse directe (IVD)','Perfusion intraveineuse','Pose de voie veineuse périphérique','Pansement simple','Pansement complexe / détersion','Ablation de fils ou d\'agrafes','Prise de tension artérielle','Glycémie capillaire','Prise de température','Surveillance des constantes (TA, pouls, T°, SpO₂)','Aérosol / nébulisation','Sondage urinaire','Prélèvement sanguin à domicile','Soins de stomie','Éducation thérapeutique (insuline, inhalateur)'];
 const CONSIGNES_INF='Vérifier l\'identité, les allergies et les constantes avant chaque acte. Transmettre au médecin les résultats (TA, température, glycémie) et toute réaction indésirable.';
+// Spécialités courantes : nom commercial | DCI | forme | dosage
+const SPEC=`Doliprane|Paracétamol|cp|500 mg;Doliprane|Paracétamol|cp|1000 mg;Doliprane|Paracétamol|susp. buv.|2,4 %;Efferalgan|Paracétamol|cp eff.|500 mg;Efferalgan|Paracétamol|cp eff.|1 g;Dafalgan|Paracétamol|gél|500 mg;Panadol|Paracétamol|cp|500 mg;Efferalgan codéiné|Paracétamol + codéine|cp eff.|500 mg/30 mg;
+Advil|Ibuprofène|cp|200 mg;Nurofen|Ibuprofène|cp|400 mg;Brufen|Ibuprofène|cp|400 mg;Advil enfants|Ibuprofène|susp. buv.|20 mg/mL;Voltarène|Diclofénac|cp|50 mg;Profénid|Kétoprofène|gél|100 mg;Kardégic|Acide acétylsalicylique|sachet|75 mg;Aspégic|Acide acétylsalicylique|sachet|500 mg;Topalgic|Tramadol|gél|50 mg;Tramal|Tramadol|gél|50 mg;Spasfon|Phloroglucinol|cp|80 mg;Buscopan|Butylscopolamine|cp|10 mg;
+Clamoxyl|Amoxicilline|gél|500 mg;Clamoxyl|Amoxicilline|cp|1 g;Hiconcil|Amoxicilline|gél|500 mg;Augmentin|Amoxicilline + acide clavulanique|cp|1 g/125 mg;Augmentin|Amoxicilline + acide clavulanique|susp. buv.|100 mg/12,5 mg/mL;Orelox|Cefpodoxime|cp|100 mg;Oroken|Céfixime|cp|200 mg;Zinnat|Céfuroxime|cp|500 mg;Zithromax|Azithromycine|cp|250 mg;Zeclar|Clarithromycine|cp|500 mg;Erythrocine|Érythromycine|cp|500 mg;Vibramycine|Doxycycline|cp|100 mg;Ciflox|Ciprofloxacine|cp|500 mg;Oflocet|Ofloxacine|cp|200 mg;Tavanic|Lévofloxacine|cp|500 mg;Bactrim|Cotrimoxazole|cp|800 mg/160 mg;Bactrim|Cotrimoxazole|susp. buv.|200 mg/40 mg/5 mL;Monuril|Fosfomycine-trométamol|sachet|3 g;Furadantine|Nitrofurantoïne|gél|50 mg;Flagyl|Métronidazole|cp|500 mg;Flagyl|Métronidazole|susp. buv.|125 mg/5 mL;Secnol|Secnidazole|sachet|2 g;Fasigyne|Tinidazole|cp|500 mg;Dalacine|Clindamycine|gél|300 mg;Ercéfuryl|Nifuroxazide|gél|200 mg;
+Coartem|Artéméther + luméfantrine|cp|20 mg/120 mg;Coartem dispersible|Artéméther + luméfantrine|cp disp.|20 mg/120 mg;Lonart|Artéméther + luméfantrine|cp|20 mg/120 mg;Artefan|Artéméther + luméfantrine|cp|20 mg/120 mg;Coarsucam|Artésunate + amodiaquine|cp|100 mg/270 mg;ASAQ Winthrop|Artésunate + amodiaquine|cp|100 mg/270 mg;Duo-Cotecxin|Dihydroartémisinine + pipéraquine|cp|40 mg/320 mg;Malarone|Atovaquone + proguanil|cp|250 mg/100 mg;Quinimax|Quinine|cp|500 mg;
+Zentel|Albendazole|cp|400 mg;Vermox|Mébendazole|cp|100 mg;Biltricide|Praziquantel|cp|600 mg;Stromectol|Ivermectine|cp|3 mg;Ascabiol|Benzoate de benzyle|lotion|10 %;Triflucan|Fluconazole|gél|150 mg;Daktarin|Miconazole|gel buccal|2 %;Pevaryl|Éconazole|crème|1 %;Gyno-Pevaryl|Éconazole|ovule|150 mg;Fucidine|Acide fusidique|crème|2 %;Mycostatine|Nystatine|susp. buv.|100 000 UI/mL;Zovirax|Aciclovir|cp|200 mg;Bétadine|Polyvidone iodée|solution|10 %;Diprosone|Bétaméthasone|crème|0,05 %;
+Mopral|Oméprazole|gél|20 mg;Inexium|Ésoméprazole|cp|40 mg;Inipomp|Pantoprazole|cp|40 mg;Maalox|Hydroxyde d'aluminium + magnésium|susp. buv.|sachet;Gaviscon|Alginate de sodium + bicarbonate|susp. buv.|sachet;Primpéran|Métoclopramide|cp|10 mg;Motilium|Dompéridone|cp|10 mg;Tiorfan|Racécadotril|gél|100 mg;Tiorfan nourrisson|Racécadotril|sachet|10 mg;Imodium|Lopéramide|gél|2 mg;Smecta|Diosmectite|sachet|3 g;Forlax|Macrogol 4000|sachet|10 g;Duphalac|Lactulose|sirop|10 g/15 mL;Daflon|Diosmine|cp|500 mg;Débridat|Trimébutine|cp|100 mg;Carbosylane|Charbon activé + siméticone|gél|;
+Amlor|Amlodipine|gél|5 mg;Amlor|Amlodipine|gél|10 mg;Adalate LP|Nifédipine LP|cp|20 mg;Esidrex|Hydrochlorothiazide|cp|25 mg;Fludex LP|Indapamide LP|cp|1,5 mg;Lasilix|Furosémide|cp|40 mg;Aldactone|Spironolactone|cp|25 mg;Renitec|Énalapril|cp|20 mg;Lopril|Captopril|cp|25 mg;Triatec|Ramipril|cp|5 mg;Coversyl|Périndopril|cp|5 mg;Cozaar|Losartan|cp|50 mg;Tareg|Valsartan|cp|80 mg;Micardis|Telmisartan|cp|40 mg;Ténormine|Aténolol|cp|50 mg;Cardensiel|Bisoprolol|cp|5 mg;Avlocardyl|Propranolol|cp|40 mg;Aldomet|Méthyldopa|cp|250 mg;Tahor|Atorvastatine|cp|20 mg;Crestor|Rosuvastatine|cp|10 mg;Plavix|Clopidogrel|cp|75 mg;
+Glucophage|Metformine|cp|500 mg;Glucophage|Metformine|cp|850 mg;Glucophage|Metformine|cp|1000 mg;Daonil|Glibenclamide|cp|5 mg;Diamicron|Gliclazide LM|cp|60 mg;Amarel|Glimépiride|cp|2 mg;Januvia|Sitagliptine|cp|100 mg;
+Ventoline|Salbutamol|aérosol|100 µg/dose;Bécotide|Béclométasone|aérosol|250 µg/dose;Symbicort|Budésonide + formotérol|inhalateur|200/6 µg;Singulair|Montélukast|cp|10 mg;Solupred|Prednisolone|cp|20 mg;Cortancyl|Prednisone|cp|20 mg;Célestène|Bétaméthasone|gouttes|0,05 %;Zyrtec|Cétirizine|cp|10 mg;Clarityne|Loratadine|cp|10 mg;Aerius|Desloratadine|cp|5 mg;Polaramine|Dexchlorphéniramine|cp|2 mg;Phénergan|Prométhazine|cp|25 mg;Rhinathiol|Carbocistéine|sirop|5 %;Mucosolvan|Ambroxol|sirop|30 mg/5 mL;Tussidane|Dextrométhorphane|sirop|15 mg/5 mL;Physiomer|Sérum physiologique|spray nasal|;Otrivine|Xylométazoline|spray nasal|0,1 %;
+Tardyferon B9|Fer + acide folique|cp|;Fumafer|Fumarate ferreux|cp|200 mg;Speciafoldine|Acide folique|cp|5 mg;Laroscorbine|Vitamine C|cp|500 mg;Cacit D3|Calcium + vitamine D3|sachet|;Uvedose|Vitamine D3|amp. buv.|100 000 UI;Magné B6|Magnésium + vitamine B6|cp|;
+Tobrex|Tobramycine|collyre|0,3 %;Ciloxan|Ciprofloxacine|collyre|0,3 %;Rifamycine Chibret|Rifamycine|collyre|1 000 000 UI;Maxidrol|Dexaméthasone + néomycine|collyre|;Otipax|Lidocaïne + phénazone|gouttes auric.|;
+Laroxyl|Amitriptyline|cp|25 mg;Prozac|Fluoxétine|gél|20 mg;Zoloft|Sertraline|cp|50 mg;Atarax|Hydroxyzine|cp|25 mg;Valium|Diazépam|cp|5 mg;Lexomil|Bromazépam|cp|6 mg;Tégrétol|Carbamazépine|cp|200 mg;Gardénal|Phénobarbital|cp|100 mg;Dépakine|Valproate de sodium|cp|500 mg;
+Zyloric|Allopurinol|cp|100 mg;Colchicine Opocalcium|Colchicine|cp|1 mg;Omix|Tamsulosine LP|gél|0,4 mg;Cytotec|Misoprostol|cp|200 µg;Exacyl|Acide tranexamique|cp|500 mg;Norlevo|Lévonorgestrel|cp|1,5 mg;Utrogestan|Progestérone|caps.|200 mg`.split(/;\s*/).map(s=>{const[b,d,f,g]=s.split('|');return{b:b.trim(),dci:d,f,g:g||''}});
+const genOf=name=>{const n=norm(name);if(!n)return'';const s=SPEC.find(x=>n===norm(x.b)||n.startsWith(norm(x.b)+' '));return s?s.dci:''};
 
 // ================= pédiatrie, interactions, grossesse =================
 // Doses par prise calculées au poids. Propositions à valider (âge, état clinique, fonction rénale).
 const r5=x=>Math.round(x*2)/2;
 const strength=g=>{const m=String(g||'').replace(',','.').match(/([\d.]+)\s*(mg|g|µg)?\s*(?:\/\s*([\d.]+)\s*mL)?/i);if(!m)return null;let v=+m[1];if(/^g$/i.test(m[2]||''))v*=1000;return{mg:v,ml:m[3]?+m[3]:null}};
-function qty(doseMg,l){const s=strength(l.dosage);if(!s)return Math.round(doseMg)+' mg';if(s.ml)return Math.round(doseMg)+' mg, soit '+(Math.round(doseMg/s.mg*s.ml*2)/2).toString().replace('.',',')+' mL';const n=r5(doseMg/s.mg);return Math.round(doseMg)+' mg, soit '+(n<.5?'¼':n.toString().replace('.',','))+' '+(l.forme||'cp')}
+function qty(doseMg){const d=doseMg>=100?Math.round(doseMg/5)*5:doseMg>=10?Math.round(doseMg):Math.round(doseMg*10)/10;return String(d).replace('.',',')+' mg'}
 const PED=[
- {m:/paracetamol/,f:(kg,a,l)=>{const d=Math.min(15*kg,1000);return{txt:'15 mg/kg/prise, toutes les 6 h, max 60 mg/kg/j',pos:qty(d,l)+' toutes les 6 heures si fièvre ou douleur (max 4 prises par jour)'}}},
- {m:/ibuprofene/,f:(kg,a,l,mo)=>mo<3?{txt:'Contre-indiqué avant 3 mois'}:{txt:'10 mg/kg/prise, toutes les 8 h, max 30 mg/kg/j',pos:qty(Math.min(10*kg,400),l)+' toutes les 8 heures, au cours du repas'}},
- {m:/^amoxicilline$|^amoxicilline\s*$/,f:(kg,a,l)=>({txt:'25 mg/kg/prise 2 fois par jour (50 mg/kg/j). Pneumonie de l\'enfant (OMS) : 40 mg/kg/prise 2 fois par jour.',pos:qty(Math.min(25*kg,1000),l)+' matin et soir'})},
- {m:/amoxicilline \+ acide clav/,f:(kg,a,l)=>({txt:'40 mg/kg/prise (en amoxicilline) 2 fois par jour, max 1 g/prise',pos:qty(Math.min(40*kg,1000),l)+' matin et soir, au début du repas'})},
- {m:/cotrimoxazole/,f:(kg,a,l)=>{const s=strength(l.dosage),tmp=Math.min(4*kg,160);let pos;if(s&&String(l.dosage).includes('/')){const tm=+String(l.dosage).split('/')[1].replace(/[^\d.]/g,'');pos=r5(tmp/tm)+' '+(l.forme||'cp')+' matin et soir'}return{txt:'Triméthoprime 4 mg/kg/prise 2 fois par jour (max 160 mg)',pos}}},
- {m:/metronidazole/,f:(kg,a,l)=>({txt:'10 mg/kg/prise 3 fois par jour (max 500 mg)',pos:qty(Math.min(10*kg,500),l)+' 3 fois par jour'})},
- {m:/azithromycine/,f:(kg,a,l)=>({txt:'10 mg/kg 1 fois par jour (max 500 mg), 3 jours',pos:qty(Math.min(10*kg,500),l)+' une fois par jour pendant 3 jours'})},
+ {m:/paracetamol/,f:(kg,a,l)=>{const d=Math.min(15*kg,1000);return{txt:'15 mg/kg/prise toutes les 6 h, max 60 mg/kg/j',pos:qty(d)+' par prise toutes les 6 heures si fièvre ou douleur (max 4 prises par jour)'}}},
+ {m:/ibuprofene/,f:(kg,a,l,mo)=>mo<3?{txt:'Contre-indiqué avant 3 mois'}:{txt:'10 mg/kg/prise, toutes les 8 h, max 30 mg/kg/j',pos:qty(Math.min(10*kg,400))+' par prise toutes les 8 heures, au cours du repas'}},
+ {m:/^amoxicilline$|^amoxicilline\s*$/,f:(kg,a,l)=>({txt:'25 mg/kg/prise 2 fois par jour (50 mg/kg/j). Pneumonie de l\'enfant (OMS) : 40 mg/kg/prise 2 fois par jour.',pos:qty(Math.min(25*kg,1000))+' matin et soir'})},
+ {m:/amoxicilline \+ acide clav/,f:(kg,a,l)=>({txt:'40 mg/kg/prise (en amoxicilline) 2 fois par jour, max 1 g/prise',pos:qty(Math.min(40*kg,1000))+' matin et soir, au début du repas'})},
+ {m:/cotrimoxazole/,f:(kg,a,l)=>{const s=strength(l.dosage),tmp=Math.min(4*kg,160);return{txt:'Triméthoprime 4 mg/kg/prise 2 fois par jour (max 160 mg)',pos:qty(tmp)+' de triméthoprime (soit '+qty(tmp*5)+' de sulfaméthoxazole) matin et soir'}}},
+ {m:/metronidazole/,f:(kg,a,l)=>({txt:'10 mg/kg/prise 3 fois par jour (max 500 mg)',pos:qty(Math.min(10*kg,500))+' 3 fois par jour'})},
+ {m:/azithromycine/,f:(kg,a,l)=>({txt:'10 mg/kg 1 fois par jour (max 500 mg), 3 jours',pos:qty(Math.min(10*kg,500))+' une fois par jour pendant 3 jours'})},
  {m:/artemether \+ lumef/,f:kg=>{if(kg<5)return{txt:'Moins de 5 kg : avis spécialisé'};const n=kg<15?1:kg<25?2:kg<35?3:4;return{txt:'Tranches de poids OMS (cp 20/120 mg) : 5–14 kg 1 cp · 15–24 kg 2 cp · 25–34 kg 3 cp · ≥ 35 kg 4 cp par prise, 6 prises',pos:n+' cp à H0 et à H8, puis '+n+' cp matin et soir les 2 jours suivants (6 prises), au repas',qte:String(n*6)}}},
  {m:/artesunate \+ amodiaq/,f:kg=>{if(kg<4.5)return{txt:'Moins de 4,5 kg : avis spécialisé'};const b=kg<9?['25 mg/67,5 mg',1]:kg<18?['50 mg/135 mg',1]:kg<36?['100 mg/270 mg',1]:['100 mg/270 mg',2];return{txt:'Tranches de poids OMS : 4,5–8 kg 25/67,5 · 9–17 kg 50/135 · 18–35 kg 100/270 (1 cp) · ≥ 36 kg 100/270 (2 cp), 1 fois par jour 3 jours',pos:b[1]+' cp dosé à '+b[0]+' une fois par jour pendant 3 jours',dos:b[0],qte:String(b[1]*3)}}},
- {m:/albendazole/,f:(kg,a,l,mo)=>mo<12?{txt:'Pas avant 1 an'}:{txt:'1–2 ans : 200 mg ; dès 2 ans : 400 mg en une prise',pos:(a<2?'200 mg (½ cp)':'400 mg (1 cp)')+' en une prise'}},
- {m:/^zinc/,f:(kg,a,l,mo)=>({txt:'Diarrhée (OMS) : < 6 mois 10 mg/j, ≥ 6 mois 20 mg/j, 10 à 14 jours',pos:(mo<6?'10 mg (½ cp)':'20 mg (1 cp)')+' par jour, dissous dans un peu d\'eau, pendant 10 jours'})},
+ {m:/albendazole/,f:(kg,a,l,mo)=>mo<12?{txt:'Pas avant 1 an'}:{txt:'1–2 ans : 200 mg ; dès 2 ans : 400 mg en une prise',pos:(a<2?'200 mg':'400 mg')+' en une prise'}},
+ {m:/^zinc/,f:(kg,a,l,mo)=>({txt:'Diarrhée (OMS) : < 6 mois 10 mg/j, ≥ 6 mois 20 mg/j, 10 à 14 jours',pos:(mo<6?'10 mg':'20 mg')+' par jour pendant 10 jours'})},
  {m:/sels de rehydratation|sro/,f:(kg,a)=>({txt:'Après chaque selle liquide : < 2 ans 50–100 mL · 2–10 ans 100–200 mL',pos:(a<2?'50 à 100 mL':a<10?'100 à 200 mL':'autant que souhaité')+' après chaque selle liquide, par petites gorgées'})},
- {m:/prednisolone|prednisone/,f:(kg,a,l)=>({txt:'1 à 2 mg/kg/j en 1 prise le matin (max 40 mg)',pos:qty(Math.min(1*kg,40),l)+' le matin, au repas'})},
- {m:/cetirizine/,f:(kg,a)=>a<2?{txt:'Pas avant 2 ans'}:{txt:'2–6 ans : 2,5 mg 2 fois par jour ; dès 6 ans : 10 mg/j',pos:a<6?'2,5 mg (5 gouttes) matin et soir':'10 mg (1 cp) le soir'}},
- {m:/ondansetron/,f:(kg,a,l)=>({txt:'0,15 mg/kg/prise (max 4 mg)',pos:qty(Math.min(.15*kg,4),l)+' si vomissements, maximum 2 fois par jour'})},
- {m:/fer|sulfate ferreux/,f:(kg,a,l)=>({txt:'3 mg/kg/j de fer élément',pos:'Dose de '+Math.round(3*kg)+' mg de fer élément par jour (adapter à la présentation)'})}];
-function pedInfo(l,p,poids){if(!p||!p.naissance)return null;const a=ageY(p.naissance),mo=ageM(p.naissance);if(a>=15)return null;const n=norm(l.dci);const r=PED.find(x=>x.m.test(n));if(!r)return{warn:true,txt:'Enfant : pas de calcul automatique pour ce médicament, vérifiez la dose.'};
+ {m:/prednisolone|prednisone/,f:(kg,a,l)=>({txt:'1 à 2 mg/kg/j en 1 prise le matin (max 40 mg)',pos:qty(Math.min(1*kg,40))+' le matin, au repas'})},
+ {m:/cetirizine/,f:(kg,a)=>a<2?{txt:'Pas avant 2 ans'}:{txt:'2–6 ans : 2,5 mg 2 fois par jour ; dès 6 ans : 10 mg/j',pos:a<6?'2,5 mg matin et soir':'10 mg le soir'}},
+ {m:/ondansetron/,f:(kg,a,l)=>({txt:'0,15 mg/kg/prise (max 4 mg)',pos:qty(Math.min(.15*kg,4))+' si vomissements, maximum 2 fois par jour'})},
+ {m:/fer|sulfate ferreux/,f:(kg,a,l)=>({txt:'3 mg/kg/j de fer élément',pos:qty(3*kg)+' de fer élément par jour'})}];
+function pedInfo(l,p,poids){if(!p||!p.naissance)return null;const a=ageY(p.naissance),mo=ageM(p.naissance);if(a>=15)return null;const n=norm((l.gen||genOf(l.dci)||'')+' '+l.dci);const r=PED.find(x=>x.m.test(n));if(!r)return{warn:true,txt:'Enfant : pas de calcul automatique pour ce médicament, vérifiez la dose.'};
   if(mo<1)return{warn:true,txt:'Nouveau-né : avis spécialisé, pas de calcul automatique.'};const kg=num(poids);if(!kg)return{warn:true,txt:'Indiquez le poids (étape Sécurité ou fiche) pour calculer la dose.'};
   return Object.assign({kg},r.f(kg,a,l,mo))}
 // Interactions majeures (médicaments prescrits + traitement en cours du patient)
@@ -3200,7 +3215,7 @@ const INTER=[
  [/glibencl|glicla|glimep/,/fluconaz|cotrimox/,'Sulfamide hypoglycémiant + fluconazole/cotrimoxazole : risque d\'hypoglycémie.'],
  [/carbamaz|phenobarb/,/levonorg|progester|oestro/,'Inducteur enzymatique : contraception hormonale moins efficace.'],
  [/metronid|tinidaz|secnidaz/,/metronid|tinidaz|secnidaz/,'Deux nitro-imidazolés prescrits ensemble.',true]];
-function interactions(lines,trt){const L=lines.map(l=>({n:norm(l.dci),t:l.dci}));norm(trt).split(/[,;\n+]+/).map(s=>s.trim()).filter(s=>s.length>3).forEach(s=>L.push({n:s,t:s+' (traitement en cours)'}));const out=new Set();
+function interactions(lines,trt){const L=lines.map(l=>({n:norm((l.gen||genOf(l.dci)||'')+' '+l.dci).trim(),t:l.dci}));norm(trt).split(/[,;\n+]+/).map(s=>s.trim()).filter(s=>s.length>3).forEach(s=>L.push({n:(norm(genOf(s))+' '+s).trim(),t:s+' (traitement en cours)'}));const out=new Set();
   INTER.forEach(([a,b,msg,same])=>{for(let i=0;i<L.length;i++)for(let j=0;j<L.length;j++){if(i===j)continue;if(same&&j<i)continue;if(a.test(L[i].n)&&b.test(L[j].n)){if(same&&L[i].n.split(' ')[0]===L[j].n.split(' ')[0])continue;out.add(L[i].t+' + '+L[j].t+' : '+msg)}}});return[...out]}
 // Diagnostics de l'enfant et de la grossesse
 DX.push(
@@ -3221,7 +3236,7 @@ const DELAIS={U:'Urgence : à voir immédiatement',24:'À examiner dans les 24 h
 const site=()=>(db.medecin.site||'https://odas-ops.github.io/').replace(/\/?$/,'/');
 function payloadOf(d){const m=db.medecin,p=patOf(d.patientId);
   const o={v:2,t:d.type,n:d.numero,d:d.date,m:{n:drName(m),o:m.onmt,c:m.cabinet||'',t:m.telephone},p:{i:initials(p),a:p?age(p.naissance):'',s:p?.sexe||''}};
-  if(d.type==='O'){o.l=d.lignes.map(l=>[l.dci,l.dosage,l.forme,l.posologie,l.duree,l.quantite]);if(d.remarques)o.r=d.remarques}
+  if(d.type==='O'){o.l=d.lignes.map(l=>[l.dci,l.dosage,l.forme,l.posologie,l.duree,l.quantite,l.gen&&norm(l.gen)!==norm(l.dci)?l.gen:'']);if(d.remarques)o.r=d.remarques}
   if(isExam(d)){o.e=d.examens;if(d.urgent)o.u=1;if(d.renseignements)o.r=d.renseignements;if(d.jeun)o.j=1;if(d.region)o.g=d.region;if(d.question)o.q=d.question;if(d.grossesse)o.gp=1}
   if(d.type==='L'){o.x=d.delai;o.r=d.texte;if(d.destinataire)o.to=d.destinataire}
   if(d.type==='REC'){o.mt=d.montant;o.mo=d.moyen;if(d.ref)o.rf=d.ref}
@@ -3241,13 +3256,13 @@ function docText(d){const m=db.medecin,p=patOf(d.patientId)||{};const L=[T_(d).t
   if(isExam(d)){if(d.urgent)L.push('URGENT');if(d.jeun)L.push('Prélèvement à jeun');d.examens.forEach(e=>L.push('- '+e))}
   if(d.type==='L')L.push(DELAIS[d.delai],d.texte);
   if(d.type==='INF'){d.actes.forEach((a,i)=>L.push(`${i+1}. ${a.acte}${a.produit?' — '+a.produit:''} : ${a.frequence}, ${a.duree}`));if(d.lieu)L.push('Lieu : '+d.lieu)}
-  if(d.remarques)L.push(d.remarques);if(d.payload)L.push('','Votre espace patient : '+patientLink(d));return L.join('\n')}
+  if(d.remarques)L.push(d.remarques);L.push('','Signé : '+drName(m)+(m.specialite?', '+m.specialite:'')+(m.onmt?' · NIMT '+m.onmt:''));if(d.payload)L.push('Votre espace patient : '+patientLink(d));return L.join('\n')}
 
 // ---- aperçu (même mise en page que le PDF)
 function logoHTML(){const m=db.medecin;if(m.logoMode==='image'&&m.logo)return `<img class="lg" src="${esc(m.logo)}" alt="">`;if(m.logoMode==='mono')return `<span class="mono">${esc(mono())}</span>`;return ''}
 const mono=()=>String(db.medecin.cabinet||'Consultation Médicale').split(/\s+/).filter(w=>w.length>2||/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'C';
 function bodyHTML(d){const p=patOf(d.patientId)||{};
-  if(d.type==='O')return `<ol class="meds">${d.lignes.map(l=>`<li><b>${esc(l.dci)} ${esc(l.dosage)}</b> <i>${esc(l.forme)}</i><span>${esc(l.posologie)}</span><small>Durée : ${esc(l.duree)}${l.quantite?'&ensp;|&ensp;Quantité : '+esc(l.quantite):''}</small></li>`).join('')}</ol>${d.remarques?`<p class="rem">${esc(d.remarques)}</p>`:''}`;
+  if(d.type==='O')return `<ol class="meds">${d.lignes.map(l=>`<li><b>${esc(l.dci)} ${esc(l.dosage)}</b> <i>${esc(l.forme)}${l.gen&&norm(l.gen)!==norm(l.dci)?' · '+esc(l.gen):''}</i><span>${esc(l.posologie)}</span><small>Durée : ${esc(l.duree)}${l.quantite?'&ensp;|&ensp;Quantité : '+esc(l.quantite):''}</small></li>`).join('')}</ol>${d.remarques?`<p class="rem">${esc(d.remarques)}</p>`:''}`;
   if(d.type==='REC')return `<p style="font-size:15px">Reçu de ${esc(patName(p))} la somme de</p><p style="font-size:28px;font-weight:800;margin:4px 0">${esc(Number(d.montant).toLocaleString('fr-FR'))} FCFA</p><p>au titre d'une téléconsultation médicale du ${esc(frDate(d.date))}.</p><p><span class="lab">Mode de règlement</span>${esc(d.moyen)}${d.ref?' · réf. '+esc(d.ref):''}</p>`;
   if(d.type==='INF')return `<ol class="meds">${d.actes.map(a=>`<li><b>${esc(a.acte)}</b>${a.produit?`<span>${esc(a.produit)}</span>`:''}<small>${esc(a.frequence)}&ensp;|&ensp;Durée : ${esc(a.duree)}</small></li>`).join('')}</ol>${d.lieu?`<p><span class="lab">Lieu des soins</span>${esc(d.lieu)}</p>`:''}${d.consignes?`<p class="rem">${esc(d.consignes)}</p>`:''}`;
   if(isExam(d)){return `${d.jeun?'<p class="pill">Prélèvement à jeun (8 à 12 h)</p>':''}${examGrid(d).map(([k,l])=>`<h5>${esc(k)}</h5><ul class="ex2">${l.map(([e,on])=>`<li class="${on?'on':''}">${esc(e)}</li>`).join('')}</ul>`).join('')}
@@ -3293,9 +3308,9 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
   F('bold',10.5,INK);pdf.text(pdf.splitTextToSize(patName(p),ax-Lm-8)[0],Lm+5,y+10.6);F('normal',9.6,INK);pdf.text(age(p.naissance)||'—',ax,y+10.6);pdf.text(p.sexe||'—',sx,y+10.6);
   y+=PH+10;
   if(d.type==='O'){d.lignes.forEach((l,i)=>{need(15);F('bold',9,C);pdf.text((i+1)+'.',Lm,y);const x=Lm+6;
-      F('bold',10.4,INK);const n1=`${l.dci} ${l.dosage}`.trim();pdf.text(n1,x,y);if(l.forme){const w=pdf.getTextWidth(n1+' ');F('normal',9,MUTE);pdf.text(l.forme,x+w,y)}y+=4.9;
+      F('bold',10.4,INK);const n1=`${l.dci} ${l.dosage}`.trim();pdf.text(n1,x,y);{const ex=[l.forme,l.gen&&norm(l.gen)!==norm(l.dci)?l.gen:''].filter(Boolean).join(' · ');if(ex){const w=pdf.getTextWidth(n1+' ');F('normal',8.6,MUTE);pdf.text(pdf.splitTextToSize(ex,Rm-x-w)[0],x+w,y)}}y+=4.9;
       write(l.posologie,x,Rm-x,9.4,'normal',INK,4.4);write('Durée : '+l.duree+(l.quantite?'     Quantité : '+l.quantite:''),x,Rm-x,8,'normal',MUTE,4);
-      y+=2;if(i<d.lignes.length-1){pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(x,y,Rm,y)}y+=5});
+      y+=1.6;if(i<d.lignes.length-1){pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(x,y,Rm,y)}y+=4.4});
     if(d.remarques){y+=1;need(10);const t0=y;write(d.remarques,Lm+4,Rm-Lm-4,8.8,'normal',[60,66,80],4.3);pdf.setFillColor(...C);pdf.rect(Lm,t0-3.4,.7,y-t0+1,'F');y+=2}}
   if(d.type==='REC'){write('Reçu de '+patName(p)+' la somme de',Lm,ZW,10,'normal',INK,5);y+=3;F('bold',22,INK);pdf.text(String(d.montant).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' FCFA',Lm,y+4);y+=14;write('au titre d\'une téléconsultation médicale du '+frDate(d.date)+'.',Lm,ZW,10,'normal',INK,5);y+=4;F('normal',6.4,MUTE);pdf.text('MODE DE RÈGLEMENT',Lm,y);y+=4;write(d.moyen+(d.ref?'  ·  réf. '+d.ref:''),Lm,ZW,10,'bold',INK,5)}
   if(d.type==='INF'){d.actes.forEach((a,i)=>{need(14);F('bold',9,C);pdf.text((i+1)+'.',Lm,y);const x=Lm+6;write(a.acte,x,Rm-x,10.4,'bold',INK,4.9);if(a.produit)write(a.produit,x,Rm-x,9.4,'normal',INK,4.4);write(a.frequence+'     Durée : '+a.duree,x,Rm-x,8,'normal',MUTE,4);y+=2;if(i<d.actes.length-1){pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(x,y,Rm,y)}y+=5});
@@ -3317,6 +3332,7 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
   if(['O','INF'].includes(d.type)){const n=d.type==='O'?d.lignes.length:d.actes.length;F('normal',7.4,MUTE);need(6);pdf.text(n+(d.type==='O'?(n>1?' médicaments prescrits':' médicament prescrit'):(n>1?' actes prescrits':' acte prescrit')),Rm,y,{align:'right'});if(d.type==='O'){pdf.text('Ordonnance valable 3 mois',Lm,y)}y+=3}
   if(['O','INF'].includes(d.type)&&FOOT-4-y>14){const z0=y+2,z1=FOOT-5;pdf.setDrawColor(196,201,212);pdf.setLineWidth(.25);pdf.line(Lm+ZW*.35,z0,Rm,z0);pdf.line(Rm,z0,Lm,z1);pdf.line(Lm,z1,Lm+ZW*.65,z1)}
   // pied de page
+  const footer=()=>{
   const y0=FOOT;pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y0,Rm,y0);
   if(d.payload){try{const q=qrcode(0,'L');q.addData(verifLink(d),'Byte');q.make();const n=q.getModuleCount(),sz=24/n;pdf.setFillColor(...INK);for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))pdf.rect(Lm+c*sz,y0+5+r*sz,sz+.01,sz+.01,'F')}catch(e){}
     F('normal',6.6,MUTE);pdf.text('Scanner pour vérifier',Lm+27,y0+9);F('bold',7.6,INK);pdf.text(d.code,Lm+27,y0+13)}
@@ -3325,13 +3341,15 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
   if(m.signature){try{pdf.addImage(m.signature,'PNG',Rm-40,gr?y0+6:y0+13,40,12.8)}catch(e){}}
   if(m.cachet){try{if(gr)pdf.addImage(m.cachet,'PNG',Rm-48,y0+(land?16:19),48,land?17.6:19.2);else pdf.addImage(m.cachet,'PNG',Rm-56,y0+7,30,30)}catch(e){}}
   pdf.setDrawColor(...HAIR);pdf.line(0,H-6.5,W,H-6.5);F('normal',6.6,MUTE);pdf.text('Document établi en téléconsultation  ·  '+d.numero,W/2,H-3,{align:'center'});
+  };
+  const NP=pdf.getNumberOfPages();for(let i=1;i<=NP;i++){pdf.setPage(i);footer()}
   const np=pdf.getNumberOfPages();if(np>1)for(let i=1;i<=np;i++){pdf.setPage(i);F('normal',6.6,MUTE);pdf.text(i+'/'+np,Rm,H-9.5,{align:'right'})}
   return pdf}
 const docName=d=>d.numero+'.pdf';
 const pdfFile=d=>new File([buildPDF(d).output('blob')],docName(d),{type:'application/pdf'});
 function pdfDoc(d){try{buildPDF(d).save(docName(d));toast('PDF enregistré dans vos téléchargements')}catch(e){toast('Téléchargement impossible ici : ouvrez le fichier dans Chrome')}}
 async function shareDocs(list){let files;try{files=list.map(pdfFile)}catch(e){toast('PDF impossible ici');return}
-  const p=patOf(list[0].patientId);const text='Vos documents médicaux.\nVotre espace patient : '+patientLink(list.find(d=>d.type==='O')||list[0]);
+  const p=patOf(list[0].patientId);const text='Vos documents médicaux, établis et signés par '+drName(db.medecin)+'.\nVotre espace patient : '+patientLink(list.find(d=>d.type==='O')||list[0]);
   if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text,title:'Documents médicaux'})}catch(e){}}
   else{list.forEach(pdfDoc);window.open('https://wa.me/'+(p?waNum(p.telephone):'')+'?text='+encodeURIComponent(text),'_blank');toast('PDF téléchargés : dans WhatsApp, touchez le trombone et joignez-les. Pour un envoi en un geste, utilisez l\'outil depuis votre site (https).')}}
 function waText(d){const p=patOf(d.patientId);window.open('https://wa.me/'+(p?waNum(p.telephone):'')+'?text='+encodeURIComponent(docText(d)),'_blank')}
@@ -3602,38 +3620,38 @@ const GROSS=/doxycyc|ciproflox|oflox|levoflox|fluconaz|misopro|methotrex|ibuprof
 function lineHTML(){return `<div class="ln"><div class="dl"><label>Médicament</label><input class="l-dci" placeholder="Rechercher (DCI)" autocomplete="off"><div class="dxl" hidden></div><div class="pedh"></div></div><div><label>Forme</label><input class="l-forme"></div><div><label>Dosage</label><input class="l-dos"></div><div><label>Posologie</label><input class="l-pos" placeholder="ex. 1 cp matin et soir"></div><div><label>Durée</label><input class="l-dur" placeholder="5 jours"></div><div><label>Qté</label><input class="l-qte"></div><button class="d" title="Retirer" onclick="this.parentElement.remove();refresh()">✕</button></div>`}
 window.addLine=()=>$('oLines').insertAdjacentHTML('beforeend',lineHTML());
 $('oLines').addEventListener('input',e=>{warnOk=false;const i=e.target;if(!i.classList.contains('l-dci'))return;const q=norm(i.value),box=i.nextElementSibling;
-  const l=q.length<2?[]:allDrugs().filter(x=>norm(x.d).includes(q)).slice(0,10);box.hidden=!l.length;
-  box.innerHTML=l.map((x,j)=>`<button type="button" onmousedown="event.preventDefault()" data-j="${j}"><b>${esc(x.d)}</b> <span class="note">${esc(x.f)} ${esc(x.g)}</span></button>`).join('');box._l=l});
+  const l=q.length<2?[]:SPEC.filter(x=>norm(x.b).includes(q)||norm(x.dci).startsWith(q)).map(x=>({d:x.b,gen:x.dci,f:x.f,g:x.g})).concat(allDrugs().filter(x=>norm(x.d).includes(q))).slice(0,12);box.hidden=!l.length;
+  box.innerHTML=l.map((x,j)=>`<button type="button" onmousedown="event.preventDefault()" data-j="${j}"><b>${esc(x.d)}</b> <span class="note">${x.gen?esc(x.gen)+' · ':''}${esc(x.f)} ${esc(x.g)}</span></button>`).join('');box._l=l});
 $('oLines').addEventListener('click',e=>{const b=e.target.closest('.dl .dxl button');if(!b)return;const box=b.parentElement,x=box._l[+b.dataset.j],ln=box.closest('.ln');
-  ln.querySelector('.l-dci').value=x.d;ln.querySelector('.l-forme').value=x.f;ln.querySelector('.l-dos').value=x.g;box.hidden=true;ln.querySelector('.l-pos').focus();refresh()});
+  ln.querySelector('.l-dci').value=x.d;ln.querySelector('.l-dci').dataset.gen=x.gen||'';ln.querySelector('.l-forme').value=x.f;ln.querySelector('.l-dos').value=x.g;box.hidden=true;ln.querySelector('.l-pos').focus();refresh()});
 $('oLines').addEventListener('focusout',e=>{if(e.target.classList.contains('l-dci'))setTimeout(()=>{const b=e.target.nextElementSibling;if(b)b.hidden=true},150)});
 function actHTML(){return `<div class="ln"><div><label>Acte</label><input class="a-acte" list="actes" placeholder="ex. Injection IM"></div><div style="grid-column:span 2"><label>Produit, dose</label><input class="a-prod" placeholder="ex. Ceftriaxone 1 g"></div><div><label>Fréquence</label><input class="a-freq" placeholder="1 fois par jour"></div><div><label>Durée</label><input class="a-dur" placeholder="3 jours"></div><div></div><button class="d" title="Retirer" onclick="this.parentElement.remove();refresh()">✕</button></div>`}
 window.addAct=()=>{$('iLines').insertAdjacentHTML('beforeend',actHTML());$('actes').innerHTML=ACTES.map(a=>`<option value="${esc(a)}">`).join('')};
 function readActs(){return[...document.querySelectorAll('#iLines .ln')].map(r=>({acte:r.querySelector('.a-acte').value.trim(),produit:r.querySelector('.a-prod').value.trim(),frequence:r.querySelector('.a-freq').value.trim(),duree:r.querySelector('.a-dur').value.trim()})).filter(a=>a.acte)}
 function infCheck(){const a=C&&!$('infBox').hidden?readActs():[],B=[],W=[];a.forEach(x=>{if(!x.frequence||!x.duree)B.push(x.acte+' : fréquence et durée obligatoires.');if(C.mode==='tele'&&/inject|perfus|ivd|\bim\b|\bsc\b|veine/i.test(x.acte))W.push(x.acte+' : acte injectable décidé à distance. L\'infirmier contrôle constantes et allergies avant l\'acte.')});setHTML($('iChecks'),B.map(x=>`<div class="alert">${esc(x)}</div>`).join('')+W.map(x=>`<div class="warn">${esc(x)}</div>`).join(''));return{B,W}}
-function readLines(){return[...document.querySelectorAll('#oLines .ln')].map(r=>({dci:r.querySelector('.l-dci').value.trim(),forme:r.querySelector('.l-forme').value.trim(),dosage:r.querySelector('.l-dos').value.trim(),posologie:r.querySelector('.l-pos').value.trim(),duree:r.querySelector('.l-dur').value.trim(),quantite:r.querySelector('.l-qte').value.trim()})).filter(l=>l.dci)}
+function readLines(){return[...document.querySelectorAll('#oLines .ln')].map(r=>({dci:r.querySelector('.l-dci').value.trim(),gen:genOf(r.querySelector('.l-dci').value),forme:r.querySelector('.l-forme').value.trim(),dosage:r.querySelector('.l-dos').value.trim(),posologie:r.querySelector('.l-pos').value.trim(),duree:r.querySelector('.l-dur').value.trim(),quantite:r.querySelector('.l-qte').value.trim()})).filter(l=>l.dci)}
 function durDays(s){const n=num(s);if(n===null)return 0;const t=norm(s);return /mois/.test(t)?n*30:/sem/.test(t)?n*7:n}
 let warnOk=false;
 function ordCheck(){const p=patOf($('tcPat').value),lines=C&&C.mode!=='ex'&&!$('rxBox').hidden?readLines():[],B=[],W=[];const t=tri(),tele=C?.mode==='tele';
   if(p&&p.allergies){const al=norm(p.allergies).split(/[,;\/]+/).map(s=>s.trim()).filter(s=>s.length>2);
-    lines.forEach(l=>{const d=norm(l.dci);if(al.some(a=>d.includes(a)||a.includes(d)))W.push(l.dci+' : allergie notée ('+p.allergies+').')});
+    lines.forEach(l=>{const d=norm(l.dci+' '+(l.gen||''));if(al.some(a=>d.includes(a)||a.includes(d)))W.push(l.dci+' : allergie notée ('+p.allergies+').')});
     if(/penicil|amoxi/.test(norm(p.allergies))&&lines.some(l=>/amoxi|ampi|penicil|cloxa|oxacil/.test(norm(l.dci))))W.push('Allergie aux pénicillines et pénicilline prescrite.')}
   const PP2=patOf($('tcPat').value),kg2=$('cP').value||PP2?.poids;
-  document.querySelectorAll('#oLines .ln').forEach((r,i)=>{const l={dci:r.querySelector('.l-dci').value,forme:r.querySelector('.l-forme').value,dosage:r.querySelector('.l-dos').value},h=r.querySelector('.pedh');if(!h)return;const I=l.dci?pedInfo(l,PP2,kg2):null;
+  document.querySelectorAll('#oLines .ln').forEach((r,i)=>{const l={dci:r.querySelector('.l-dci').value,gen:genOf(r.querySelector('.l-dci').value),forme:r.querySelector('.l-forme').value,dosage:r.querySelector('.l-dos').value},h=r.querySelector('.pedh');if(!h)return;const I=l.dci?pedInfo(l,PP2,kg2):null;
     setHTML(h,I?`<div class="ped ${I.warn?'w':''}"><b>Enfant${I.kg?' · '+String(I.kg).replace('.',',')+' kg':''}</b> ${esc(I.txt)}${I.pos?`<br><span>${esc(I.pos)}</span> <button type="button" class="sm" onclick="usePed(${i})">Utiliser</button>`:''}</div>`:'')});
   if(lines.length)interactions(lines,PP2?.traitements||'').forEach(x=>W.push('Interaction : '+x));
-  const seen={};lines.forEach(l=>{const k=norm(l.dci).split(' ')[0];if(seen[k])W.push(l.dci+' : prescrit deux fois.');seen[k]=1});
-  if(tele)lines.forEach(l=>{const d=norm(l.dci+' '+l.forme);
+  const seen={};lines.forEach(l=>{const k=norm(l.gen||l.dci).split(' ')[0];if(seen[k])W.push(l.dci+' : prescrit deux fois.');seen[k]=1});
+  if(tele)lines.forEach(l=>{const d=norm(l.dci+' '+(l.gen||'')+' '+l.forme);
     if(INJ.test(d))B.push(l.dci+' : pas d\'injectable en téléconsultation.');
     if(ANTIPALU.test(d)&&!$('tcTdr').checked)B.push(l.dci+' : antipaludique sans TDR ou goutte épaisse positive. Demandez le test (Parasitologie).');
     if(ANTIHTA.test(d)&&t.flags?.noTA)W.push(l.dci+' : sans TA, renouvellement à l\'identique uniquement, 1 mois maximum.');
     if(ANTIDIAB.test(d)&&t.flags?.noGly)W.push(l.dci+' : sans glycémie, renouvellement à l\'identique uniquement.');
     if(durDays(l.duree)>30)W.push(l.dci+' : plus d\'un mois à distance, prévoir une consultation physique.')});
-  if((tele&&$('tcEnceinte').checked))lines.forEach(l=>{if(GROSS.test(norm(l.dci)))W.push(l.dci+' : à éviter ou contre-indiqué pendant la grossesse selon le terme.')});
+  if((tele&&$('tcEnceinte').checked))lines.forEach(l=>{if(GROSS.test(norm(l.dci+' '+(l.gen||''))))W.push(l.dci+' : à éviter ou contre-indiqué pendant la grossesse selon le terme.')});
   lines.forEach(l=>{if(!l.posologie||!l.duree)B.push(l.dci+' : posologie et durée obligatoires.')});
   setHTML($('oChecks'),B.map(x=>`<div class="alert">${esc(x)}</div>`).join('')+W.map(x=>`<div class="warn">${esc(x)}</div>`).join(''));return{B,W}}
 
-window.usePed=i=>{const r=document.querySelectorAll('#oLines .ln')[i],PP=patOf($('tcPat').value),I=pedInfo({dci:r.querySelector('.l-dci').value,forme:r.querySelector('.l-forme').value,dosage:r.querySelector('.l-dos').value},PP,$('cP').value||PP?.poids);if(!I||!I.pos)return;r.querySelector('.l-pos').value=I.pos;if(I.dos)r.querySelector('.l-dos').value=I.dos;if(I.qte&&!r.querySelector('.l-qte').value)r.querySelector('.l-qte').value=I.qte;warnOk=false;refresh()};
+window.usePed=i=>{const r=document.querySelectorAll('#oLines .ln')[i],PP=patOf($('tcPat').value),I=pedInfo({dci:r.querySelector('.l-dci').value,gen:genOf(r.querySelector('.l-dci').value),forme:r.querySelector('.l-forme').value,dosage:r.querySelector('.l-dos').value},PP,$('cP').value||PP?.poids);if(!I||!I.pos)return;r.querySelector('.l-pos').value=I.pos;if(I.dos)r.querySelector('.l-dos').value=I.dos;if(I.qte&&!r.querySelector('.l-qte').value)r.querySelector('.l-qte').value=I.qte;warnOk=false;refresh()};
 // ---- examens
 let exSel={},exX={};EXK.forEach(k=>exSel[k]=new Set());
 const exCount=()=>EXK.reduce((s,k)=>s+exSel[k].size,0);
@@ -3652,7 +3670,7 @@ $('exPane').addEventListener('change',e=>{if(e.target.id==='xJeun')exX.jeun=e.ta
 window.exAdd=()=>{const v=$('exAutre').value.trim();if(!v)return;exSel[C.tab].add(v);renderEx();refresh()};
 
 // ---- aperçu, signature, envoi
-function needSetup(){const m=db.medecin;if(!m.nom||!m.onmt){toast('Renseignez d\'abord votre nom et votre NIMT');go('set');return true}return false}
+function needSetup(){const m=db.medecin;if(!m.signature){toast('Signez d\'abord : Réglages → Signature. Vos documents porteront votre signature.');go('set');setTimeout(()=>$('sig').scrollIntoView({behavior:'smooth',block:'center'}),300);return true}if(!m.cachet){FONTS_READY.then(()=>{stampDefaults();m.cachet=makeStamp(m.stamp);m.cachetForme=m.stamp.forme==='rond'?'rond':'griffe';save()})}if(!m.nom||!m.onmt){toast('Renseignez d\'abord votre nom et votre NIMT');go('set');return true}return false}
 window.toPreview=()=>{if(!C)return;const pid=$('tcPat').value;if(!pid){toast('Choisissez le patient');$('s1').scrollIntoView({behavior:'smooth'});return}
   if(needSetup())return;const tele=C.mode==='tele',t=tri(),red=tele&&t.niveau>=2;
   if(tele&&!$('tcConsent').checked){toast('Cochez le consentement');$('s2').scrollIntoView({behavior:'smooth'});return}
@@ -3701,7 +3719,7 @@ window.voice=async b=>{if(rec&&rec.state==='recording'){rec.stop();return}
   rec.start();b.textContent='■ Arrêter et envoyer';b.classList.add('d');toast('Enregistrement… parlez dans la langue du patient')}
  catch(e){toast('Micro indisponible ici : ouvrez l\'outil depuis votre site (https)')}};
 window.shareAll=()=>{if(signed.length)shareDocs(signed)};
-window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours'}[s.rap]||'quelques jours')+'.','• Consultez immédiatement '+(s.retour?'si '+s.retour+', ou ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.'].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
+window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours'}[s.rap]||'quelques jours')+'.','• Consultez immédiatement '+(s.retour?'si '+s.retour+', ou ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.','— '+drName(db.medecin)+(db.medecin.specialite?', '+db.medecin.specialite:'')].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
 
 // ================= patients =================
 const PF={nom:'pNom',prenoms:'pPre',sexe:'pSexe',naissance:'pNai',telephone:'pTel',allergies:'pAll',antecedents:'pAnt',traitements:'pTrt'};
