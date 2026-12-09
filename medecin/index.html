@@ -204,7 +204,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
  </div>
  <div id="sent" hidden>
   <div class="card"><h2 id="sentT">Documents signés</h2><p class="note" style="margin:4px 0 0" id="sentS"></p>
-   <div class="acts"><button class="p" onclick="shareAll()">Tout envoyer au patient (WhatsApp…)</button><button onclick="sendSum()">Envoyer les conseils au patient</button><button onclick="voice(this)">Enregistrer une explication vocale</button><button onclick="dlAll()">Tout télécharger</button><button onclick="go('home')">Terminer</button></div></div>
+   <div class="acts"><button class="p" onclick="shareAll()">Tout envoyer au patient (WhatsApp…)</button><button onclick="sendSum()">Envoyer les conseils au patient</button><button onclick="dlAll()">Tout télécharger</button><button onclick="go('home')">Terminer</button></div></div>
   <div class="prev" id="sentList"></div>
  </div>
 </section>
@@ -3702,22 +3702,12 @@ window.signAll=()=>{const tele=C.mode==='tele',pid=$('tcPat').value,p=patOf(pid)
       motif:$('tcMotif').value.trim(),anamnese:$('tcAna').value.trim(),examen:$('tcExam').value.trim(),diagnostic:$('tcDx').value.trim(),cim10:C.dx?.c||'',conduite:$('tcCatx').value.trim(),suiviNote:$('tcSuiviN').value.trim(),honoraires:{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()},demandeId:C.demandeId||''};
     if(C.demandeId){const q=qOf(C.demandeId);if(q){q.statut='faite';q.consultationId=c.id}}
     const sj=$('tcSuivi').value;if(sj){const d=new Date();d.setDate(d.getDate()+(+sj));c.suiviLe=dISO(d)}db.consultations.push(c);cid=c.id}
-  const H=tele?{montant:$('fM').value,moyen:$('fMoy').value,ref:$('fRef').value.trim()}:null;if(H&&H.montant&&H.moyen&&H.moyen!=='Gratuit')drafts.push({id:uid(),type:'REC',date:todayISO(),patientId:pid,statut:'active',montant:H.montant,moyen:H.moyen,ref:H.ref});
   signed=drafts.map(d=>{delete d.brouillon;d.numero=nextNum(TYPES[d.type].pre,d.date);d.consultationId=cid;signDoc(d);db.documents.push(d);return d});save();warnOk=false;
   $('sentT').textContent=signed.length?signed.length+' document(s) signé(s)':'Consultation enregistrée';$('sentS').textContent=patName(p)+(p.telephone?' · '+p.telephone:'');
   $('sentList').innerHTML=signed.map(d=>`<div><div class="pa"><b>${esc(T_(d).lab)} · ${esc(d.numero)}</b><div class="acts" style="margin:0">${actsHTML(d)}</div></div>${sheetHTML(d)}</div>`).join('');
   lastSum={tel:p.telephone,dx:$('tcDx').value.replace(/^[A-Z]\d{2}(\.\d)?\s*—\s*/,''),cons:$('tcCatx').value.trim(),retour:$('tcSuiviN').value.trim(),rap:$('tcSuivi').value,link:signed[0]?patientLink(signed.find(d=>d.type==='O')||signed[0]):'',nom:p.prenoms||p.nom};
   show('sent');C=null;window.scrollTo(0,0);toast(signed.length?'Signé. Envoyez au patient.':'Consultation enregistrée')};
-let lastSum=null,rec=null,recChunks=[];
-window.voice=async b=>{if(rec&&rec.state==='recording'){rec.stop();return}
- try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
-  rec=new MediaRecorder(st,mt?{mimeType:mt}:{});recChunks=[];rec.ondataavailable=e=>recChunks.push(e.data);
-  rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());b.textContent='Enregistrer une explication vocale';b.classList.remove('d');
-   const ty=rec.mimeType||'audio/webm',ext=/mp4/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm',f=new File([new Blob(recChunks,{type:ty})],'explication-traitement.'+ext,{type:ty});
-   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Explication du traitement'});return}}catch(e){}
-   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('Message vocal téléchargé : joignez-le dans WhatsApp')};
-  rec.start();b.textContent='■ Arrêter et envoyer';b.classList.add('d');toast('Enregistrement… parlez dans la langue du patient')}
- catch(e){toast('Micro indisponible ici : ouvrez l\'outil depuis votre site (https)')}};
+let lastSum=null;
 window.shareAll=()=>{if(signed.length)shareDocs(signed)};
 window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours'}[s.rap]||'quelques jours')+'.','• Consultez immédiatement '+(s.retour?'si '+s.retour+', ou ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.','— '+drName(db.medecin)+(db.medecin.specialite?', '+db.medecin.specialite:'')].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
 
