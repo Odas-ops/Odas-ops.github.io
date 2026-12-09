@@ -22,6 +22,13 @@ window.REGISTRE = {
    "specialite": "Médecin généraliste",
    "cabinet": "",
    "statut": "actif"
+  },
+  "rssoVfoCg4ZQ3Y4yo3lcelJBcSncs9ENedzQr_Tl3qE": {
+   "nom": "Dr OURO-DJOBO Aboubakar Sadik",
+   "onmt": "10025223380",
+   "specialite": "Médecin généraliste",
+   "cabinet": "",
+   "statut": "actif"
   }
  },
  "annules": []
