@@ -348,7 +348,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .sh .ann,.sh .draft{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#b0261c}.sh .draft{color:#b06a00}
 .sh .pt{background:#f6f7fa;border-left:3px solid var(--c);border-radius:6px;padding:8px 12px;display:grid;grid-template-columns:2.6fr 1fr .8fr;gap:8px;margin:6px 0 14px}
 .sh .lab{display:block;font-size:8.5px;color:#6e7584;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
-.sh .bd{flex:1;overflow:hidden;display:flex;flex-direction:column}.sh .z{flex:1;width:100%;min-height:24px;margin:4px 0}.sh .cnt{text-align:right;font-size:10px;color:#8a909d;margin:6px 0 0}
+.sh .bd{flex:1;overflow:hidden;display:flex;flex-direction:column}.sh .zc{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 4px}.sh .zc::before,.sh .zc::after{content:"";width:22%;height:1px;background:var(--c)}.sh .zc i{width:5px;height:5px;background:var(--c);transform:rotate(45deg)}.sh .zt{flex:1;min-height:24px;margin:4px 0;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#e2e6ed 0 1px,transparent 1px 7px)}.sh .zt span{background:#fff;border-radius:999px;padding:2px 10px;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a909d}.sh .cnt{text-align:right;font-size:10px;color:#8a909d;margin:6px 0 0}
 .sh.land{aspect-ratio:210/148;max-width:760px}.sh.land .ex2{grid-template-columns:1fr 1fr 1fr}
 .sh .cb b,.sh h4{font-family:LBask,Georgia,serif;font-weight:400;letter-spacing:0}.sh h4{font-size:19px}
 .sh .meds{list-style:none;padding:0;margin:0;counter-reset:m}.sh .meds li{counter-increment:m;position:relative;padding:8px 0 8px 20px;border-bottom:1px solid #eceef3}.sh .meds li:last-child{border:0}
@@ -3413,7 +3413,7 @@ function sheetHTML(d){const m=db.medecin,p=patOf(d.patientId)||{},T=T_(d);
   <div class="tl"><div><h4>${esc(T.t)}</h4><div class="nd">N° ${esc(d.numero)}&emsp;${esc(frDate(d.date))}</div></div>${d.urgent?'<em>Urgent</em>':''}</div>
   ${d.statut==='annulee'?'<div class="ann">Document annulé</div>':''}${d.brouillon?'<div class="draft">Aperçu avant signature</div>':''}
   <div class="pt"><div><span class="lab">Patient</span><b>${esc(patName(p))}</b></div><div><span class="lab">Âge</span>${esc(age(p.naissance))||'—'}</div><div><span class="lab">Sexe</span>${esc(p.sexe||'—')}</div>${d.poids||d.allergies?`<div class="px">${d.poids?`Poids : <b>${esc(d.poids)} kg</b>`:''}${d.poids&&d.allergies?'&emsp;':''}${d.allergies?`Allergies : <b class="al">${esc(d.allergies)}</b>`:''}</div>`:''}</div>
-  <div class="bd">${bodyHTML(d)}${d.type==='O'||d.type==='INF'?`<p class="cnt">${(d.type==='O'?d.lignes:d.actes).length} ${d.type==='O'?'médicament(s) prescrit(s)':'acte(s) prescrit(s)'}</p>`:''}${['O','INF'].includes(d.type)?`<svg class="z" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="35,3 100,3 0,97 65,97" fill="none" stroke="#c4c9d4" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`:''}</div>
+  <div class="bd">${bodyHTML(d)}${d.type==='O'||d.type==='INF'?`<p class="cnt">${(d.type==='O'?d.lignes:d.actes).length} ${d.type==='O'?'médicament(s) prescrit(s)':'acte(s) prescrit(s)'}</p>`:''}${['O','INF'].includes(d.type)?`<div class="zc"><i></i></div><div class="zt"><span>Espace laissé vide</span></div>`:''}</div>
   <div class="ftr"><div class="qr">${d.payload?`<div class="qrb">${qrSVG(verifLink(d))}</div><span>Vérification<br>${esc(d.code)}</span>`:'<div class="qrb ph"></div><span>QR code<br>après signature</span>'}</div>
   <div class="sg"><span class="lab">Signature et cachet du médecin</span><div class="sgz${m.cachetForme==='griffe'?' gr':''}">${m.signature?`<img class="sgi" src="${esc(m.signature)}" alt="">`:''}${m.cachet?`<img class="stp" src="${esc(m.cachet)}" alt="">`:''}</div></div></div>
   <div class="strip">Document établi en téléconsultation · ${esc(d.numero)}</div></div>`}
@@ -3491,7 +3491,12 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
     write(d.texte,Lm,Rm-Lm,9.4,'normal',INK,4.5);y+=2;write('Je vous remercie de votre prise en charge. Bien confraternellement.',Lm,Rm-Lm,9.4,'normal',INK,4.5)}
   // espace libre rendu inutilisable (trait en Z) et décompte
   if(['O','INF'].includes(d.type)){const n=d.type==='O'?d.lignes.length:d.actes.length;F('normal',7.4,MUTE);need(6);pdf.text(n+(d.type==='O'?(n>1?' médicaments prescrits':' médicament prescrit'):(n>1?' actes prescrits':' acte prescrit')),Rm,y,{align:'right'});if(d.type==='O'){pdf.text('Ordonnance valable 3 mois',Lm,y)}y+=3}
-  if(['O','INF'].includes(d.type)&&FOOT-4-y>14){const z0=y+2,z1=FOOT-5;pdf.setDrawColor(196,201,212);pdf.setLineWidth(.25);pdf.line(Lm+ZW*.35,z0,Rm,z0);pdf.line(Rm,z0,Lm,z1);pdf.line(Lm,z1,Lm+ZW*.65,z1)}
+  if(['O','INF'].includes(d.type)&&FOOT-4-y>10){const zs=m.zstyle||'trame',cx=(Lm+Rm)/2,cy=y+3.5;
+    pdf.setDrawColor(...C);pdf.setLineWidth(.22);pdf.line(cx-26,cy,cx-3.2,cy);pdf.line(cx+3.2,cy,cx+26,cy);pdf.setFillColor(...C);pdf.lines([[1.5,1.5],[-1.5,1.5],[-1.5,-1.5],[1.5,-1.5]],cx,cy-1.5,[1,1],'F',true);
+    const z0=cy+5,z1=FOOT-5,h=z1-z0;
+    if(zs==='trait'&&h>14){pdf.setDrawColor(200,205,215);pdf.setLineWidth(.2);pdf.line(Rm-ZW*.08,z0,Lm+ZW*.08,z1)}
+    if(zs==='trame'&&h>14){pdf.setDrawColor(226,230,237);pdf.setLineWidth(.15);for(let k=-h;k<ZW;k+=2.6){let x1=Lm+k,y1=z1,x2=Lm+k+h,y2=z0;if(x1<Lm){y1=z1-(Lm-x1);x1=Lm}if(x2>Rm){y2=z0+(x2-Rm);x2=Rm}if(x2>x1)pdf.line(x1,y1,x2,y2)}
+      const lb='ESPACE LAISSÉ VIDE';F('bold',6.4,MUTE);const tw=pdf.getTextWidth(lb)+8;pdf.setFillColor(255,255,255);pdf.roundedRect(cx-tw/2,z0+h/2-3.2,tw,6.4,3.2,3.2,'F');pdf.text(lb,cx,z0+h/2+1,{align:'center'})}}
   // pied de page
   const footer=()=>{
   const y0=FOOT;pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y0,Rm,y0);
