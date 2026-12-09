@@ -214,3 +214,6 @@ button.p:hover{background:var(--pri-h);border-color:var(--pri-h)}
 .ap-cur{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);border-color:var(--tint-b);background:var(--tint)}
 .ap-cur b{display:block}.ap-cur span{font-size:var(--t-sm);color:var(--ink-2)}.ap-cur button.p{width:auto;min-height:48px;flex:none}
 .big svg{flex:none}
+
+.payl .ap-cp{min-height:40px;padding:6px 12px;font-size:var(--t-xs);margin-left:auto}
+.payl span{flex:none}
