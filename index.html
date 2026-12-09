@@ -1,2 +1,28 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vérification</title></head>
-<body style="font:17px/1.5 Arial,sans-serif;padding:24px"><p>Pour vérifier un document médical, scannez le QR code imprimé dessus.</p><p><a href="verif/">Page de vérification</a></p></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1a36">
+<meta name="robots" content="noindex">
+<title>Téléconsultation médicale</title>
+<link rel="preload" href="fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui.css">
+<style>
+.go{display:flex;align-items:center;gap:var(--s4);min-height:76px;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);text-decoration:none;color:var(--ink);margin-bottom:var(--s3)}
+.go:hover{border-color:var(--tint-b);color:var(--ink)}
+.go i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--pri)}
+.go b{display:block;font-family:var(--f-title);font-size:var(--t-h3);line-height:1.3}
+.go span{display:block;color:var(--ink-2);font-weight:500;font-size:var(--t-sm)}
+.go em{margin-left:auto;font-style:normal;color:var(--pri);font-size:22px}
+</style>
+</head>
+<body>
+<header><small>Téléconsultation médicale</small><h1>Bienvenue</h1></header>
+<main>
+<a class="go" href="patient/"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><div><b>Espace patient</b><span>Demander une consultation, retrouver mes documents</span></div><em aria-hidden="true">›</em></a>
+<a class="go" href="verif/"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><div><b>Vérifier un document</b><span>Pharmacie, laboratoire : scannez le QR code du document</span></div><em aria-hidden="true">›</em></a>
+<p class="note" style="text-align:center;margin-top:var(--s5)">En cas d'urgence vitale, n'utilisez pas ce service : rendez-vous aux urgences les plus proches.</p>
+</main>
+</body>
+</html>

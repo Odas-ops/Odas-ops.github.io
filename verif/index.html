@@ -5,28 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Vérification de document médical</title>
+<meta name="theme-color" content="#0a1a36">
+<link rel="preload" href="../fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../ui.css">
 <style>
-:root{--navy:#112452;--ok:#1f6f4a;--ok2:#e6f5ec;--red:#b8321c;--red2:#fdece8;--org:#9a5a00;--org2:#fff4e0;--ink:#161e2e;--mute:#6c7586;--line:#dde4f0}
-*{box-sizing:border-box}
-body{margin:0;background:#eef2f8;color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header{background:var(--navy);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px}
-header b{font-size:18px;display:block}header span{color:#c8d4f0;font-size:13px}
-main{max-width:620px;margin:0 auto;padding:18px}
-.res{border-radius:16px;padding:20px;margin-bottom:16px;border:3px solid;box-shadow:0 6px 20px rgba(10,20,50,.08)}
-.res b{display:block;font-size:28px;line-height:1.1;margin-bottom:8px}
-.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.ko{background:var(--red2);border-color:var(--red);color:var(--red)}.wa{background:var(--org2);border-color:var(--org);color:var(--org)}
-.doc{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(10,20,50,.08);margin-bottom:16px;border-top:5px solid var(--c,#1d3f8f)}
-.doc .h{padding:14px 16px;border-bottom:1px solid var(--line)}.doc .h .t{color:var(--c);font-weight:800;font-size:15px;letter-spacing:.02em}.doc .h .n{font-size:20px;font-weight:700}
-.doc .g{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.k{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
-.doc .b{padding:12px 16px}
-ol,ul{padding-left:20px;margin:6px 0}li{margin-bottom:8px}
-.urg{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px}
-.small{font-size:14px;color:var(--mute)}
+header{display:flex;align-items:center;gap:var(--s3);padding-bottom:calc(var(--s6) + var(--s2))}
+header>div{margin:0}header b{display:block;font-family:var(--f-title);font-size:var(--t-h3);line-height:1.25}header span{color:var(--on-navy-2);font-size:var(--t-xs)}
+header>svg{flex:none;margin:0}
+.res{border-radius:var(--r);padding:var(--s5) var(--s4);margin-bottom:var(--s3);border:1px solid;box-shadow:var(--sh);background:var(--surface)}
+.res b{display:flex;align-items:center;gap:10px;font-family:var(--f-title);font-size:var(--t-h1);line-height:1.15;margin-bottom:var(--s2)}
+.res b::before{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font:800 18px/1 var(--f-ui)}
+.res div{font-weight:600}
+.ok{background:var(--ok-bg);border-color:var(--ok-b);color:var(--ok)}.ok b::before{content:"✓";background:var(--ok)}
+.ko{background:var(--err-bg);border-color:var(--err-b);color:var(--err)}.ko b::before{content:"✕";background:var(--err)}
+.wa{background:var(--warn-bg);border-color:var(--warn-b);color:var(--warn)}.wa b::before{content:"i";background:var(--warn);font-family:Georgia,serif}
+.vd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:var(--s3);border-top:4px solid var(--c,var(--pri))}
+.vd .h{padding:var(--s4);border-bottom:1px solid var(--line)}.vd .h .t{color:var(--c);font-weight:800;font-size:var(--t-xs);letter-spacing:.06em}.vd .h .n{font-family:var(--f-title);font-size:var(--t-h3);font-weight:700;margin-top:2px}
+.vd .g{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);padding:var(--s4);border-bottom:1px solid var(--line);font-weight:600}
+.k{display:block;color:var(--ink-2);font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.vd .b{padding:var(--s4)}
+.urg{display:inline-block;background:var(--err);color:#fff;font-size:var(--t-xs);font-weight:800;padding:2px 8px;border-radius:6px;margin-left:6px}
+.res .small,.small{color:var(--ink-2)}
 </style>
 </head>
 <body>
-<header><svg width="34" height="34" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="#fff"/><path d="M11 7h6v4h4v6h-4v4h-6v-4H7v-6h4z" fill="#c2361f"/></svg><div><b>Vérification de document médical</b><span>Ordonnances, bulletins d'examens, lettres d'orientation</span></div></header>
+<header><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c3cfe6" stroke-width="1.5"/><circle cx="20" cy="20" r="13.5" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="1.5"/><path d="M14 20.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Vérification de document médical</b><span>Ordonnances, bulletins d'examens, lettres d'orientation</span></div></header>
 <main id="out"><p>Vérification en cours…</p></main>
 <script src="registre.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl-fast.min.js"></script>
@@ -48,7 +51,7 @@ else{try{
   const msg=ub64(m[1]),sig=ub64(m[2]),o=JSON.parse(new TextDecoder().decode(msg));
   let who=null;for(const k in (R.medecins||{})){if(nacl.sign.detached.verify(msg,sig,ub64(k))){who=R.medecins[k];break}}
   const T=TYPES[o.t]||['Document','#1d3f8f'];
-  let body=`<div class="doc" style="--c:${T[1]}"><div class="h"><div class="t">${esc(T[0]).toUpperCase()} ${o.u?'<span class="urg">URGENT</span>':''}</div><div class="n">${esc(o.n)}</div></div>
+  let body=`<div class="vd" style="--c:${T[1]}"><div class="h"><div class="t">${esc(T[0]).toUpperCase()} ${o.u?'<span class="urg">URGENT</span>':''}</div><div class="n">${esc(o.n)}</div></div>
    <div class="g"><div><span class="k">Date</span>${esc(fr(o.d))}</div><div><span class="k">Patient</span>${esc(o.p.i)} ${esc(o.p.s)} · ${esc(o.p.a)}</div>
    <div style="grid-column:1/-1"><span class="k">Prescripteur</span>${esc(o.m.n)} — NIMT ${esc(o.m.o)}${o.m.c?' — '+esc(o.m.c):''}${o.m.t?' — Tél. '+esc(o.m.t):''}</div></div><div class="b">`;
   if(o.t==='O')body+='<ol>'+o.l.map(l=>`<li><b>${esc(l[0])}</b> ${esc(l[1])} ${esc(l[2])}<br>${esc(l[3])}<br><span class="small">Durée : ${esc(l[4])}${l[5]?' · Quantité : '+esc(l[5]):''}</span></li>`).join('')+'</ol>'+(o.r?`<p><i>${esc(o.r)}</i></p>`:'');
@@ -59,11 +62,11 @@ else{try{
   body+='</div></div>';
   const annule=(R.annules||[]).includes(o.n);
   if(!Object.keys(R.medecins||{}).length)show('wa','Vérification pas encore active','<div>Aucun médecin n\'est encore enregistré sur cette page. Contactez le prescripteur.</div>',body);
-  else if(!who||who.onmt!==o.m.o)show('ko','✗ Non valide','<div>Signature non reconnue : document falsifié, modifié, ou médecin non inscrit. Ne pas délivrer ; contacter le prescripteur.</div>');
-  else if(who.statut!=='actif')show('ko','✗ Médecin suspendu','<div>L\'inscription de ce médecin est suspendue. Ne pas délivrer.</div>',body);
-  else if(annule)show('ko','✗ Document annulé','<div>Le médecin a annulé ce document. Ne pas délivrer.</div>',body);
-  else show('ok','✓ Authentique',`<div>Signé par ${esc(who.nom)} — NIMT ${esc(who.onmt)}, médecin inscrit. Aucune modification depuis la signature.</div>`,body);
-}catch(e){show('ko','✗ Non valide','<div>Le lien est incomplet ou abîmé. Rescannez le QR code.</div>')}}
+  else if(!who||who.onmt!==o.m.o)show('ko','Non valide','<div>Signature non reconnue : document falsifié, modifié, ou médecin non inscrit. Ne pas délivrer ; contacter le prescripteur.</div>');
+  else if(who.statut!=='actif')show('ko','Médecin suspendu','<div>L\'inscription de ce médecin est suspendue. Ne pas délivrer.</div>',body);
+  else if(annule)show('ko','Document annulé','<div>Le médecin a annulé ce document. Ne pas délivrer.</div>',body);
+  else show('ok','Authentique',`<div>Signé par ${esc(who.nom)} — NIMT ${esc(who.onmt)}, médecin inscrit. Aucune modification depuis la signature.</div>`,body);
+}catch(e){show('ko','Non valide','<div>Le lien est incomplet ou abîmé. Rescannez le QR code.</div>')}}
 }
 </script>
 </body>
