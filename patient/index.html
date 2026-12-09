@@ -269,7 +269,8 @@ async function vzJoin(room){VZ.ended=false;vzStage();vzSt('Ouverture de votre ca
   if(typeof Peer==='undefined'){await new Promise(ok=>{let n=0;const i=setInterval(()=>{if(typeof Peer!=='undefined'||++n>40){clearInterval(i);ok()}},150)})}
   if(typeof Peer==='undefined'){vzSt('Connexion internet trop faible pour la vidéo.',{btn:'<button onclick="location.reload()">Réessayer</button>'});return}
   vzSt('Connexion au médecin…',{spin:1});
-  VZ.peer=new Peer(Object.assign({config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]},debug:0},window.PEER_SRV||{}));
+  let ice=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];try{const r=await Promise.race([fetch('https://odas.metered.live/api/v1/turn/credentials?apiKey=bcf031a47ef05e9512dc0675ea0dfab041c4',{cache:'no-store'}),new Promise((_,ko)=>setTimeout(ko,5000))]);const j=await r.json();if(Array.isArray(j))ice=ice.concat(j)}catch(e){}
+  VZ.peer=new Peer(Object.assign({config:{iceServers:ice},debug:0},window.PEER_SRV||{}));
   VZ.peer.on('open',()=>vzDial(room));
   VZ.peer.on('disconnected',()=>{if(!VZ.ended&&VZ.peer&&!VZ.peer.destroyed)setTimeout(()=>{try{VZ.peer.reconnect()}catch(e){}},1500)});
   VZ.peer.on('error',e=>{if(VZ.ended)return;if(e.type==='peer-unavailable'){VZ.tries++;vzSt(VZ.tries>2?'Le médecin n\'a pas encore ouvert la vidéo.<br><small style="opacity:.8">Restez sur cette page : la connexion se fera dès qu\'il sera prêt.</small>':'Connexion au médecin…',{spin:1});clearTimeout(VZ.retry);VZ.retry=setTimeout(()=>vzDial(room),4000)}

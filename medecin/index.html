@@ -346,7 +346,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <label for="cH">Horaires de téléconsultation</label><input id="cH" placeholder="ex. Lun–Ven 18 h–21 h · Sam 9 h–13 h">
    <label class="ck"><input type="checkbox" id="cGratuit"> Consultations gratuites : aucun tarif ni paiement n'est affiché ou demandé</label>
    <div class="row" id="feeRow"><div><label for="cTarif">Tarif (FCFA)</label><input id="cTarif" inputmode="numeric" placeholder="5000"></div><div><label for="cFlooz">N° Flooz (Moov)</label><input id="cFlooz" inputmode="tel"></div><div><label for="cTm">N° T-Money</label><input id="cTm" inputmode="tel"></div></div>
-   <label for="mTurn">Relais vidéo Metered (facultatif)</label><input id="mTurn" placeholder="https://votre-nom.metered.live/api/v1/turn/credentials?apiKey=…" autocomplete="off" spellcheck="false"><p class="note" style="margin:4px 0 0">Aide la vidéo intégrée à passer sur les réseaux mobiles difficiles. Collez le lien affiché dans votre compte gratuit metered.ca (TURN Server › Credentials).</p>
+   <label for="mTurn">Relais vidéo Metered (facultatif)</label><input id="mTurn" placeholder="Relais déjà intégré · laissez vide" autocomplete="off" spellcheck="false"><p class="note" style="margin:4px 0 0">Votre relais Metered est déjà intégré. Ne remplissez ce champ que pour le remplacer par un autre lien (TURN Server › Show API Key).</p>
    <label for="cMsg">Message d'accueil</label><input id="cMsg" placeholder="ex. Réponse sous 2 heures pendant les horaires.">
    <div class="acts"><button class="p" onclick="saveMed()">Enregistrer</button><button onclick="copyPortal()">Copier le lien de mon espace</button></div>
    <p class="note">Après modification, publiez la mise à jour (cadre « Vérification en ligne » ci-dessous).</p></div>
@@ -4287,6 +4287,7 @@ window.pipOpen=async()=>{if(!HAS_PIP)return;if(pipW){pipW.focus();return}try{pip
 {const _cs2=window.callStart;window.callStart=()=>{_cs2();cvSide()}}
 {const _ce4=window.callEnd;window.callEnd=()=>{if(pipW){try{pipW.close()}catch(e){}pipW=null}_ce4()}}
 // ---- vidéo intégrée (WebRTC, mise en relation PeerJS, relais Metered facultatif)
+const TURN_DEF='https://odas.metered.live/api/v1/turn/credentials?apiKey=bcf031a47ef05e9512dc0675ea0dfab041c4';
 const VI={peer:null,call:null,loc:null,room:'',big:false,t0:0,lock:null,mic:true,cam:true};
 const VI_IC={big:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',small:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>',
  snap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
@@ -4302,8 +4303,8 @@ function viPatNum(){const p=C&&patOf($('tcPat').value);return waNum(($('tcRap')&
 window.viSendLink=()=>{const p=C&&patOf($('tcPat').value),m=db.medecin,dr=[m.titre||'Dr',m.nom,m.prenom].filter(Boolean).join(' ');
   const t=[`Bonjour${p&&p.prenoms?' '+titleCase(p.prenoms.split(' ')[0]):''},`,'',`Pour la vidéo avec le ${dr}, touchez ce lien (rien à installer) :`,viLink(),'','Autorisez la caméra et le micro quand votre téléphone le demande. Mettez-vous dans un endroit calme et bien éclairé.'].join('\n');
   window.open('https://wa.me/'+viPatNum()+'?text='+encodeURIComponent(t),'_blank')};
-async function viIce(){const l=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}],u=(db.medecin.turnUrl||'').trim();
-  if(/^https:\/\/[\w.-]+\.metered\.live\/api\/v1\/turn\/credentials\?apiKey=[\w-]+$/.test(u)){try{const r=await fetch(u,{cache:'no-store'});const j=await r.json();if(Array.isArray(j))return l.concat(j)}catch(e){}}
+async function viIce(){const l=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}],u=(db.medecin.turnUrl||'').trim()||TURN_DEF;
+  if(/^https:\/\/[\w.-]+\.metered\.live\/api\/v1\/turn\/credentials\?apiKey=[\w-]+$/.test(u)){try{const r=await Promise.race([fetch(u,{cache:'no-store'}),new Promise((_,ko)=>setTimeout(ko,5000))]);const j=await r.json();if(Array.isArray(j))return l.concat(j)}catch(e){}}
   return l}
 async function viMedia(){const tries=[{audio:{echoCancellation:true,noiseSuppression:true},video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}},{audio:true,video:false}];
   for(const c of tries){try{return await navigator.mediaDevices.getUserMedia(c)}catch(e){}}return null}
@@ -4333,7 +4334,7 @@ function viAnswer(c){if(VI.call&&VI.call!==c){try{VI.call.close()}catch(e){}}VI.
   c.on('close',()=>{if(VI.call!==c)return;VI.call=null;$('vtR').srcObject=null;$('vtile').classList.remove('live');VI.peer&&viStatus('Le patient a quitté la vidéo. Il peut revenir avec le même lien.',1)});
   const pc=c.peerConnection;if(pc)pc.addEventListener('iceconnectionstatechange',()=>{const s=pc.iceConnectionState;
     if(s==='disconnected')viStatus('Connexion instable… patientez');else if(s==='connected'||s==='completed')viStatus('');
-    else if(s==='failed')viStatus(db.medecin.turnUrl?'Connexion impossible sur ce réseau. Rappelez le patient sur WhatsApp.':'Connexion impossible sur ce réseau. Rappelez le patient sur WhatsApp (ou ajoutez le relais vidéo dans Paramètres).',1)})}
+    else if(s==='failed')viStatus(true?'Connexion impossible sur ce réseau. Rappelez le patient sur WhatsApp.':'Connexion impossible sur ce réseau. Rappelez le patient sur WhatsApp (ou ajoutez le relais vidéo dans Paramètres).',1)})}
 window.visioStart=async()=>{if(!C){toast('Ouvrez d\'abord une consultation');return}if(typeof Peer==='undefined'){toast('Vidéo indisponible : vérifiez la connexion internet');return}
   if(!navigator.mediaDevices||!window.RTCPeerConnection){toast('Ce navigateur ne permet pas la vidéo. Utilisez Chrome.');return}
   viTile();const d=$('vtile');d.hidden=false;document.body.classList.add('vt-on');viSize(false);viBtn(true);
