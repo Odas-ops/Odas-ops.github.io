@@ -241,7 +241,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 <section class="view" id="v-pp">
  <div class="head"><div><h1>Rendez-vous</h1><p>Les demandes de vos patients, à confirmer puis à consulter.</p></div><button onclick="copyPortal()">Lien de mon espace patient</button></div>
  <div class="grid2"><div>
-  <div class="card"><h2>Coller une demande reçue</h2><p class="note" style="margin:4px 0 0">Message WhatsApp envoyé depuis l'espace patient.</p><textarea id="ppIn" style="min-height:110px;font-size:14px;margin-top:10px"></textarea><div class="acts"><button class="p" onclick="importReq()">Ajouter à la file</button></div></div>
+  <div class="card"><h2>Ajouter une demande</h2><p class="note" style="margin:4px 0 0">Le plus simple : touchez le lien en bas du message WhatsApp du patient, la demande arrive ici toute seule. Sinon, collez le message complet ci-dessous.</p><textarea id="ppIn" style="min-height:110px;font-size:14px;margin-top:10px"></textarea><div class="acts"><button class="p" onclick="importReq()">Ajouter à la file</button></div></div>
   <div class="card"><h2>Demandes à traiter</h2><div id="qList"></div></div>
  </div><div>
   <div class="card"><h2>Agenda</h2><div id="agenda"></div></div>
@@ -3779,11 +3779,15 @@ function renderPP(){const t=todayISO(),Q=db.demandes;
 function reqPatient(r){let p=db.patients.find(x=>(r.tel&&waNum(x.telephone)===waNum(r.tel))||(norm(x.nom)===norm(r.nom)&&norm(x.prenoms)===norm(r.prenoms)));
   if(!p){p={id:uid(),creeLe:todayISO()};db.patients.push(p)}
   Object.assign(p,{nom:r.nom||p.nom,prenoms:r.prenoms||p.prenoms,sexe:r.sexe||p.sexe,naissance:r.naissance||p.naissance,telephone:r.tel||p.telephone,allergies:r.allergies||p.allergies,traitements:r.traitements||p.traitements,antecedents:r.antecedents||p.antecedents});return p}
-window.importReq=()=>{const mm=$('ppIn').value.match(/TCMES1\.([A-Za-z0-9_-]+)/);if(mm){let r;try{r=JSON.parse(dec.decode(ub64(mm[1])))}catch(e){toast('Message abîmé');return}const p=reqPatient(r);let n=0;(r.m||[]).forEach(x=>{if(!db.mesures.some(y=>y.patientId===p.id&&y.d===x.d&&y.ta===x.ta&&y.gl===x.gl&&y.po===x.po)){db.mesures.push(Object.assign({patientId:p.id},x));n++}});save();$('ppIn').value='';go('pat');editPatient(p.id);toast(n+' mesure(s) ajoutée(s) au dossier de '+patName(p));return}
-  const m=$('ppIn').value.match(/TCPAT1\.([A-Za-z0-9_-]+)/);if(!m){toast('Message non reconnu : collez le message complet du patient');return}
-  let r;try{r=JSON.parse(dec.decode(ub64(m[1])))}catch(e){toast('Message abîmé');return}
-  const p=reqPatient(r);db.demandes.push({id:uid(),recueLe:nowLocal(),r,statut:'attente',patientId:p.id,ref:r.ref||'',salle:r.salle||''});save();$('ppIn').value='';renderPP();
-  toast(r.signes?.length?'Attention : le patient signale des signes de gravité':'Demande ajoutée à la file')};
+const RQK={n:'nom',p:'prenoms',s:'sexe',b:'naissance',t:'tel',c:'cat',m:'motif',d:'desc',r:'regions',g:'signes',te:'temp',a:'ta',o:'spo2',w:'poids',e:'enceinte',al:'allergies',tr:'traitements',f:'ref'};
+function unpackReq(o){if(o.v!==2)return o;const r={signes:[],regions:[]};for(const k in RQK)if(o[k]!=null)r[RQK[k]]=o[k];r.mode={wa:'Appel WhatsApp',tel:'Appel téléphonique',vid:'Vidéo par lien'}[o.mo]||'';r.salle=o.k?'https://meet.jit.si/Consult-'+o.k:'';return r}
+function addMes(code){let r;try{r=JSON.parse(dec.decode(ub64(code)))}catch(e){toast('Lien ou message abîmé');return false}const p=reqPatient(r);let n=0;(r.m||[]).forEach(x=>{if(!db.mesures.some(y=>y.patientId===p.id&&y.d===x.d&&y.ta===x.ta&&y.gl===x.gl&&y.po===x.po)){db.mesures.push(Object.assign({patientId:p.id},x));n++}});save();go('pat');editPatient(p.id);toast(n?n+' mesure(s) ajoutée(s) au dossier de '+patName(p):'Mesures déjà enregistrées pour '+patName(p));return true}
+function addReq(code){if(db.demandes.some(q=>q.code===code)){go('pp');toast('Cette demande est déjà dans vos rendez-vous');return true}
+  let r;try{r=unpackReq(JSON.parse(dec.decode(ub64(code))))}catch(e){toast('Lien ou message abîmé');return false}
+  const p=reqPatient(r);db.demandes.push({id:uid(),code,recueLe:nowLocal(),r,statut:'attente',patientId:p.id,ref:r.ref||'',salle:r.salle||''});save();go('pp');
+  toast(r.signes?.length?'Attention : '+patName(p)+' signale des signes de gravité':'Demande de '+patName(p)+' ajoutée à vos rendez-vous');return true}
+window.importReq=()=>{const t=$('ppIn').value,mm=t.match(/(?:TCMES1\.|[#&]m=)([A-Za-z0-9_-]+)/),m=t.match(/(?:TCPAT1\.|[#&]d=)([A-Za-z0-9_-]+)/);
+  if(mm){if(addMes(mm[1]))$('ppIn').value='';return}if(!m){toast('Message non reconnu : collez le message complet du patient');return}if(addReq(m[1])){$('ppIn').value='';renderPP()}};
 const qOf=id=>db.demandes.find(q=>q.id===id);
 window.confirmRdv=id=>{const q=qOf(id),v=$('rdv_'+id).value;if(!v){toast('Choisissez la date et l\'heure');return}q.rdv=v;q.statut='confirmee';q.salle=q.salle||'https://meet.jit.si/Consult-'+hex(nacl.randomBytes(6));save();renderPP();
   const m=db.medecin,pay=[m.flooz&&'Flooz '+m.flooz,m.tmoney&&'T-Money '+m.tmoney].filter(Boolean).join(' ou ');
@@ -3844,7 +3848,11 @@ $('impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
 let start='';try{start=(location.hash||'').slice(1)}catch(e){}
-go(['home','pat','docs','set','pp'].includes(start)?start:'home');
+function linkIn(h){const lk=(h||'').match(/^([dm])=([A-Za-z0-9_-]+)/);if(!lk)return false;try{history.replaceState(null,'',location.pathname+'#pp')}catch(e){}
+  if(!db.medecin.nom&&!db.patients.length){document.body.innerHTML='<div style="max-width:420px;margin:18vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;text-align:center;color:#1b2230"><h2 style="margin:0 0 8px">Lien réservé au médecin</h2><p style="color:#5b6475">Ce lien sert à votre médecin pour ajouter votre demande à son dossier. Vous n\'avez rien d\'autre à faire ici.</p></div>'}
+  else{go('home');lk[1]==='d'?addReq(lk[2]):addMes(lk[2])}return true}
+window.addEventListener('hashchange',()=>{try{linkIn(location.hash.slice(1))}catch(e){}});
+if(!linkIn(start))go(['home','pat','docs','set','pp'].includes(start)?start:'home');
 
 }
 </script>
