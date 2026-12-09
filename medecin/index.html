@@ -116,10 +116,10 @@ main{padding:30px max(3vw,18px) 70px;max-width:1260px;width:100%}
 .verdict ul{margin:8px 0 0;padding-left:18px;color:var(--ink);font-size:13.5px}.verdict li{margin-bottom:4px}
 .v0{background:var(--ok2);border-color:var(--ok);color:var(--ok)}.v1{background:var(--org2);border-color:var(--org);color:var(--org)}.v2{background:var(--red2);border-color:var(--red);color:var(--red)}.vx{background:var(--card);border-color:var(--line);color:var(--mute)}
 details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri);font-weight:800;font-size:14px}
-.b3{position:relative;height:340px;border-radius:18px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,#1a2f66,#080e20 75%);border:1px solid #1d2b50}
+.b3{position:relative;height:340px;border-radius:18px;overflow:hidden;background:radial-gradient(70% 70% at 50% 35%,#ffffff,#e7eeff 60%,#dbe4ff);border:1px solid #dbe3f7}
 .b3c{position:absolute;inset:0}.b3c canvas{display:block;width:100%;height:100%}
-.b3h{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#8fb1e8;font-size:12px;font-weight:700;letter-spacing:.04em}
-.b3chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.b3k{min-height:32px;padding:3px 10px;font-size:12.5px;border-radius:999px;font-weight:600}.b3k.on{background:#e0453a;border-color:#e0453a;color:#fff}
+.b3h{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#7b88a8;font-size:12px;font-weight:700;letter-spacing:.04em}
+.b3chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.b3k{min-height:32px;padding:3px 10px;font-size:12.5px;border-radius:999px;font-weight:600}.b3k.on{background:#ff6f7f;border-color:#ff6f7f;color:#fff}
 .dxs{position:relative}.dxl{position:absolute;left:0;right:0;top:100%;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.14);max-height:300px;overflow:auto;margin-top:4px}
 .dxl button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);font-weight:600;padding:10px 14px;min-height:0}.dxl button code{color:var(--mute);font-size:12px;margin-right:8px}
 .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sugg button{min-height:34px;padding:4px 11px;font-size:13px;border-radius:999px;font-weight:600}
@@ -132,6 +132,8 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 @container (max-width:760px){.ln{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"d d d x" "f s du q" "p p p p"}.ln>:nth-child(1){grid-area:d}.ln>:nth-child(2){grid-area:f}.ln>:nth-child(3){grid-area:s}.ln>:nth-child(4){grid-area:p}.ln>:nth-child(5){grid-area:du}.ln>:nth-child(6){grid-area:q}.ln>button{grid-area:x;justify-self:end;align-self:end}}
 @container (max-width:460px){.ln{grid-template-columns:1fr 1fr 44px;grid-template-areas:"d d x" "f s s" "p p p" "du q q"}}
 .dl{position:relative}.dl .dxl{max-height:260px}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:8px}.exg button{min-height:40px;font-size:13px;padding:6px 10px;text-align:left}.exg button.done{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.exgp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--pri2)}.exgp p{margin:4px 0 8px;font-size:14px}
 .extabs{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}.extabs button{border-radius:999px;min-height:38px;padding:5px 13px;font-size:13.5px}.extabs button.on{background:var(--c);border-color:var(--c);color:#fff}
 .extabs button em{font-style:normal;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border-radius:999px;padding:0 7px;margin-left:6px;font-size:11.5px}.extabs button.on em{background:rgba(255,255,255,.25);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.chip{min-height:36px;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:600}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -160,7 +162,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <label class="ck"><input type="checkbox" id="tcEnceinte"> Grossesse en cours ou possible</label>
    <label for="tcCat">Motif principal</label><select id="tcCat"></select><div id="catQ"></div>
    <details class="more" open><summary>Signes de gravité</summary><div id="flags"></div></details>
-   <label>Localisation des symptômes</label><div id="body3d"></div>
+   <label>Zones indiquées par le patient (modifiables)</label><div id="body3d"></div>
    <label>Constantes mesurées (vide si non mesurée)</label>
    <div class="row"><div><label for="cT">T° (°C)</label><input id="cT" inputmode="decimal"></div><div><label for="cTA">TA</label><input id="cTA" placeholder="130/80"></div><div><label for="cFC">Pouls</label><input id="cFC" inputmode="numeric"></div><div><label for="cSp">SpO₂ %</label><input id="cSp" inputmode="numeric"></div><div><label for="cG">Glycémie g/L</label><input id="cG" inputmode="decimal"></div><div><label for="cP">Poids kg</label><input id="cP" inputmode="decimal"></div></div>
    <label class="ck" style="margin-top:12px"><input type="checkbox" id="tcTdr"> TDR ou goutte épaisse positif (résultat vu)</label>
@@ -168,7 +170,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
   <div class="card sec" id="s3"><h2><i>3</i>Consultation et diagnostic</h2>
    <label for="tcMotif">Motif</label><input id="tcMotif">
    <label for="tcAna">Histoire de la maladie</label><textarea id="tcAna"></textarea>
-   <label for="tcExam">Examen à distance</label><textarea id="tcExam" style="min-height:56px"></textarea>
+   <label for="tcExam">Examen à distance</label><div id="exg"></div><textarea id="tcExam" style="min-height:70px" placeholder="Les constatations de l'examen guidé s'ajoutent ici"></textarea>
    <label for="tcDx">Diagnostic</label><div class="dxs"><input id="tcDx" placeholder="Tapez un diagnostic ou un code CIM-10" autocomplete="off"><div class="dxl" id="dxList" hidden></div></div>
    <div id="dxSug"></div><div id="aid"></div>
    <label for="tcCatx">Conseils au patient</label><textarea id="tcCatx" style="min-height:60px"></textarea>
@@ -201,7 +203,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
  </div>
  <div id="sent" hidden>
   <div class="card"><h2 id="sentT">Documents signés</h2><p class="note" style="margin:4px 0 0" id="sentS"></p>
-   <div class="acts"><button class="p" onclick="shareAll()">Tout envoyer au patient (WhatsApp…)</button><button onclick="dlAll()">Tout télécharger</button><button onclick="go('home')">Terminer</button></div></div>
+   <div class="acts"><button class="p" onclick="shareAll()">Tout envoyer au patient (WhatsApp…)</button><button onclick="sendSum()">Envoyer les conseils au patient</button><button onclick="dlAll()">Tout télécharger</button><button onclick="go('home')">Terminer</button></div></div>
   <div class="prev" id="sentList"></div>
  </div>
 </section>
@@ -258,8 +260,9 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
    <label>Emblème</label><div class="seg" id="logoSeg"><button type="button" data-v="">Aucun</button><button type="button" data-v="mono">Monogramme</button><button type="button" data-v="image">Mon logo</button></div>
    <input type="file" id="logoFile" accept="image/*" hidden>
    <h3 style="margin-top:20px">Identité (griffe et vérification)</h3>
-   <div class="row"><div><label for="mTitre">Titre</label><input id="mTitre" placeholder="Dr"></div><div><label for="mNom">Nom et prénoms</label><input id="mNom"></div></div>
-   <div class="row"><div><label for="mSpe">Qualification</label><input id="mSpe" placeholder="Médecin généraliste"></div><div><label for="mOnmt">N° ONMT</label><input id="mOnmt"></div></div>
+   <div class="row"><div><label for="mTitre">Titre</label><input id="mTitre" placeholder="Dr"></div><div><label for="mNom">Nom de famille</label><input id="mNom" style="text-transform:uppercase"></div><div><label for="mPre">Prénoms</label><input id="mPre"></div></div>
+   <label>Ordre sur la griffe</label><div class="seg" id="ordSeg"><button type="button" data-v="np">Dr NOM Prénom</button><button type="button" data-v="pn">Dr Prénom NOM</button></div>
+   <div class="row"><div><label for="mSpe">Qualification</label><input id="mSpe" placeholder="Médecin généraliste"></div><div><label for="mOnmt">NIMT</label><input id="mOnmt"></div></div>
    <div class="acts"><button class="p" onclick="saveMed()">Enregistrer</button></div></div>
   <div class="card"><h2>Signature</h2><canvas id="sig" width="500" height="160" style="width:100%;max-width:460px;border:1.5px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;display:block;margin-top:10px"></canvas>
    <div class="acts" style="margin-top:8px"><button class="sm" onclick="clearSig()">Effacer</button><button class="sm" onclick="$('sigFile').click()">Importer une photo</button><input type="file" id="sigFile" accept="image/*" hidden><button class="p sm" onclick="saveMed()">Enregistrer</button></div></div>
@@ -292,7 +295,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 #modal[hidden]{display:none}#modal{position:fixed;inset:0;background:rgba(6,10,24,.6);backdrop-filter:blur(4px);z-index:40;display:grid;place-items:center;padding:16px}
 #modal .box{background:var(--bg);border-radius:22px;width:min(640px,100%);max-height:92vh;overflow:auto;padding:18px}
 .sh{background:#fff;color:#121826;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(10,20,50,.08),0 18px 40px rgba(10,20,50,.12);font:13px/1.5 Manrope,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;aspect-ratio:148/210;display:flex;flex-direction:column;padding:0 6%}
-.sh .hd{display:flex;align-items:center;gap:12px;padding:20px 0 12px;border-bottom:1.5px solid var(--c)}.sh .cb{flex:1}.sh .cb b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}.sh .cb span{font-size:10.5px;color:#6e7584}
+.sh .hd{display:flex;align-items:center;gap:12px;padding:20px 0 12px;border-bottom:3px double var(--c);position:relative}.sh::before{content:'';display:block;height:10px;margin:0 -7%;background:color-mix(in srgb,var(--c) 7%,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%23b8c2da' stroke-width='.6'/%3E%3Cpath d='M0 5 Q10 10 20 5 T40 5' fill='none' stroke='%23b8c2da' stroke-width='.6'/%3E%3C/svg%3E") repeat-x center}.sh .cb{flex:1}.sh .cb b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}.sh .cb span{font-size:10.5px;color:#6e7584}
 .sh .lg{width:40px;height:40px;object-fit:contain}.sh .mono{width:36px;height:36px;border:1.5px solid var(--c);border-radius:8px;display:grid;place-items:center;color:var(--c);font-weight:800;font-size:13px}
 .sh .ct{text-align:right;font-size:10.5px;color:#6e7584}
 .sh .tl{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 0 8px}.sh h4{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}.sh .nd{font-size:10.5px;color:#6e7584;margin-top:2px}
@@ -308,7 +311,8 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 .sh .meds b{font-size:13.5px}.sh .meds i{font-style:normal;color:#6e7584;font-size:12px}.sh .meds span,.sh .meds small{display:block}.sh .meds small{color:#6e7584;font-size:11px}
 .sh .rem{border-left:2px solid var(--c);padding:2px 0 2px 10px;color:#3c4250;font-size:12px}
 .sh h5{margin:10px 0 5px;color:var(--c);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #eceef3;padding-bottom:3px}
-.sh .ex2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}.sh .ex2 li{position:relative;padding-left:11px}.sh .ex2 li::before{content:"";position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--c)}
+.sh .ex2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}.sh .ex2 li{position:relative;padding-left:16px;color:#9aa0ac}.sh .ex2 li.on{color:#121826;font-weight:700}.sh .ex2 li::before{content:"";position:absolute;left:0;top:.25em;width:10px;height:10px;border-radius:2px;border:1px solid #c8cdd7;box-sizing:border-box}.sh .ex2 li.on::before{background:var(--c);border-color:var(--c)}.sh .ex2 li.on::after{content:"";position:absolute;left:3.5px;top:.36em;width:3px;height:6px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.sh .px{grid-column:1/-1;font-size:10.5px;color:#6e7584}.sh .px b{color:#121826}.sh .px .al{color:#b0261c}
 .sh .pill{display:inline-block;color:var(--c);font-weight:800;font-size:11.5px;margin:0 0 6px}
 .sh .ftr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid #eceef3;padding:10px 0 8px}
 .sh .qr{display:flex;align-items:center;gap:8px;font-size:9.5px;color:#6e7584;line-height:1.35}.sh .qrb{width:62px;height:62px}.sh .qrb svg{width:100%;height:100%;display:block}.sh .qrb.ph{border:1px dashed #c9cfdb;border-radius:4px}
@@ -3058,7 +3062,7 @@ function blank(){return{version:5,medecin:{titre:'Dr',nom:'',specialite:'',onmt:
 function fix(){const b=blank();for(const k in b)if(db[k]===undefined)db[k]=b[k];for(const k in b.medecin)if(db.medecin[k]===undefined)db.medecin[k]=b.medecin[k];
   if(db.ordonnances){for(const o of db.ordonnances)db.documents.push(Object.assign({type:'O'},o));delete db.ordonnances}
   if(db.medecin.verifUrl){db.medecin.site=db.medecin.verifUrl.replace(/verif\/?$/,'');delete db.medecin.verifUrl}
-  if(!db.medecin.cabinet&&db.medecin.adresse)db.medecin.cabinet='';delete db.medecin.adresse;delete db.dci;const st=db.medecin.stamp;if(!st.v7){st.v7=1;st.v6=1;st.forme='griffe';st.manuel=false;if(db.medecin.cachetForme!=='photo'&&db.medecin.cachet){db.medecin.cachet='';db._regen=1}}if(!db.resultats)db.resultats=[];db.version=7}
+  if(!db.medecin.cabinet&&db.medecin.adresse)db.medecin.cabinet='';delete db.medecin.adresse;delete db.dci;const st=db.medecin.stamp;if(!st.v7){st.v7=1;st.v6=1;st.forme='griffe';st.manuel=false;if(db.medecin.cachetForme!=='photo'&&db.medecin.cachet){db.medecin.cachet='';db._regen=1}}if(!db.resultats)db.resultats=[];const M=db.medecin;if(M.prenom===undefined){const w=String(M.nom||'').trim().split(/\s+/).filter(Boolean),up=w.filter(x=>x.length>1&&x===x.toUpperCase());if(w.length>1){const N=up.length&&up.length<w.length?up:[w[0]];M.nom=N.join(' ');M.prenom=w.filter(x=>!N.includes(x)).join(' ')}else M.prenom='';M.ordre='np';if(M.stamp&&!M.stamp.manuel&&M.cachet&&M.cachetForme!=='photo')db._regen=1}if(!db.medecin.v8){db.medecin.v8=1;if(M.stamp&&!M.stamp.manuel&&M.cachet&&M.cachetForme!=='photo')db._regen=1}db.version=8}
 function load(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s)db=JSON.parse(s);else{let l=null;try{l=localStorage.getItem('teleconsult_v1')}catch(e){}db=l?JSON.parse(l):blank()}if(!db.medecin.seed)db.medecin.seed=blank().medecin.seed;fix()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Stockage impossible : exportez vos données')}}
 const kp=()=>nacl.sign.keyPair.fromSeed(ub64(db.medecin.seed));
@@ -3172,6 +3176,7 @@ function signDoc(d){const msg=enc.encode(JSON.stringify(payloadOf(d)));const sig
 const verifLink=d=>site()+'verif/#'+d.payload+'.'+d.signature;
 const patientLink=d=>site()+'patient/#'+d.payload+'.'+d.signature;
 function nextNum(pre,date){const base=pre+'-'+date.replace(/-/g,'')+'-';const n=db.documents.filter(o=>(o.numero||'').startsWith(base)).length+1;return base+String(n).padStart(4,'0')}
+function examGrid(d){const k=EXK.includes(d.type)?d.type:null,sel=new Set(d.examens),out=[];if(k)for(const g in EXAMS[k]){const it=EXAMS[k][g];if(it.some(e=>sel.has(e)))out.push([g,it.map(e=>[e,sel.has(e)])])}const known=new Set(k?Object.values(EXAMS[k]).flat():[]),oth=d.examens.filter(e=>!known.has(e));if(oth.length)out.push(['Autres examens',oth.map(e=>[e,true])]);return out}
 function groupExams(list){const g={};list.forEach(e=>{const k=EX_GROUP[e]||'Autres examens';(g[k]=g[k]||[]).push(e)});return g}
 function qrSVG(t){try{const q=qrcode(0,'L');q.addData(t,'Byte');q.make();return q.createSvgTag({cellSize:3,margin:0,scalable:true})}catch(e){return''}}
 const T_=d=>TYPES[d.type]||TYPES.O;
@@ -3188,14 +3193,14 @@ const mono=()=>String(db.medecin.cabinet||'Consultation Médicale').split(/\s+/)
 function bodyHTML(d){const p=patOf(d.patientId)||{};
   if(d.type==='O')return `<ol class="meds">${d.lignes.map(l=>`<li><b>${esc(l.dci)} ${esc(l.dosage)}</b> <i>${esc(l.forme)}</i><span>${esc(l.posologie)}</span><small>Durée : ${esc(l.duree)}${l.quantite?'&ensp;|&ensp;Quantité : '+esc(l.quantite):''}</small></li>`).join('')}</ol>${d.remarques?`<p class="rem">${esc(d.remarques)}</p>`:''}`;
   if(d.type==='INF')return `<ol class="meds">${d.actes.map(a=>`<li><b>${esc(a.acte)}</b>${a.produit?`<span>${esc(a.produit)}</span>`:''}<small>${esc(a.frequence)}&ensp;|&ensp;Durée : ${esc(a.duree)}</small></li>`).join('')}</ol>${d.lieu?`<p><span class="lab">Lieu des soins</span>${esc(d.lieu)}</p>`:''}${d.consignes?`<p class="rem">${esc(d.consignes)}</p>`:''}`;
-  if(isExam(d)){const g=groupExams(d.examens);return `${d.jeun?'<p class="pill">Prélèvement à jeun (8 à 12 h)</p>':''}${Object.entries(g).map(([k,l])=>`<h5>${esc(k)}</h5><ul class="ex2">${l.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`).join('')}
+  if(isExam(d)){return `${d.jeun?'<p class="pill">Prélèvement à jeun (8 à 12 h)</p>':''}${examGrid(d).map(([k,l])=>`<h5>${esc(k)}</h5><ul class="ex2">${l.map(([e,on])=>`<li class="${on?'on':''}">${esc(e)}</li>`).join('')}</ul>`).join('')}
    ${d.region?`<p><span class="lab">Précisions</span>${esc(d.region)}</p>`:''}${d.question?`<p><span class="lab">Question posée</span>${esc(d.question)}</p>`:''}${d.grossesse?'<p class="pill">Grossesse possible</p>':''}${d.renseignements?`<p><span class="lab">Renseignements cliniques</span>${esc(d.renseignements)}</p>`:''}`}
   return `<p class="pill">${esc(DELAIS[d.delai])}</p>${d.destinataire?`<p><span class="lab">Adressé à</span>${esc(d.destinataire)}</p>`:''}<p>Cher confrère, je vous adresse ${p.sexe==='F'?'Mme':p.sexe==='M'?'M.':''} ${esc(patName(p))}${p.naissance?', '+esc(age(p.naissance)):''}, vu(e) ce jour en téléconsultation.</p><p style="white-space:pre-wrap">${esc(d.texte)}</p><p>Je vous remercie de votre prise en charge. Bien confraternellement.</p>`}
 function sheetHTML(d){const m=db.medecin,p=patOf(d.patientId)||{},T=T_(d);
   return `<div class="sh${isExam(d)?' land':''}" style="--c:${rgb(T.c)}"><div class="hd">${logoHTML()}<div class="cb"><b>${esc(m.cabinet||'Consultation médicale')}</b>${m.slogan?`<span>${esc(m.slogan)}</span>`:''}</div><div class="ct">${[m.telephone&&'Tél. '+m.telephone,m.email].filter(Boolean).map(esc).join('<br>')}</div></div>
   <div class="tl"><div><h4>${esc(T.t)}</h4><div class="nd">N° ${esc(d.numero)}&emsp;${esc(frDate(d.date))}</div></div>${d.urgent?'<em>Urgent</em>':''}</div>
   ${d.statut==='annulee'?'<div class="ann">Document annulé</div>':''}${d.brouillon?'<div class="draft">Aperçu avant signature</div>':''}
-  <div class="pt"><div><span class="lab">Patient</span><b>${esc(patName(p))}</b></div><div><span class="lab">Âge</span>${esc(age(p.naissance))||'—'}</div><div><span class="lab">Sexe</span>${esc(p.sexe||'—')}</div></div>
+  <div class="pt"><div><span class="lab">Patient</span><b>${esc(patName(p))}</b></div><div><span class="lab">Âge</span>${esc(age(p.naissance))||'—'}</div><div><span class="lab">Sexe</span>${esc(p.sexe||'—')}</div>${d.poids||d.allergies?`<div class="px">${d.poids?`Poids : <b>${esc(d.poids)} kg</b>`:''}${d.poids&&d.allergies?'&emsp;':''}${d.allergies?`Allergies : <b class="al">${esc(d.allergies)}</b>`:''}</div>`:''}</div>
   <div class="bd">${bodyHTML(d)}${d.type==='O'||d.type==='INF'?`<p class="cnt">${(d.type==='O'?d.lignes:d.actes).length} ${d.type==='O'?'médicament(s) prescrit(s)':'acte(s) prescrit(s)'}</p>`:''}<svg class="z" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="35,3 100,3 0,97 65,97" fill="none" stroke="#c4c9d4" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg></div>
   <div class="ftr"><div class="qr">${d.payload?`<div class="qrb">${qrSVG(verifLink(d))}</div><span>Vérification<br>${esc(d.code)}</span>`:'<div class="qrb ph"></div><span>QR code<br>après signature</span>'}</div>
   <div class="sg"><span class="lab">Signature et cachet du médecin</span><div class="sgz${m.cachetForme==='griffe'?' gr':''}">${m.signature?`<img class="sgi" src="${esc(m.signature)}" alt="">`:''}${m.cachet?`<img class="stp" src="${esc(m.cachet)}" alt="">`:''}</div></div></div>
@@ -3205,18 +3210,19 @@ function sheetHTML(d){const m=db.medecin,p=patOf(d.patientId)||{},T=T_(d);
 let FONT_OK=false;
 function fonts(pdf){try{pdf.addFileToVFS('MR.ttf',FONT_R);pdf.addFont('MR.ttf','Manrope','normal');pdf.addFileToVFS('MB.ttf',FONT_B);pdf.addFont('MB.ttf','Manrope','bold');pdf.addFileToVFS('LB.ttf',FONT_LB);pdf.addFont('LB.ttf','Bask','normal');pdf.addFileToVFS('LI.ttf',FONT_LI);pdf.addFont('LI.ttf','Bask','italic');FONT_OK=true}catch(e){FONT_OK=false}}
 const titleCase=s=>String(s||'').toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
-const drName=m=>((m.titre||'Dr')+' '+titleCase(m.nom)).trim();
+const drName=m=>{const N=String(m.nom||'').toUpperCase().trim(),P=titleCase(m.prenom||'').trim();return [(m.titre||'Dr'),...(m.ordre==='pn'?[P,N]:[N,P])].filter(Boolean).join(' ')};
 const b2ab=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
 const FONTS_READY=Promise.all([['LBask',FONT_LB,{}],['LBask',FONT_LI,{style:'italic'}],['MStamp',FONT_B,{}],['MStampR',FONT_R,{}]].map(([n,b,o])=>{try{const f=new FontFace(n,b2ab(b),o);document.fonts.add(f);return f.load()}catch(e){return null}}));
 function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsPDF({unit:'mm',format:'a5',orientation:land?'landscape':'portrait'});fonts(pdf);const FN=FONT_OK?'Manrope':'helvetica',SF=FONT_OK?'Bask':'times';
   const m=db.medecin,p=patOf(d.patientId)||{},T=T_(d),C=T.c,INK=[18,24,38],MUTE=[110,117,132],HAIR=[226,230,238],W=land?210:148,H=land?148:210,Lm=13,Rm=W-13,FOOT=land?H-46:H-52,ZW=Rm-Lm;
   const F=(st,sz,col)=>{pdf.setFont(FN,st==='bold'?'bold':'normal');pdf.setFontSize(sz);pdf.setTextColor(...(col||INK))};
-  let y;const header=()=>{let x=Lm;
+  const band=()=>{pdf.setFillColor(...C.map(v=>Math.round(v+(255-v)*.94)));pdf.rect(0,0,W,4.2,'F');pdf.setDrawColor(...C.map(v=>Math.round(v+(255-v)*.6)));pdf.setLineWidth(.12);for(let k=0;k<3;k++){const pts=[];for(let xx=0;xx<=W;xx+=1.5)pts.push([xx,2.1+Math.sin(xx/3.2+k*2.1)*1.3]);for(let i=1;i<pts.length;i++)pdf.line(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1])}};
+  let y;const header=()=>{band();let x=Lm;
     if(m.logoMode==='image'&&m.logo){try{pdf.addImage(m.logo,Lm,9,13,13);x=Lm+16}catch(e){}}
     else if(m.logoMode==='mono'){pdf.setDrawColor(...C);pdf.setLineWidth(.4);pdf.roundedRect(Lm,9,12,12,2.4,2.4,'S');F('bold',9,C);pdf.text(mono(),Lm+6,16.6,{align:'center'});x=Lm+16}
     pdf.setFont(SF,'normal');pdf.setFontSize(13);pdf.setTextColor(...INK);pdf.text(m.cabinet||'Consultation médicale',x,14.4);if(m.slogan){F('normal',7.6,MUTE);pdf.text(m.slogan,x,19)}
     F('normal',7.8,MUTE);[m.telephone&&'Tél. '+m.telephone,m.email].filter(Boolean).forEach((t,i)=>pdf.text(t,Rm,13.6+i*4.2,{align:'right'}));
-    pdf.setDrawColor(...C);pdf.setLineWidth(.5);pdf.line(Lm,25.5,Rm,25.5)};
+    pdf.setDrawColor(...C);pdf.setLineWidth(.6);pdf.line(Lm,25.2,Rm,25.2);pdf.setLineWidth(.15);pdf.line(Lm,26.3,Rm,26.3)};
   const newPage=()=>{pdf.addPage();header();y=34};const need=h=>{if(y+h>FOOT-3)newPage()};
   const write=(s,x,w,sz,st,col,lh)=>{F(st,sz,col);const t=pdf.splitTextToSize(String(s),w);need(t.length*lh);pdf.text(t,x,y);y+=t.length*lh};
   header();
@@ -3224,10 +3230,11 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
   F('normal',7.8,MUTE);pdf.text('N° '+d.numero+'     '+frDate(d.date),Lm,y+5);
   if(d.urgent){pdf.setFillColor(176,38,28);pdf.roundedRect(Rm-19,31.5,19,5.6,2.8,2.8,'F');F('bold',7.4,[255,255,255]);pdf.text('URGENT',Rm-9.5,35.3,{align:'center'})}
   if(d.statut==='annulee'){F('bold',10,[176,38,28]);pdf.text('DOCUMENT ANNULÉ',Rm,42,{align:'right'})}
-  y+=10;pdf.setFillColor(246,247,250);pdf.roundedRect(Lm,y,Rm-Lm,14,2,2,'F');pdf.setFillColor(...C);pdf.rect(Lm,y+3,.9,8,'F');
+  y+=10;const PX=d.poids||d.allergies,PH=PX?19.5:14;pdf.setFillColor(246,247,250);pdf.roundedRect(Lm,y,Rm-Lm,PH,2,2,'F');pdf.setFillColor(...C);pdf.rect(Lm,y+3,.9,PH-6,'F');
+  if(PX){let xx=Lm+5;F('normal',7.6,MUTE);if(d.poids){pdf.text('Poids :',xx,y+16);xx+=pdf.getTextWidth('Poids : ');F('bold',7.6,INK);pdf.text(d.poids+' kg',xx,y+16);xx+=pdf.getTextWidth(d.poids+' kg')+6}if(d.allergies){F('normal',7.6,MUTE);pdf.text('Allergies :',xx,y+16);xx+=pdf.getTextWidth('Allergies : ');F('bold',7.6,[176,38,28]);pdf.text(pdf.splitTextToSize(d.allergies,Rm-xx-3)[0],xx,y+16)}}
   const lab=(t,x,yy)=>{F('normal',6.4,MUTE);pdf.text(t.toUpperCase(),x,yy)};const ax=Lm+ZW*.64,sx=Lm+ZW*.82;lab('Patient',Lm+5,y+5);lab('Âge',ax,y+5);lab('Sexe',sx,y+5);
   F('bold',10.5,INK);pdf.text(pdf.splitTextToSize(patName(p),ax-Lm-8)[0],Lm+5,y+10.6);F('normal',9.6,INK);pdf.text(age(p.naissance)||'—',ax,y+10.6);pdf.text(p.sexe||'—',sx,y+10.6);
-  y+=24;
+  y+=PH+10;
   if(d.type==='O'){d.lignes.forEach((l,i)=>{need(15);F('bold',9,C);pdf.text((i+1)+'.',Lm,y);const x=Lm+6;
       F('bold',10.4,INK);const n1=`${l.dci} ${l.dosage}`.trim();pdf.text(n1,x,y);if(l.forme){const w=pdf.getTextWidth(n1+' ');F('normal',9,MUTE);pdf.text(l.forme,x+w,y)}y+=4.9;
       write(l.posologie,x,Rm-x,9.4,'normal',INK,4.4);write('Durée : '+l.duree+(l.quantite?'     Quantité : '+l.quantite:''),x,Rm-x,8,'normal',MUTE,4);
@@ -3237,16 +3244,19 @@ function buildPDF(d){const {jsPDF}=window.jspdf;const land=isExam(d),pdf=new jsP
     if(d.lieu){need(9);F('normal',6.4,MUTE);pdf.text('LIEU DES SOINS',Lm,y);y+=3.8;write(d.lieu,Lm,Rm-Lm,9.2,'normal',INK,4.3);y+=2}
     if(d.consignes){y+=1;need(10);const t0=y;write(d.consignes,Lm+4,Rm-Lm-4,8.6,'normal',[60,66,80],4.2);pdf.setFillColor(...C);pdf.rect(Lm,t0-3.4,.7,y-t0+1,'F')}}
   if(isExam(d)){if(d.jeun){need(8);F('bold',8,C);pdf.text('Prélèvement à jeun (8 à 12 h)',Lm,y);y+=6}
-    const g=groupExams(d.examens),NC=land?3:2,cw=ZW/NC;
-    for(const [k,list] of Object.entries(g)){need(12);F('bold',7.2,C);pdf.text(k.toUpperCase(),Lm,y);pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y+1.6,Rm,y+1.6);y+=6;
-      for(let i=0;i<list.length;i+=NC){let hmax=1;[...Array(NC).keys()].forEach(j=>{const e=list[i+j];if(!e)return;const x=Lm+j*cw;pdf.setFillColor(...C);pdf.circle(x+.8,y-1.2,.7,'F');F('normal',9.2,INK);const t=pdf.splitTextToSize(e,cw-6);pdf.text(t,x+3.5,y);hmax=Math.max(hmax,t.length)});y+=hmax*4.2+1.6;need(6)}y+=2.5}
+    const NC=land?3:2,cw=ZW/NC;
+    for(const [k,list] of examGrid(d)){need(12);F('bold',7.2,C);pdf.text(k.toUpperCase(),Lm,y);pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y+1.6,Rm,y+1.6);y+=6;
+      for(let i=0;i<list.length;i+=NC){let hmax=1;[...Array(NC).keys()].forEach(j=>{const it=list[i+j];if(!it)return;const [e,on]=it,x=Lm+j*cw;
+        if(on){pdf.setFillColor(...C);pdf.roundedRect(x,y-3,3.2,3.2,.5,.5,'F');pdf.setDrawColor(255,255,255);pdf.setLineWidth(.45);pdf.line(x+.7,y-1.4,x+1.4,y-.7);pdf.line(x+1.4,y-.7,x+2.6,y-2.3)}
+        else{pdf.setDrawColor(200,205,215);pdf.setLineWidth(.25);pdf.roundedRect(x,y-3,3.2,3.2,.5,.5,'S')}
+        F(on?'bold':'normal',8.8,on?INK:[150,156,168]);const t=pdf.splitTextToSize(e,cw-7);pdf.text(t,x+5,y);hmax=Math.max(hmax,t.length)});y+=hmax*4.1+1.5;need(6)}y+=2.5}
     const kv=(k,v)=>{if(!v)return;need(10);F('normal',6.4,MUTE);pdf.text(k.toUpperCase(),Lm,y);y+=3.8;write(v,Lm,Rm-Lm,9.2,'normal',INK,4.3);y+=2.2};
     kv('Précisions',d.region);kv('Question posée',d.question);if(d.grossesse)kv('Attention','Grossesse possible');kv('Renseignements cliniques',d.renseignements)}
   if(d.type==='L'){write(DELAIS[d.delai],Lm,Rm-Lm,10,'bold',C,4.8);y+=2;if(d.destinataire){write('Adressé à : '+d.destinataire,Lm,Rm-Lm,9.4,'normal',INK,4.5);y+=1.5}
     write(`Cher confrère, je vous adresse ${p.sexe==='F'?'Mme ':p.sexe==='M'?'M. ':''}${patName(p)}${p.naissance?', '+age(p.naissance):''}, vu(e) ce jour en téléconsultation.`,Lm,Rm-Lm,9.4,'normal',INK,4.5);y+=2;
     write(d.texte,Lm,Rm-Lm,9.4,'normal',INK,4.5);y+=2;write('Je vous remercie de votre prise en charge. Bien confraternellement.',Lm,Rm-Lm,9.4,'normal',INK,4.5)}
   // espace libre rendu inutilisable (trait en Z) et décompte
-  if(['O','INF'].includes(d.type)){const n=d.type==='O'?d.lignes.length:d.actes.length;F('normal',7.4,MUTE);need(6);pdf.text(n+(d.type==='O'?(n>1?' médicaments prescrits':' médicament prescrit'):(n>1?' actes prescrits':' acte prescrit')),Rm,y,{align:'right'});y+=3}
+  if(['O','INF'].includes(d.type)){const n=d.type==='O'?d.lignes.length:d.actes.length;F('normal',7.4,MUTE);need(6);pdf.text(n+(d.type==='O'?(n>1?' médicaments prescrits':' médicament prescrit'):(n>1?' actes prescrits':' acte prescrit')),Rm,y,{align:'right'});if(d.type==='O'){pdf.text('Ordonnance valable 3 mois',Lm,y)}y+=3}
   if(FOOT-4-y>14){const z0=y+2,z1=FOOT-5;pdf.setDrawColor(196,201,212);pdf.setLineWidth(.25);pdf.line(Lm+ZW*.35,z0,Rm,z0);pdf.line(Rm,z0,Lm,z1);pdf.line(Lm,z1,Lm+ZW*.65,z1)}
   // pied de page
   const y0=FOOT;pdf.setDrawColor(...HAIR);pdf.setLineWidth(.2);pdf.line(Lm,y0,Rm,y0);
@@ -3310,36 +3320,42 @@ function Body3D(host,opt={}){
   function toggle(r){sel.has(r)?sel.delete(r):sel.add(r);paint();opt.onChange&&opt.onChange([...sel])}
   let meshes=[],R;
   function paint(){chips.querySelectorAll('.b3k').forEach(b=>b.classList.toggle('on',sel.has(b.dataset.r)));
-    meshes.forEach(m=>{const on=sel.has(m.userData.r);m.material.color.setHex(on?0xff5a4f:0xbcd0f2);m.material.emissive.setHex(on?0x8a1508:0x0a1a3a);m.material.emissiveIntensity=on?.9:.35})}
+    meshes.forEach(m=>{const on=sel.has(m.userData.r);m.material.color.setHex(on?0xff7d8c:0x9fb6f5);m.material.emissive.setHex(on?0xff3d55:0x2a3d7a);m.userData.on=on;m.material.emissiveIntensity=on?.35:.06})}
   if(!window.THREE){host.querySelector('.b3').innerHTML='<div class="b3h" style="position:static;padding:10px 0">Vue 3D indisponible sur cet appareil : utilisez la liste.</div>';return api}
   try{
     const T=THREE,W=()=>cv.clientWidth,H=()=>cv.clientHeight;
     R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W(),H());cv.appendChild(R.domElement);
-    const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,W()/H(),.1,20);cam.position.set(0,.95,3.6);cam.lookAt(0,.85,0);
-    scene.add(new T.HemisphereLight(0xdfe9ff,0x0b1430,.9));const kl=new T.DirectionalLight(0xffffff,.9);kl.position.set(1.5,3,2.5);scene.add(kl);const rl=new T.DirectionalLight(0x6fd3ff,.8);rl.position.set(-2,1.5,-2);scene.add(rl);
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,W()/H(),.1,20);cam.position.set(0,.86,4.1);cam.lookAt(0,.84,0);
+    scene.add(new T.HemisphereLight(0xffffff,0x8e9fd0,.62));const kl=new T.DirectionalLight(0xffffff,.62);kl.position.set(1.5,3,2.5);scene.add(kl);const rl=new T.DirectionalLight(0xffc7da,.35);rl.position.set(-2,1.5,-2);scene.add(rl);
     const body=new T.Group();scene.add(body);
-    const mk=(geo,r,p,s,rz)=>{const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:0xbcd0f2,roughness:.35,metalness:.15,emissive:0x0a1a3a,emissiveIntensity:.35,transparent:true,opacity:.96}));m.position.set(...p);if(s)m.scale.set(...s);if(rz)m.rotation.z=rz;m.userData.r=r;body.add(m);meshes.push(m);return m};
+    const mat=()=>new T.MeshStandardMaterial({color:0x9fb6f5,roughness:.55,metalness:0,emissive:0x2a3d7a,emissiveIntensity:.06});
+    const mk=(geo,r,p,s,rz)=>{const m=new T.Mesh(geo,mat());m.position.set(...p);if(s)m.scale.set(...s);if(rz)m.rotation.z=rz;m.userData.r=r;body.add(m);meshes.push(m);return m};
     const cap=(r,l)=>new T.CapsuleGeometry(r,l,8,16),sph=r=>new T.SphereGeometry(r,32,24),cyl=(a,b,h)=>new T.CylinderGeometry(a,b,h,32);
-    mk(sph(.115),'Tête',[0,1.62,0],[.92,1.08,1]);mk(cyl(.05,.058,.1),'Cou',[0,1.48,0]);
+    mk(sph(.15),'Tête',[0,1.64,0],[1,1,.96]);mk(cyl(.05,.058,.1),'Cou',[0,1.48,0]);
+    const face=new T.Group();face.position.set(0,1.64,0);body.add(face);const dark=new T.MeshBasicMaterial({color:0x26314f}),pink=new T.MeshBasicMaterial({color:0xff9fb4,transparent:true,opacity:.75});
+    for(const s of [1,-1]){const e=new T.Mesh(new T.SphereGeometry(.017,16,12),dark);e.position.set(s*.052,.015,.138);face.add(e);const h=new T.Mesh(new T.SphereGeometry(.006,8,8),new T.MeshBasicMaterial({color:0xffffff}));h.position.set(s*.052+.006,.021,.152);face.add(h);
+      const c=new T.Mesh(new T.CircleGeometry(.022,24),pink);c.position.set(s*.085,-.025,.122);c.rotation.y=s*.55;face.add(c)}
+    const sm=new T.Mesh(new T.TorusGeometry(.028,.006,8,24,Math.PI),dark);sm.rotation.z=Math.PI;sm.position.set(0,-.032,.142);face.add(sm);
     const PR=[[.70,0],[.72,.12],[.76,.165],[.81,.178],[.86,.168],[.92,.152],[.98,.146],[1.04,.148],[1.10,.158],[1.18,.172],[1.27,.184],[1.34,.186],[1.39,.17],[1.43,.13],[1.455,.07],[1.46,0]];
     const prof=y=>{for(let i=1;i<PR.length;i++)if(y<=PR[i][0]){const[a,ra]=PR[i-1],[b,rb]=PR[i];return ra+(rb-ra)*(y-a)/(b-a)}return 0};
     const lathe=(a,b,r,phi0,phiL)=>{const pts=[];for(let k=0;k<=14;k++){const y=a+(b-a)*k/14;pts.push(new T.Vector2(prof(y)*(r||1),y))}return new T.LatheGeometry(pts,48,phi0||0,phiL||Math.PI*2)};
     const TS=[1.16,1,.66];mk(lathe(1.10,1.46),'Thorax',[0,0,0],TS);
-    const back=new T.Mesh(lathe(1.0,1.42,1.06,Math.PI*.62,Math.PI*.76),new T.MeshStandardMaterial({color:0xbcd0f2,roughness:.35,metalness:.15,emissive:0x0a1a3a,emissiveIntensity:.35,side:T.DoubleSide}));back.scale.set(...TS);back.userData.r='Dos';body.add(back);meshes.push(back);
+    const back=new T.Mesh(lathe(1.0,1.42,1.06,Math.PI*.62,Math.PI*.76),Object.assign(mat(),{side:T.DoubleSide}));back.scale.set(...TS);back.userData.r='Dos';body.add(back);meshes.push(back);
     mk(lathe(.98,1.10),'Épigastre',[0,0,0],TS);mk(lathe(.86,.98),'Bas-ventre',[0,0,0],TS);mk(lathe(.70,.86),'Bassin',[0,0,0],TS);
     for(const s of [1,-1]){const side=s>0?'gauche':'droite',sideF=s>0?'gauche':'droite';
       mk(sph(.068),'Épaule '+side,[s*.215,1.385,0],[1,.9,.85]);mk(cap(.048,.2),'Bras '+side,[s*.245,1.2,0],null,s*.1);mk(cap(.042,.2),'Avant-bras '+side,[s*.275,.94,.02],null,s*.05);
       mk(sph(.048),'Main '+sideF,[s*.29,.75,.03],[.9,1.45,.55]);mk(cap(.078,.3),'Cuisse '+sideF,[s*.095,.53,0]);mk(cap(.055,.28),'Jambe '+sideF,[s*.09,.17,0]);
       mk(new T.BoxGeometry(.09,.06,.2),'Pied '+side,[s*.09,-.04,.05])}
-    const ring=new T.Mesh(new T.RingGeometry(.42,.44,64),new T.MeshBasicMaterial({color:0x6fd3ff,transparent:true,opacity:.5,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=-.08;scene.add(ring);
-    const ring2=new T.Mesh(new T.RingGeometry(.55,.555,64),new T.MeshBasicMaterial({color:0x6fd3ff,transparent:true,opacity:.22,side:T.DoubleSide}));ring2.rotation.x=-Math.PI/2;ring2.position.y=-.08;scene.add(ring2);
+    const shadow=new T.Mesh(new T.CircleGeometry(.36,48),new T.MeshBasicMaterial({color:0x8fa3d9,transparent:true,opacity:.18}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.075;scene.add(shadow);
+    const ring=new T.Mesh(new T.RingGeometry(.42,.435,64),new T.MeshBasicMaterial({color:0x9fb6ff,transparent:true,opacity:.6,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=-.08;scene.add(ring);
+    const ring2=new T.Mesh(new T.RingGeometry(.55,.556,64),new T.MeshBasicMaterial({color:0xffb3c7,transparent:true,opacity:.5,side:T.DoubleSide}));ring2.rotation.x=-Math.PI/2;ring2.position.y=-.08;scene.add(ring2);
     let rot=0,drag=null,moved=0,auto=true;const ray=new T.Raycaster(),v=new T.Vector2();
     R.domElement.style.touchAction='pan-y';
     R.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:rot};moved=0;auto=false});
     addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));rot=drag.r+dx*.012});
     addEventListener('pointerup',e=>{if(drag&&moved<6&&e.target===R.domElement){const b=R.domElement.getBoundingClientRect();v.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(v,cam);const h=ray.intersectObjects(meshes)[0];if(h)toggle(h.object.userData.r)}drag=null});
     new ResizeObserver(()=>{if(!W())return;R.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()}).observe(cv);
-    const loop=t=>{if(auto)rot+=.004;body.rotation.y=rot;ring.rotation.z=t/3000;R.render(scene,cam);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+    const loop=t=>{if(auto)rot+=.004;body.rotation.y=rot;body.position.y=Math.sin(t/700)*.012;ring.rotation.z=t/3000;meshes.forEach(m=>{if(m.userData.on)m.material.emissiveIntensity=.25+.2*Math.sin(t/260)});R.render(scene,cam);requestAnimationFrame(loop)};requestAnimationFrame(loop);
   }catch(e){host.querySelector('.b3').innerHTML='<div class="b3h" style="position:static;padding:10px 0">Vue 3D indisponible : utilisez la liste.</div>'}
   paint();return api}
 
@@ -3362,7 +3378,7 @@ function docRow(d){return `<div class="li"><div><div class="t">${esc(patName(pat
 function renderHome(){const m=db.medecin,h=new Date().getHours();
   $('hello').textContent=(h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir')+(m.nom?', '+(m.titre+' '+m.nom.split(' ')[0]).trim():'');
   $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const miss=[!m.nom&&'votre identité',!m.onmt&&'votre n° ONMT',!m.telephone&&'votre téléphone',!m.signature&&'votre signature',!m.cachet&&'votre griffe'].filter(Boolean);
+  const miss=[!m.nom&&'votre identité',!m.onmt&&'votre NIMT',!m.telephone&&'votre téléphone',!m.signature&&'votre signature',!m.cachet&&'votre griffe'].filter(Boolean);
   $('setup').innerHTML=miss.length?`<div class="setup"><div><b>Finalisez votre papier à en-tête</b><div class="note">À compléter : ${miss.join(', ')}.</div></div><button class="p" onclick="go('set')">Compléter</button></div>`:'';
   const t=todayISO(),mo=t.slice(0,7),rap=db.consultations.filter(c=>c.suiviLe&&!c.suiviFait).sort((a,b)=>a.suiviLe.localeCompare(b.suiviLe));
   const rec=db.consultations.filter(c=>c.date.slice(0,7)===mo&&c.honoraires&&c.honoraires.moyen&&c.honoraires.moyen!=='Gratuit').reduce((a,c)=>a+(+c.honoraires.montant||0),0);
@@ -3441,7 +3457,7 @@ function show(part){$('edit').hidden=part!=='edit';$('preview').hidden=part!=='p
 function clearForm(){document.querySelectorAll('#edit input,#edit textarea,#edit select').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(!['tcMode','lUrg'].includes(el.id)&&el.type!=='file')el.value=''});
   $('tcMode').value=MODES[0];segSet('modeSeg',MODES[0]);$('lMake').checked=true;$('lUrg').value='24';renderCatQ();$('oLines').innerHTML='';addLine();$('iLines').innerHTML='';$('iCons').value=CONSIGNES_INF;$('iLieu').value='À domicile';
   exSel={};EXK.forEach(k=>exSel[k]=new Set());exX={jeun:false,region:'',question:'',grossesse:false};C.tab='HEM';renderEx();$('aid').innerHTML='';$('dxSug').innerHTML='';C.dx=null;
-  if(!body3d)body3d=Body3D($('body3d'),{onChange:()=>refresh()});body3d.set([]);room='';$('roomBox').innerHTML='';show('edit')}
+  if(!body3d)body3d=Body3D($('body3d'),{onChange:()=>refresh()});exgOpen=-1;C.exgDone={};renderExg();body3d.set([]);room='';$('roomBox').innerHTML='';show('edit')}
 window.startConsult=pid=>{C={mode:'tele'};go('cons');clearForm();$('cTitle').textContent='Téléconsultation';$('cSub').textContent='Patient, sécurité, diagnostic, prescription. Aperçu avant signature.';
   ['s2','s3','modeBox','feeCard'].forEach(i=>$(i).hidden=false);$('s4n').textContent='4';$('fM').value=db.medecin.tarif||'';if(typeof pid==='string')choosePat(pid);else renderPick();refresh()};
 window.startQuick=k=>{C={mode:k};go('cons');clearForm();$('cTitle').textContent=k==='ord'?'Ordonnance':'Demande d\'examens';$('cSub').textContent='Pour un patient examiné en présentiel.';
@@ -3482,6 +3498,23 @@ function steps(){const p=!!$('tcPat').value,s2=$('tcConsent').checked&&!!$('tcCa
 $('edit').addEventListener('input',e=>{if(e.target.closest('#s2,#s3,#s4'))refresh()});
 $('edit').addEventListener('change',e=>{if(e.target.id==='tcCat')renderCatQ();refresh()});
 
+// ---- examen guidé à distance
+const EXG=[['Aspect général','Regardez le patient de face, bien éclairé : coloration, sueurs, gêne respiratoire visible, comportement.',['Bon état général','Fatigué','Pâleur','Yeux jaunes','Respiration difficile visible','Agité ou somnolent']],
+ ['Fréquence respiratoire','Demandez au patient de rester calme, torse visible. Lancez le chrono et touchez « + 1 » à chaque inspiration pendant 30 secondes.',null,'fr'],
+ ['Gorge','Lampe du téléphone allumée, bouche grande ouverte, langue tirée, « Aaaah ».',['Gorge normale','Amygdales rouges','Dépôts blancs','Amygdales volumineuses']],
+ ['Hydratation','Langue et lèvres ; pincer la peau du dos de la main 2 secondes.',['Hydratation normale','Langue sèche','Pli cutané persistant']],
+ ['Recoloration','Appuyer 5 secondes sur l\'ongle puis relâcher : temps de retour de la couleur.',['Recoloration < 3 s','Recoloration > 3 s']],
+ ['Œdèmes','Appuyer 5 secondes avec le pouce au-dessus de la cheville.',['Pas d\'œdème','Godet présent']],
+ ['Abdomen','Le patient allongé appuie lui-même doucement sur chaque zone du ventre en vous regardant.',['Souple, indolore','Douleur localisée','Ventre dur, douleur vive']],
+ ['Neurologie rapide','Sourire, lever les deux bras 10 secondes, dire une phrase simple, toucher le nez.',['Examen normal','Asymétrie du visage','Faiblesse d\'un bras','Trouble de la parole']],
+ ['Peau / lésion','Photo de près et de loin, lumière du jour, avec une pièce à côté pour l\'échelle.',['Photo reçue','Lésion localisée','Lésion étendue','Signes d\'infection']],
+ ['Marche','Faire quelques pas devant la caméra, s\'asseoir et se relever.',['Marche normale','Boiterie','Marche impossible']]];
+let exgOpen=-1,frT=null,frN=0;
+function renderExg(){$('exg').innerHTML=`<div class="exg">${EXG.map((x,i)=>`<button type="button" class="${C&&C.exgDone&&C.exgDone[i]?'done':''}" onclick="exgPick(${i})">${esc(x[0])}</button>`).join('')}</div>`+(exgOpen>=0?(()=>{const x=EXG[exgOpen];return `<div class="exgp"><b>${esc(x[0])}</b><p>${esc(x[1])}</p>${x[3]==='fr'?`<div class="acts" style="margin:0"><button class="p sm" onclick="frStart()" id="frB">Démarrer 30 s</button><button class="sm" onclick="frTap()" style="min-width:90px">+ 1</button><b id="frV" style="align-self:center;font-size:18px">0</b></div>`:`<div class="sugg">${x[2].map(c=>`<button type="button" onclick="exgAdd('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('')}</div>`}</div>`})():'')}
+window.exgPick=i=>{exgOpen=exgOpen===i?-1:i;renderExg()};
+window.exgAdd=c=>{const x=EXG[exgOpen],t=$('tcExam');t.value=(t.value?t.value+'\n':'')+x[0]+' : '+c;(C.exgDone=C.exgDone||{})[exgOpen]=1;exgOpen=-1;renderExg();refresh()};
+window.frStart=()=>{if(frT)return;frN=0;$('frV').textContent='0';let s=30;$('frB').textContent='30 s';frT=setInterval(()=>{s--;const b=$('frB');if(b)b.textContent=s+' s';if(s<=0){clearInterval(frT);frT=null;const fr=frN*2;exgAdd(fr+' / min'+(fr>24?' (élevée)':fr<10?' (basse)':''))}},1000)};
+window.frTap=()=>{if(!frT)return;frN++;$('frV').textContent=frN};
 // ---- aide à la décision
 function dxMatch(q){q=norm(q);if(!q)return[];return DX.filter(x=>norm(x.c+' '+x.t+' '+x.k).includes(q)).slice(0,8)}
 $('tcDx').addEventListener('input',()=>{const l=dxMatch($('tcDx').value);$('dxList').hidden=!l.length;$('dxList').innerHTML=l.map(x=>`<button type="button" onmousedown="event.preventDefault()" onclick="pickDx('${x.c}')"><code>${x.c}</code>${esc(x.t)}</button>`).join('');if(C)C.dx=null;$('aid').innerHTML=''});
@@ -3554,7 +3587,7 @@ $('exPane').addEventListener('change',e=>{if(e.target.id==='xJeun')exX.jeun=e.ta
 window.exAdd=()=>{const v=$('exAutre').value.trim();if(!v)return;exSel[C.tab].add(v);renderEx();refresh()};
 
 // ---- aperçu, signature, envoi
-function needSetup(){const m=db.medecin;if(!m.nom||!m.onmt){toast('Renseignez d\'abord votre nom et votre n° ONMT');go('set');return true}return false}
+function needSetup(){const m=db.medecin;if(!m.nom||!m.onmt){toast('Renseignez d\'abord votre nom et votre NIMT');go('set');return true}return false}
 window.toPreview=()=>{if(!C)return;const pid=$('tcPat').value;if(!pid){toast('Choisissez le patient');$('s1').scrollIntoView({behavior:'smooth'});return}
   if(needSetup())return;const tele=C.mode==='tele',t=tri(),red=tele&&t.niveau>=2;
   if(tele&&!$('tcConsent').checked){toast('Cochez le consentement');$('s2').scrollIntoView({behavior:'smooth'});return}
@@ -3566,7 +3599,7 @@ window.toPreview=()=>{if(!C)return;const pid=$('tcPat').value;if(!pid){toast('Ch
   if(acts.length&&ki.W.length&&!warnOk){warnOk=true;toast('Relisez les avertissements orange, puis touchez de nouveau « Aperçu »');$('iChecks').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(!tele&&!lines.length&&!exCount()&&!acts.length){toast('Ajoutez un médicament, un acte ou un examen');return}
   if(tele&&t.niveau===1&&!$('tcSuivi').value){toast('Programmez un rappel du patient');return}
-  const date=todayISO();drafts=[];const base={date,patientId:pid,presentiel:!tele,statut:'active',brouillon:true};
+  const date=todayISO();drafts=[];const PP=patOf(pid);const base={date,patientId:pid,presentiel:!tele,statut:'active',brouillon:true,poids:$('cP').value.trim()||PP.poids||'',allergies:PP.allergies||''};
   const mk=(type,extra)=>drafts.push(Object.assign({id:uid(),type,numero:TYPES[type].pre+'-'+date.replace(/-/g,'')+'-····'},base,extra));
   if(lines.length)mk('O',{lignes:lines,remarques:$('oRem').value.trim(),avertissements:k.W});
   if(acts.length)mk('INF',{actes:acts,lieu:$('iLieu').value,consignes:$('iCons').value.trim()});
@@ -3589,8 +3622,11 @@ window.signAll=()=>{const tele=C.mode==='tele',pid=$('tcPat').value,p=patOf(pid)
   signed=drafts.map(d=>{delete d.brouillon;d.numero=nextNum(TYPES[d.type].pre,d.date);d.consultationId=cid;signDoc(d);db.documents.push(d);return d});save();warnOk=false;
   $('sentT').textContent=signed.length?signed.length+' document(s) signé(s)':'Consultation enregistrée';$('sentS').textContent=patName(p)+(p.telephone?' · '+p.telephone:'');
   $('sentList').innerHTML=signed.map(d=>`<div><div class="pa"><b>${esc(T_(d).lab)} · ${esc(d.numero)}</b><div class="acts" style="margin:0">${actsHTML(d)}</div></div>${sheetHTML(d)}</div>`).join('');
+  lastSum={tel:p.telephone,dx:$('tcDx').value.replace(/^[A-Z]\d{2}(\.\d)?\s*—\s*/,''),cons:$('tcCatx').value.trim(),retour:$('tcSuiviN').value.trim(),rap:$('tcSuivi').value,link:signed[0]?patientLink(signed.find(d=>d.type==='O')||signed[0]):'',nom:p.prenoms||p.nom};
   show('sent');C=null;window.scrollTo(0,0);toast(signed.length?'Signé. Envoyez au patient.':'Consultation enregistrée')};
-window.shareAll=()=>{if(signed.length)shareDocs(signed)};window.dlAll=()=>signed.forEach(pdfDoc);
+let lastSum=null;
+window.shareAll=()=>{if(signed.length)shareDocs(signed)};
+window.sendSum=()=>{const s=lastSum;if(!s)return;const t=[`Bonjour ${s.nom},`,'Merci pour cette téléconsultation. Voici l\'essentiel :',s.dx&&'• Ce que vous avez : '+s.dx,s.cons&&'• Mes conseils : '+s.cons,s.link&&'• Votre traitement expliqué jour par jour : '+s.link,s.rap&&'• Je vous recontacte dans '+({1:'24 h',2:'48 h',3:'72 h',7:'7 jours'}[s.rap]||'quelques jours')+'.','• Consultez immédiatement '+(s.retour?'si '+s.retour+', ou ':'')+'en cas de fièvre très élevée, difficulté à respirer, douleur intense, malaise ou aggravation.','Bon rétablissement.'].filter(Boolean).join('\n');window.open('https://wa.me/'+waNum(s.tel)+'?text='+encodeURIComponent(t),'_blank')};window.dlAll=()=>signed.forEach(pdfDoc);
 
 // ================= patients =================
 const PF={nom:'pNom',prenoms:'pPre',sexe:'pSexe',naissance:'pNai',telephone:'pTel',allergies:'pAll',antecedents:'pAnt',traitements:'pTrt'};
@@ -3669,7 +3705,7 @@ window.copyInvite=()=>{try{navigator.clipboard.writeText(inviteLink()).then(()=>
 
 
 // ================= réglages =================
-const MF={titre:'mTitre',nom:'mNom',specialite:'mSpe',onmt:'mOnmt',telephone:'mTel',email:'mMail',cabinet:'mCab',slogan:'mSlo',site:'mSite',horaires:'cH',tarif:'cTarif',flooz:'cFlooz',tmoney:'cTm',accueil:'cMsg'};
+const MF={titre:'mTitre',nom:'mNom',prenom:'mPre',specialite:'mSpe',onmt:'mOnmt',telephone:'mTel',email:'mMail',cabinet:'mCab',slogan:'mSlo',site:'mSite',horaires:'cH',tarif:'cTarif',flooz:'cFlooz',tmoney:'cTm',accueil:'cMsg'};
 const cv=$('sig'),cx=cv.getContext('2d');let drawing=false,sigDirty=false;
 const sigPos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
 cv.addEventListener('pointerdown',e=>{drawing=true;sigDirty=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}cx.beginPath();cx.moveTo(...sigPos(e))});
@@ -3682,24 +3718,25 @@ function blankCanvas(){const d=cx.getImageData(0,0,cv.width,cv.height).data;for(
 $('logoSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='image'&&!db.medecin.logo){$('logoFile').click();return}db.medecin.logoMode=b.dataset.v;segSet('logoSeg',b.dataset.v);save();renderBrand()});
 $('logoFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)readImg(f,src=>{db.medecin.logo=src;db.medecin.logoMode='image';save();segSet('logoSeg','image');renderBrand()})});
 $('stForme').addEventListener('click',e=>{const b=e.target.closest('button');if(b){db.medecin.stamp.forme=b.dataset.v;segSet('stForme',b.dataset.v);$('stRond').hidden=b.dataset.v!=='rond';db.medecin.stamp.manuel=false;genStamp()}});
+$('ordSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;db.medecin.ordre=b.dataset.v;segSet('ordSeg',b.dataset.v);db.medecin.stamp.manuel=false;genStamp()});
 $('stCol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){db.medecin.stamp.couleur=b.dataset.v;segSet('stCol',b.dataset.v)}});
-function stampDefaults(){const m=db.medecin,s=m.stamp;if(s.manuel)return;s.haut=m.specialite||'Médecin';s.centre=s.forme!=='rond'?[drName(m),m.specialite,m.onmt&&'ONMT N° '+m.onmt].filter(Boolean).join('\n'):drName(m);s.bas=m.onmt?'ONMT '+m.onmt:''}
+function stampDefaults(){const m=db.medecin,s=m.stamp;if(s.manuel)return;s.haut=m.specialite||'Médecin';s.centre=s.forme!=='rond'?[drName(m),m.specialite,m.onmt&&'NIMT '+m.onmt].filter(Boolean).join('\n'):drName(m);s.bas=m.onmt?'NIMT '+m.onmt:''}
 ['stH','stC','stB'].forEach(i=>$(i).addEventListener('input',()=>{db.medecin.stamp.manuel=true}));
 window.genStamp=async()=>{await FONTS_READY;saveFields();if(db.medecin.stamp.manuel&&db.medecin.stamp._f!==db.medecin.stamp.forme)db.medecin.stamp.manuel=false;db.medecin.stamp._f=db.medecin.stamp.forme;stampDefaults();const s=db.medecin.stamp;if(s.manuel){s.haut=$('stH').value;s.centre=$('stC').value;s.bas=$('stB').value}$('stH').value=s.haut;$('stC').value=s.centre;$('stB').value=s.bas;db.medecin.cachet=makeStamp(s);db.medecin.cachetForme=s.forme==='moderne'?'griffe':s.forme;save();showStamp();toast('Griffe générée')};
 $('stFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)readImg(f,src=>{db.medecin.cachet=src;db.medecin.cachetForme='photo';save();showStamp()})});
 window.noStamp=()=>{db.medecin.cachet='';save();showStamp()};
 function showStamp(){$('stPv').innerHTML=db.medecin.cachet?`<img src="${db.medecin.cachet}" alt="Griffe">`:'<span class="note">Aucune griffe</span>'}
 function regFile(){const m=db.medecin,ann=db.documents.filter(d=>d.statut==='annulee'&&d.payload).map(d=>d.numero);
-  return `// Registre de vérification — ${frDate(todayISO())}\nwindow.REGISTRE = ${JSON.stringify({maj:todayISO(),admin:{nom:'',tel:''},contact:{titre:m.cabinet||'Téléconsultation médicale',sous:m.slogan||'',tel:waNum(m.telephone),horaires:m.horaires||'',tarif:m.tarif||'',paiements:[m.flooz&&{op:'Flooz (Moov)',num:m.flooz},m.tmoney&&{op:'T-Money',num:m.tmoney}].filter(Boolean),message:m.accueil||''},medecins:{[pubKey()]:{nom:(m.titre+' '+m.nom).trim(),onmt:m.onmt,specialite:m.specialite,cabinet:m.cabinet,statut:'actif'}},annules:ann},null,1)};\n`}
+  return `// Registre de vérification — ${frDate(todayISO())}\nwindow.REGISTRE = ${JSON.stringify({maj:todayISO(),admin:{nom:'',tel:''},contact:{titre:m.cabinet||'Téléconsultation médicale',sous:m.slogan||'',tel:waNum(m.telephone),horaires:m.horaires||'',tarif:m.tarif||'',paiements:[m.flooz&&{op:'Flooz (Moov)',num:m.flooz},m.tmoney&&{op:'T-Money',num:m.tmoney}].filter(Boolean),message:m.accueil||''},medecins:{[pubKey()]:{nom:drName(m),onmt:m.onmt,specialite:m.specialite,cabinet:m.cabinet,statut:'actif'}},annules:ann},null,1)};\n`}
 async function fetchReg(){try{const r=await fetch(site()+'verif/registre.js?'+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/window\.REGISTRE\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);return m?JSON.parse(m[1]):null}catch(e){return null}}
 async function vStatus(){$('vStat').innerHTML='<p class="note">Vérification…</p>';const R=await fetchReg();if(!R){$('vStat').innerHTML='<div class="warn">Page de vérification injoignable (pas d\'internet ou aperçu).</div>';return}
   const me=R.medecins?.[pubKey()],ann=db.documents.filter(d=>d.statut==='annulee'&&d.payload).map(d=>d.numero).filter(n=>!(R.annules||[]).includes(n));
   $('vStat').innerHTML=me?(ann.length?`<div class="warn">Active ; ${ann.length} annulation(s) à publier.</div>`:'<div class="okb">Active : vos documents s\'affichent « Authentique ».</div>'):'<div class="warn">Pas encore activée.</div>'}
-function renderSet(){const m=db.medecin;stampDefaults();for(const k in MF)$(MF[k]).value=m[k]||'';segSet('logoSeg',m.logoMode||'');segSet('stForme',m.stamp.forme);$('stRond').hidden=m.stamp.forme!=='rond';segSet('stCol',m.stamp.couleur);$('stH').value=m.stamp.haut;$('stC').value=m.stamp.centre;$('stB').value=m.stamp.bas;showStamp();
+function renderSet(){const m=db.medecin;stampDefaults();for(const k in MF)$(MF[k]).value=m[k]||'';segSet('logoSeg',m.logoMode||'');segSet('stForme',m.stamp.forme);segSet('ordSeg',m.ordre||'np');$('stRond').hidden=m.stamp.forme!=='rond';segSet('stCol',m.stamp.couleur);$('stH').value=m.stamp.haut;$('stC').value=m.stamp.centre;$('stB').value=m.stamp.bas;showStamp();
   $('mDci').value=(db.mesDci||[]).join('\n');$('drugN').textContent=DRUGS.length;$('regTxt').value=regFile();const u=site().match(/^https:\/\/([^.]+)\.github\.io\//i);$('ghEdit').href=u?`https://github.com/${u[1]}/${u[1]}.github.io/edit/main/verif/registre.js`:'https://github.com';
   cx.clearRect(0,0,cv.width,cv.height);sigDirty=false;if(m.signature){const im=new Image();im.onload=()=>cx.drawImage(im,0,0);im.src=m.signature}
   $('lastSave').textContent=db.lastExport?'Dernière sauvegarde : '+frDate(db.lastExport):'Aucune sauvegarde pour l\'instant.';vStatus()}
-function saveFields(){for(const k in MF)db.medecin[k]=$(MF[k]).value.trim();if(sigDirty)db.medecin.signature=blankCanvas()?'':cv.toDataURL('image/png');sigDirty=false}
+function saveFields(){for(const k in MF)db.medecin[k]=$(MF[k]).value.trim();db.medecin.nom=db.medecin.nom.toUpperCase();if(sigDirty)db.medecin.signature=blankCanvas()?'':cv.toDataURL('image/png');sigDirty=false}
 window.saveMed=()=>{saveFields();stampDefaults();const st=db.medecin.stamp;$('stH').value=st.haut;$('stC').value=st.centre;$('stB').value=st.bas;if(db.medecin.cachet&&!st.manuel&&db.medecin.cachetForme!=='photo'){db.medecin.cachet=makeStamp(st);showStamp()}save();renderBrand();$('regTxt').value=regFile();toast('Enregistré')};
 window.previewHeader=()=>{saveFields();save();const d={id:'x',type:'O',numero:'ORD-EXEMPLE',date:todayISO(),patientId:'',lignes:[{dci:'Paracétamol',dosage:'1 g',forme:'cp',posologie:'1 comprimé toutes les 8 heures si douleur ou fièvre',duree:'3 jours',quantite:'9'},{dci:'Sérum physiologique',dosage:'0,9 %',forme:'unidoses',posologie:'Lavage de nez 3 fois par jour',duree:'5 jours',quantite:'1 boîte'}],statut:'active',brouillon:true};
   $('mBody').innerHTML=sheetHTML(d);$('mActs').innerHTML='<button onclick="closeModal()">Fermer</button>';$('modal').hidden=false};

@@ -50,7 +50,7 @@ else{try{
   const T=TYPES[o.t]||['Document','#1d3f8f'];
   let body=`<div class="doc" style="--c:${T[1]}"><div class="h"><div class="t">${esc(T[0]).toUpperCase()} ${o.u?'<span class="urg">URGENT</span>':''}</div><div class="n">${esc(o.n)}</div></div>
    <div class="g"><div><span class="k">Date</span>${esc(fr(o.d))}</div><div><span class="k">Patient</span>${esc(o.p.i)} ${esc(o.p.s)} · ${esc(o.p.a)}</div>
-   <div style="grid-column:1/-1"><span class="k">Prescripteur</span>${esc(o.m.n)} — ONMT ${esc(o.m.o)}${o.m.c?' — '+esc(o.m.c):''}${o.m.t?' — Tél. '+esc(o.m.t):''}</div></div><div class="b">`;
+   <div style="grid-column:1/-1"><span class="k">Prescripteur</span>${esc(o.m.n)} — NIMT ${esc(o.m.o)}${o.m.c?' — '+esc(o.m.c):''}${o.m.t?' — Tél. '+esc(o.m.t):''}</div></div><div class="b">`;
   if(o.t==='O')body+='<ol>'+o.l.map(l=>`<li><b>${esc(l[0])}</b> ${esc(l[1])} ${esc(l[2])}<br>${esc(l[3])}<br><span class="small">Durée : ${esc(l[4])}${l[5]?' · Quantité : '+esc(l[5]):''}</span></li>`).join('')+'</ol>'+(o.r?`<p><i>${esc(o.r)}</i></p>`:'');
   if(o.e){body+=(o.j?'<p><b>Prélèvement à jeun</b></p>':'')+'<ul>'+o.e.map(e=>`<li>${esc(e)}</li>`).join('')+'</ul>'+(o.g?`<p><span class="k">Précisions</span>${esc(o.g)}</p>`:'')+(o.q?`<p><span class="k">Question posée</span>${esc(o.q)}</p>`:'')+(o.gp?'<p><b>Grossesse possible</b></p>':'')+(o.r?`<p><span class="k">Renseignements cliniques</span>${esc(o.r)}</p>`:'')}
   if(o.a)body+='<ol>'+o.a.map(a=>`<li><b>${esc(a[0])}</b>${a[1]?'<br>'+esc(a[1]):''}<br><span class="small">${esc(a[2])} · Durée : ${esc(a[3])}</span></li>`).join('')+'</ol>'+(o.li?`<p><span class="k">Lieu</span>${esc(o.li)}</p>`:'');
@@ -61,7 +61,7 @@ else{try{
   else if(!who||who.onmt!==o.m.o)show('ko','✗ Non valide','<div>Signature non reconnue : document falsifié, modifié, ou médecin non inscrit. Ne pas délivrer ; contacter le prescripteur.</div>');
   else if(who.statut!=='actif')show('ko','✗ Médecin suspendu','<div>L\'inscription de ce médecin est suspendue. Ne pas délivrer.</div>',body);
   else if(annule)show('ko','✗ Document annulé','<div>Le médecin a annulé ce document. Ne pas délivrer.</div>',body);
-  else show('ok','✓ Authentique',`<div>Signé par ${esc(who.nom)} — ONMT ${esc(who.onmt)}, médecin inscrit. Aucune modification depuis la signature.</div>`,body);
+  else show('ok','✓ Authentique',`<div>Signé par ${esc(who.nom)} — NIMT ${esc(who.onmt)}, médecin inscrit. Aucune modification depuis la signature.</div>`,body);
 }catch(e){show('ko','✗ Non valide','<div>Le lien est incomplet ou abîmé. Rescannez le QR code.</div>')}}
 }
 </script>
