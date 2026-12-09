@@ -4159,7 +4159,21 @@ if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceW
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
 let start='';try{start=(location.hash||'').slice(1)}catch(e){}
 function linkIn(h){const lk=(h||'').match(/^([dm])=([A-Za-z0-9_-]+)/);if(!lk)return false;try{history.replaceState(null,'',location.pathname+'#pp')}catch(e){}
-  if(!db.medecin.nom&&!db.patients.length){document.body.innerHTML='<div style="max-width:420px;margin:18vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;text-align:center;color:#1b2230"><h2 style="margin:0 0 8px">Ce lien est pour votre médecin</h2><p style="color:#5b6475">Il lui sert à ranger votre demande dans son dossier. Vous n\'avez rien à faire ici : vérifiez seulement que votre message WhatsApp est bien envoyé.</p><a href="../patient/" style="display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;background:#1d3a9e;color:#fff;text-decoration:none;font-weight:600">Mon espace patient</a></div>'}
+  if(!db.medecin.nom&&!db.patients.length){const full=location.origin+location.pathname+'#'+h;
+    document.body.innerHTML=`<div style="max-width:460px;margin:10vh auto;padding:24px;font:16px/1.55 system-ui,sans-serif;color:#1b2230">
+    <h2 style="margin:0 0 10px;font-family:Georgia,serif">Ce lien ajoute une demande au dossier du médecin</h2>
+    <div style="border:1px solid #c9d4f2;background:#eef2fc;border-radius:14px;padding:16px;margin:16px 0">
+     <b>Vous êtes le médecin ?</b>
+     <p style="margin:6px 0 10px;color:#47556d">Ce navigateur ne contient pas vos données. Le lien s'est sans doute ouvert dans un autre navigateur que celui où vous utilisez l'application (par exemple Edge au lieu de Chrome). Copiez le lien et collez-le dans la barre d'adresse du bon navigateur.</p>
+     <button id="cpL" style="min-height:48px;padding:10px 18px;border-radius:10px;border:0;background:#1d3a9e;color:#fff;font:inherit;font-weight:700;cursor:pointer">Copier le lien</button>
+     <p style="margin:10px 0 0;font-size:14px;color:#47556d">Autre solution : dans votre application, Rendez-vous, puis « Ajouter une demande », collez le message WhatsApp entier.</p>
+    </div>
+    <div style="border:1px solid #e3e8f0;border-radius:14px;padding:16px">
+     <b>Vous êtes le patient ?</b>
+     <p style="margin:6px 0 10px;color:#47556d">Vous n'avez rien à faire ici : vérifiez seulement que votre message WhatsApp est bien envoyé.</p>
+     <a href="../patient/" style="font-weight:700;color:#1d3a9e">Mon espace patient</a>
+    </div></div>`;
+    document.getElementById('cpL').onclick=async e=>{try{await navigator.clipboard.writeText(full);e.target.textContent='Lien copié'}catch(x){prompt('Copiez ce lien :',full)}}}
   else{go('home');lk[1]==='d'?addReq(lk[2]):addMes(lk[2])}return true}
 window.addEventListener('hashchange',()=>{try{linkIn(location.hash.slice(1))}catch(e){}});
 if(!linkIn(start))go(['home','pat','docs','set','pp'].includes(start)?start:'home');
