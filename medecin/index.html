@@ -465,6 +465,12 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
 #callv .vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#callv .vitals>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
 #callv .vitals label{margin:0 0 4px;font-size:12px}#callv .vitals input{font-size:16px;font-weight:800}
 #callv #flags{display:grid;grid-template-columns:1fr}
+
+#callv .cv-side{display:flex;align-items:center;gap:12px;padding:12px 14px;border-color:var(--pri2);background:var(--pri2)}
+#callv .cv-side svg{flex:none;width:26px;height:26px;color:var(--pri)}#callv .cv-side b{display:block}#callv .cv-side span{font-size:13px;color:var(--mute)}
+#callv .cv-side button{margin-left:auto;flex:none;min-height:44px}
+#callv details.cv-help{margin-top:8px}#callv details.cv-help summary{cursor:pointer;font-weight:800;color:var(--pri)}
+#callv details.cv-help ol{margin:8px 0 0;padding-left:20px;font-size:14px}#callv details.cv-help li{margin-bottom:6px}
 </style>
 <div id="callv" hidden role="dialog" aria-label="Appel en cours">
  <div class="cv-h">
@@ -473,6 +479,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;color:var(--pri
   <div class="cv-b"><a id="cvWa" href="#" target="_blank" rel="noopener">Rappeler WhatsApp</a><a id="cvTel" href="#" class="o">Appel normal</a></div>
  </div>
  <div class="cv-body">
+  <div class="card cv-side" id="cvSide"></div>
   <div id="cvVer"></div>
   <nav class="cv-tabs" id="cvTabs"><button data-t="0" class="on"><i>1</i>Ouverture</button><button data-t="1"><i>2</i>Questions</button><button data-t="3"><i>3</i>Mesures</button><button data-t="2"><i>4</i>Examen</button><button data-t="4"><i>5</i>Conclusion</button></nav>
   <div class="card cv-pane" data-p="0"><h3 class="cv-h3">Ouverture de l'appel</h3><p class="note">Présentez-vous, vérifiez l'identité et notez où se trouve le patient.</p><div class="cv-slot" data-g="g_open"></div><div class="cv-next"><button data-go="1">Questions ›</button></div></div>
@@ -4204,6 +4211,45 @@ window.pasteReq=async()=>{let t='';try{t=await navigator.clipboard.readText()}ca
   go('pp');if(t&&/(TCPAT1\.|TCMES1\.|[#&][dm]=)[A-Za-z0-9_-]+/.test(t)){$('ppIn').value=t;importReq();return}
   setTimeout(()=>{$('ppIn').focus();$('ppIn').scrollIntoView({behavior:'smooth',block:'center'})},200);
   toast(t?'Le presse-papiers ne contient pas une demande : copiez le message entier du patient':'Collez le message du patient dans le cadre (appui long, Coller)')};
+
+// ---- voir l'appel et l'application ensemble : fenêtre flottante (ordinateur) ou écran partagé (téléphone)
+const HAS_PIP='documentPictureInPicture' in window;let pipW=null;
+function cvSide(){const b=$('cvSide');if(!b)return;
+  if(HAS_PIP)b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="7" rx="1" fill="currentColor" opacity=".25"/></svg><div><b>Fiche flottante</b><span>Une petite fenêtre reste au-dessus de WhatsApp pendant l'appel.</span></div><button class="p sm" onclick="pipOpen()">Ouvrir</button>`;
+  else b.innerHTML=`<div style="flex:1"><b>Voir le patient et la fiche en même temps</b><details class="cv-help"><summary>Comment faire sur ce téléphone</summary><ol><li><b>Petite fenêtre</b> : pendant l'appel vidéo WhatsApp, revenez simplement ici. La vidéo continue dans une vignette que vous déplacez du doigt.</li><li>Si la vignette n'apparaît pas : Paramètres du téléphone › Applications › WhatsApp › « Image dans l'image » › Autoriser.</li><li><b>Écran partagé</b> : touchez le bouton des applications récentes, touchez l'icône de WhatsApp en haut de sa fenêtre, choisissez « Écran partagé » (ou « Affichage fractionné »), puis touchez cette application. Faites glisser la barre du milieu pour régler les tailles.</li></ol></details></div>`}
+function pipHTML(){const p=patOf($('tcPat').value);return `<div class="ph"><div><small>APPEL EN COURS</small><b>${esc(p?patName(p):'')}</b></div><strong id="pT">${mmss(callSecs())}</strong></div>
+  ${p&&p.allergies?`<div class="al">Allergie : ${esc(p.allergies)}</div>`:''}<div id="pV" class="pv"></div>
+  <div class="blk"><b>Vérifier</b><label><input type="checkbox" data-m="tcId"> Identité vérifiée</label><label><input type="checkbox" data-m="tcConsent"> Consentement</label><input data-m="tcLieu" placeholder="Où est le patient ?"></div>
+  <div class="blk"><b>Douleur</b><div class="ev">${[0,2,4,6,8,10].map(n=>`<button data-eva="${n}">${n}</button>`).join('')}</div></div>
+  <div class="blk"><b>Examen guidé</b><div class="ex">${EXG.map((x,i)=>`<button data-ex="${i}">${esc(x[0])}</button>`).join('')}</div><div id="pEx"></div></div>
+  <div class="blk"><b>Notes rapides</b><textarea data-m="cvNotes" rows="5" placeholder="Ce que dit le patient"></textarea></div>
+  <div class="blk"><b>Messages au patient</b>${CV_MSG.map((m,i)=>`<button class="msg" data-msg="${i}">${esc(m[0])}</button>`).join('')}</div>`}
+const PIP_CSS=`*{box-sizing:border-box}body{margin:0;font:15px/1.45 Manrope,system-ui,sans-serif;color:#0f1d33;background:#f4f6fa}
+.ph{display:flex;justify-content:space-between;align-items:center;background:#0a1a36;color:#fff;padding:12px 14px;position:sticky;top:0}.ph small{display:block;font-size:11px;letter-spacing:.1em;color:#9fb3dd;font-weight:800}.ph b{font-family:Georgia,serif;font-size:18px;font-weight:400}.ph strong{font-size:24px;font-variant-numeric:tabular-nums}
+.al{background:#a8262f;color:#fff;font-weight:800;padding:6px 14px;font-size:13px}.pv{margin:10px 12px 0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700}.pv:empty{display:none}
+.blk{background:#fff;border:1px solid #e3e8f0;border-radius:12px;margin:10px 12px;padding:10px 12px;display:grid;gap:6px}.blk>b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1d3a9e}
+label{display:flex;gap:8px;align-items:center;font-weight:600}input[type=checkbox]{width:20px;height:20px;accent-color:#1d3a9e}
+input:not([type]),textarea{width:100%;font:inherit;border:1px solid #8792a7;border-radius:8px;padding:8px}
+button{font:inherit;font-weight:700;border:1px solid #c6d0de;background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;text-align:left}
+.ev{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.ev button{text-align:center}.ev button.on{background:#1d3a9e;color:#fff;border-color:#1d3a9e}
+.ex{display:flex;flex-wrap:wrap;gap:4px}.ex button{font-size:13px;padding:5px 9px}.ex button.done{background:#e7f5ee;border-color:#a9dcc2;color:#12704a}
+#pEx p{margin:4px 0;font-size:13px;color:#47556d}#pEx .o{display:flex;flex-wrap:wrap;gap:4px}#pEx .o button{font-size:13px;background:#eef2fc;border-color:#c9d4f2}
+.msg{font-weight:600;font-size:13px}`;
+function pipSync(){if(!pipW)return;const d=pipW.document;d.querySelectorAll('[data-m]').forEach(el=>{const src=$(el.dataset.m);if(!src||d.activeElement===el)return;if(el.type==='checkbox')el.checked=src.checked;else el.value=src.value});
+  const t=d.getElementById('pT');if(t)t.textContent=mmss(callSecs());const v=$('verdict'),pv=d.getElementById('pV');if(pv){pv.textContent=v&&$('tcCat').value?v.textContent.trim().slice(0,160):'';pv.style.background=getComputedStyle(v).backgroundColor;pv.style.color=getComputedStyle(v).color}
+  d.querySelectorAll('[data-eva]').forEach(b=>b.classList.toggle('on',$('cEva').value!==''&&+$('cEva').value===+b.dataset.eva));d.querySelectorAll('[data-ex]').forEach(b=>b.classList.toggle('done',!!(C&&C.exgDone&&C.exgDone[b.dataset.ex])))}
+window.pipOpen=async()=>{if(!HAS_PIP)return;if(pipW){pipW.focus();return}try{pipW=await documentPictureInPicture.requestWindow({width:420,height:720})}catch(e){toast('Fenêtre flottante impossible ici');return}
+  const d=pipW.document;d.title='Fiche d\'appel';const st=d.createElement('style');st.textContent=PIP_CSS;d.head.appendChild(st);d.body.innerHTML=pipHTML();pipSync();
+  d.addEventListener('input',e=>{const m=e.target.dataset.m;if(!m)return;const src=$(m);if(!src)return;if(e.target.type==='checkbox')src.checked=e.target.checked;else src.value=e.target.value;src.dispatchEvent(new Event(e.target.type==='checkbox'?'change':'input',{bubbles:true}))});
+  d.addEventListener('change',e=>{const m=e.target.dataset.m;if(m&&e.target.type==='checkbox'){const src=$(m);src.checked=e.target.checked;src.dispatchEvent(new Event('change',{bubbles:true}))}});
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.eva!==undefined){setEva(+b.dataset.eva);pipSync()}
+    else if(b.dataset.msg!==undefined)cvSend(+b.dataset.msg);
+    else if(b.dataset.ex!==undefined){const x=EXG[+b.dataset.ex];exgOpen=+b.dataset.ex;d.getElementById('pEx').innerHTML=`<p><b>${esc(x[0])}</b> : ${esc(x[1])}</p>${x[2]?`<div class="o">${x[2].map(c=>`<button data-exo="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:'<p>Comptez dans l\'application (bouton 30 s).</p>'}`}
+    else if(b.dataset.exo!==undefined){exgAdd(b.dataset.exo);d.getElementById('pEx').innerHTML='';pipSync()}});
+  pipW.addEventListener('pagehide',()=>{pipW=null});pipW._t=setInterval(pipSync,1000)};
+{const _cs2=window.callStart;window.callStart=()=>{_cs2();cvSide()}}
+{const _ce4=window.callEnd;window.callEnd=()=>{if(pipW){try{pipW.close()}catch(e){}pipW=null}_ce4()}}
 // ================= démarrage =================
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 load();stampDefaults();save();renderBrand();renderCatQ();if(db._regen){delete db._regen;FONTS_READY.then(()=>{stampDefaults();db.medecin.cachet=makeStamp(db.medecin.stamp);db.medecin.cachetForme='griffe';save()})}
