@@ -4024,20 +4024,20 @@ function reqPatient(r){let p=db.patients.find(x=>(r.tel&&waNum(x.telephone)===wa
   if(!p){p={id:uid(),creeLe:todayISO()};db.patients.push(p)}
   Object.assign(p,{nom:r.nom||p.nom,prenoms:r.prenoms||p.prenoms,sexe:r.sexe||p.sexe,naissance:r.naissance||p.naissance,telephone:r.tel||p.telephone,allergies:r.allergies||p.allergies,traitements:r.traitements||p.traitements,antecedents:r.antecedents||p.antecedents});return p}
 const RQK={n:'nom',p:'prenoms',s:'sexe',b:'naissance',t:'tel',c:'cat',m:'motif',d:'desc',r:'regions',g:'signes',te:'temp',a:'ta',o:'spo2',w:'poids',e:'enceinte',al:'allergies',tr:'traitements',f:'ref'};
-function unpackReq(o){if(o.v!==2)return o;const r={signes:[],regions:[]};for(const k in RQK)if(o[k]!=null)r[RQK[k]]=o[k];r.mode={wa:'Appel WhatsApp',tel:'Appel téléphonique',vid:'Vidéo par lien'}[o.mo]||'';r.salle=o.k?'https://meet.jit.si/Consult-'+o.k:'';return r}
+function unpackReq(o){if(o.v!==2)return o;const r={signes:[],regions:[]};for(const k in RQK)if(o[k]!=null)r[RQK[k]]=o[k];r.mode={app:'Vidéo dans l\'application',wa:'Appel WhatsApp',tel:'Appel téléphonique',vid:'Vidéo par lien'}[o.mo]||'';if(o.mo==='app'&&/^odas[a-z0-9]{6,20}$/.test(o.k||''))r.vroom=o.k;else r.salle=o.k?'https://meet.jit.si/Consult-'+o.k:'';return r}
 function addMes(code){let r;try{r=JSON.parse(dec.decode(ub64(code)))}catch(e){toast('Lien ou message abîmé');return false}const p=reqPatient(r);let n=0;(r.m||[]).forEach(x=>{if(!db.mesures.some(y=>y.patientId===p.id&&y.d===x.d&&y.ta===x.ta&&y.gl===x.gl&&y.po===x.po)){db.mesures.push(Object.assign({patientId:p.id},x));n++}});save();go('pat');editPatient(p.id);toast(n?n+' mesure(s) ajoutée(s) au dossier de '+patName(p):'Mesures déjà enregistrées pour '+patName(p));return true}
 function addReq(code){if(db.demandes.some(q=>q.code===code)){go('pp');toast('Cette demande est déjà dans vos rendez-vous');return true}
   let r;try{r=unpackReq(JSON.parse(dec.decode(ub64(code))))}catch(e){toast('Lien ou message abîmé');return false}
-  const p=reqPatient(r);db.demandes.push({id:uid(),code,recueLe:nowLocal(),r,statut:'attente',patientId:p.id,ref:r.ref||'',salle:r.salle||''});save();go('pp');
+  const p=reqPatient(r);db.demandes.push({id:uid(),code,recueLe:nowLocal(),r,statut:'attente',patientId:p.id,ref:r.ref||'',salle:r.salle||'',vroom:r.vroom||''});save();go('pp');
   toast(r.signes?.length?'Attention : '+patName(p)+' signale des signes de gravité':'Demande de '+patName(p)+' ajoutée à vos rendez-vous');return true}
 window.importReq=()=>{const t=$('ppIn').value,mm=t.match(/(?:TCMES1\.|[#&]m=)([A-Za-z0-9_-]+)/),m=t.match(/(?:TCPAT1\.|[#&]d=)([A-Za-z0-9_-]+)/);
   if(mm){if(addMes(mm[1]))$('ppIn').value='';return}if(!m){toast('Message non reconnu : collez le message complet du patient');return}if(addReq(m[1])){$('ppIn').value='';renderPP()}};
 const qOf=id=>db.demandes.find(q=>q.id===id);
-window.confirmRdv=id=>{const q=qOf(id),v=$('rdv_'+id).value;if(!v){toast('Choisissez la date et l\'heure');return}q.rdv=v;q.statut='confirmee';q.salle=q.salle||'https://meet.jit.si/Consult-'+hex(nacl.randomBytes(6));save();renderPP();
+window.confirmRdv=id=>{const q=qOf(id),v=$('rdv_'+id).value;if(!v){toast('Choisissez la date et l\'heure');return}q.rdv=v;q.statut='confirmee';if(!q.vroom)q.salle=q.salle||'https://meet.jit.si/Consult-'+hex(nacl.randomBytes(6));save();renderPP();
   const m=db.medecin,pay=m.gratuit?'':[m.flooz&&'Flooz '+m.flooz,m.tmoney&&'T-Money '+m.tmoney].filter(Boolean).join(' ou ');
-  window.open('https://wa.me/'+waNum(q.r.tel)+'?text='+encodeURIComponent(`Bonjour ${q.r.prenoms||q.r.nom}, votre téléconsultation est confirmée le ${frDate(v)} à ${v.slice(11,16)}.\n${q.r.mode&&/appel/i.test(q.r.mode)?'Je vous appellerai à ce numéro.':'Lien vidéo (à ouvrir à l\'heure) : '+q.salle}${!q.ref&&m.tarif&&pay?`\nHonoraires : ${m.tarif} FCFA, à régler maintenant par ${pay}, puis envoyez-moi la référence (ou depuis votre page « Ma téléconsultation »). Si je dois vous orienter vers une consultation en personne ou les urgences, vous serez remboursé.`:''}`),'_blank')};
+  window.open('https://wa.me/'+waNum(q.r.tel)+'?text='+encodeURIComponent(`Bonjour ${q.r.prenoms||q.r.nom}, votre téléconsultation est confirmée le ${frDate(v)} à ${v.slice(11,16)}.\n${q.vroom?'À l\'heure prévue, ouvrez votre espace patient et touchez « Rejoindre la vidéo », ou touchez ce lien (rien à installer) :\n'+site()+'patient/#v='+q.vroom:q.r.mode&&/appel/i.test(q.r.mode)?'Je vous appellerai à ce numéro.':'Lien vidéo (à ouvrir à l\'heure) : '+q.salle}${!q.ref&&m.tarif&&pay?`\nHonoraires : ${m.tarif} FCFA, à régler maintenant par ${pay}, puis envoyez-moi la référence (ou depuis votre page « Ma téléconsultation »). Si je dois vous orienter vers une consultation en personne ou les urgences, vous serez remboursé.`:''}`),'_blank')};
 window.dropReq=(id,b)=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer le refus';return}qOf(id).statut='annulee';save();renderPP()};
-window.startReq=id=>{const q=qOf(id),r=q.r;startConsult(q.patientId);C.demandeId=id;if(q.salle)room=q.salle;
+window.startReq=id=>{const q=qOf(id),r=q.r;startConsult(q.patientId);C.demandeId=id;if(q.vroom){C.call=Object.assign(C.call||{dur:0},{room:q.vroom});$('tcMode').value=MODES[1];segSet('modeSeg',MODES[1])}else if(q.salle)room=q.salle;
   if(r.cat&&CATS[r.cat]){$('tcCat').value=r.cat;renderCatQ()}$('tcMotif').value=r.motif||'';
   $('tcAna').value=[r.desc,r.debut&&'Début : '+r.debut,r.signes?.length&&'Signes signalés par le patient : '+r.signes.join(', ')].filter(Boolean).join('\n');
   [['cT','temp'],['cTA','ta'],['cSp','spo2'],['cG','glyc'],['cP','poids']].forEach(([i,k])=>{if(r[k])$(i).value=r[k]});
@@ -4170,7 +4170,7 @@ window.togRet=i=>{const k=(C.dx&&C.dx.m)||$('tcCat').value,x=(RET[k]||[])[i];if(
 function snapshot(){const v={};document.querySelectorAll('#edit input[id],#edit select[id],#edit textarea[id]').forEach(e=>{if(e.type!=='file')v[e.id]=e.type==='checkbox'?e.checked:e.value});v.cvNotes=$('cvNotes').value;
   const rows=sel=>[...document.querySelectorAll(sel+' .ln')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value)),ex={};EXK.forEach(k=>{if(exSel[k].size)ex[k]=[...exSel[k]]});
   return{v:1,mode:C.mode,pid:$('tcPat').value,demandeId:C.demandeId||'',vals:v,cq:[...document.querySelectorAll('.cq')].map(x=>x.checked),flags:[...document.querySelectorAll('.flag')].map(x=>x.checked),
-    lines:rows('#oLines'),acts:rows('#iLines'),ex,exX,body:body3d?body3d.get():[],exgDone:C.exgDone||{},call:C.call?{dur:callSecs()}:null,photos:C.photos||[],lastRxUsed:C.lastRxUsed||'',tplDone:C.tplDone||'',room}}
+    lines:rows('#oLines'),acts:rows('#iLines'),ex,exX,body:body3d?body3d.get():[],exgDone:C.exgDone||{},call:C.call?{dur:callSecs(),room:C.call.room||''}:null,photos:C.photos||[],lastRxUsed:C.lastRxUsed||'',tplDone:C.tplDone||'',room}}
 let lastSnap='',savedAt=0;
 function dirty(){clearTimeout(dirty.t);dirty.t=setTimeout(autosave,600)}
 function autosave(){if(!C||$('edit').hidden)return;const s=snapshot();if(!s.pid)return;const j=JSON.stringify(s);if(j===lastSnap)return;lastSnap=j;s.t=Date.now();db.brouillon=s;save();savedAt=Date.now();saveLabel()}
@@ -4184,7 +4184,7 @@ function restoreDraft(){const s=db.brouillon;if(!s)return;const p=patOf(s.pid);c
   for(const id in s.vals){if(id==='cvNotes'){$('cvNotes').value=s.vals[id];continue}const e=$(id);if(!e)continue;if(e.type==='checkbox')e.checked=!!s.vals[id];else e.value=s.vals[id]}
   segSet('modeSeg',$('tcMode').value);renderCatQ();document.querySelectorAll('.cq').forEach((x,i)=>{x.checked=!!(s.cq||[])[i]});document.querySelectorAll('.flag').forEach((x,i)=>{x.checked=!!(s.flags||[])[i]});
   EXK.forEach(k=>{exSel[k]=new Set((s.ex||{})[k]||[])});if(s.exX)exX=s.exX;renderEx();if(body3d)body3d.set(s.body||[]);C.exgDone=s.exgDone||{};renderExg();
-  if(s.call)C.call={dur:s.call.dur||0};C.photos=s.photos||[];C.lastRxUsed=s.lastRxUsed||'';C.tplDone=s.tplDone||'';room=s.room||'';if(room)$('roomBox').innerHTML=`Lien : <a href="${esc(room)}" target="_blank" rel="noopener">${esc(room)}</a>`;
+  if(s.call)C.call={dur:s.call.dur||0,room:s.call.room||''};C.photos=s.photos||[];C.lastRxUsed=s.lastRxUsed||'';C.tplDone=s.tplDone||'';room=s.room||'';if(room)$('roomBox').innerHTML=`Lien : <a href="${esc(room)}" target="_blank" rel="noopener">${esc(room)}</a>`;
   renderEva();renderPh();if(C.call)$('callBtn').textContent='Reprendre l\'appel ('+mmss(C.call.dur)+')';refresh();lastSnap='';autosave();toast('Consultation reprise')}
 window.restoreDraft=restoreDraft;
 window.dropDraft=b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer l\'abandon';return}delete db.brouillon;save();closeModal();renderHome()};
@@ -4301,7 +4301,7 @@ function viStatus(t,link){const s=$('vtSt');if(!s)return;s.hidden=!t;s.innerHTML
 window.viCopy=()=>{const l=viLink();try{navigator.clipboard.writeText(l).then(()=>toast('Lien vidéo copié'),()=>toast(l))}catch(e){toast(l)}};
 function viPatNum(){const p=C&&patOf($('tcPat').value);return waNum(($('tcRap')&&$('tcRap').value.trim())||(p&&p.telephone)||'')}
 window.viSendLink=()=>{const p=C&&patOf($('tcPat').value),m=db.medecin,dr=[m.titre||'Dr',m.nom,m.prenom].filter(Boolean).join(' ');
-  const t=[`Bonjour${p&&p.prenoms?' '+titleCase(p.prenoms.split(' ')[0]):''},`,'',`Pour la vidéo avec le ${dr}, touchez ce lien (rien à installer) :`,viLink(),'','Autorisez la caméra et le micro quand votre téléphone le demande. Mettez-vous dans un endroit calme et bien éclairé.'].join('\n');
+  const t=[`Bonjour${p&&p.prenoms?' '+titleCase(p.prenoms.split(' ')[0]):''},`,'',`Le ${dr} vous attend en vidéo. Touchez ce lien (rien à installer) :`,viLink(),'','Autorisez la caméra et le micro quand votre téléphone le demande. Mettez-vous dans un endroit calme et bien éclairé.'].join('\n');
   window.open('https://wa.me/'+viPatNum()+'?text='+encodeURIComponent(t),'_blank')};
 async function viIce(){const l=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}],u=(db.medecin.turnUrl||'').trim()||TURN_DEF;
   if(/^https:\/\/[\w.-]+\.metered\.live\/api\/v1\/turn\/credentials\?apiKey=[\w-]+$/.test(u)){try{const r=await Promise.race([fetch(u,{cache:'no-store'}),new Promise((_,ko)=>setTimeout(ko,5000))]);const j=await r.json();if(Array.isArray(j))return l.concat(j)}catch(e){}}
