@@ -159,6 +159,25 @@ details.card>summary{display:flex;justify-content:space-between;align-items:cent
 .cb .tb{display:block;overflow-x:auto;font-size:13.5px;border-collapse:collapse;margin:10px 0}.cb .tb td,.cb .tb th{border:1px solid var(--l);padding:6px 8px;text-align:left;vertical-align:top}.cb .tb th{background:var(--l)}
 .qa2{margin:8px 0;padding:12px 14px}.qa2>summary{font-weight:650;cursor:pointer;list-style:none;font-family:var(--serif);font-size:16px}.qa2>summary::-webkit-details-marker{display:none}.qa2>div{margin-top:10px;padding-top:10px;border-top:1px dashed var(--l)}
 .csec h3.ch{background:none;border:0;border-left:4px solid var(--a2);border-radius:0;padding:2px 0 2px 10px}
+/* ===== v6.3 : doux, aéré ===== */
+:root{--rose:#c2557a;--rosebg:#fbeef1;--sh:0 1px 2px rgba(40,30,10,.04),0 10px 30px rgba(40,30,10,.06)}
+@media(prefers-color-scheme:dark){:root{--rose:#e58aa8;--rosebg:#2c1b22}}
+.pad{padding-left:20px;padding-right:20px}
+.hero{background:linear-gradient(160deg,var(--rosebg),color-mix(in srgb,var(--a) 9%,var(--c)));border-radius:26px;padding:24px 22px;margin:6px 0 18px}
+.hero h1.ft{font-size:32px;margin:2px 0 8px}.hero p{margin:0;font-size:16px;line-height:1.55;color:var(--f);opacity:.85}.hero .eyebrow{color:var(--rose)}
+.card.day{border-radius:26px;padding:20px;margin:0 0 22px;box-shadow:var(--sh);border:0}
+.dr{display:flex;align-items:center;gap:16px;margin-bottom:14px}.dr b{font:700 19px var(--serif)}.pr{color:var(--ink);flex:none}
+.sl{display:block;width:100%;background:none;border:0;box-shadow:none;color:var(--a);font-weight:600;font-size:15px;padding:12px;margin:2px 0 0;text-align:center}
+.sh{margin:26px 0 10px}.sh h2{font:700 20px var(--serif)}
+.lrow.card2{border:0;box-shadow:var(--sh);border-radius:20px;padding:16px 16px;margin:12px 0;gap:14px}.lrow.card2 b{font:650 16.5px var(--serif);display:block}.lrow.card2 small{margin-top:3px;font-size:13.5px}
+.lrow.big .ib{width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--a) 11%,var(--c));color:var(--a);display:flex;align-items:center;justify-content:center;flex:none}
+.lrow.card2 .ib{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;background:color-mix(in srgb,var(--a) 11%,var(--c));color:var(--a)}
+.lrow.step>span.num{flex:none!important;width:34px;height:34px;border-radius:50%;background:var(--l);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink)}.lrow.step.okk>span.num{background:var(--a);color:#fff}.step.okk{opacity:.8}
+.quiet{text-align:center;margin:26px 0 8px}.quiet .sl{color:var(--rose)}.quiet .m{font-size:12px;opacity:.75;margin-top:8px}
+.statline{display:flex;gap:10px;margin:14px 0 6px}.statline div{flex:1;background:var(--c);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:var(--sh)}.statline b{display:block;font:700 22px var(--serif);color:var(--a)}.statline small{font-size:11.5px;color:var(--m)}
+.ded{text-align:center;padding:26px 6px 10px}.ded .heart{width:72px;height:72px;border-radius:50%;background:var(--rosebg);color:var(--rose);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}.ded .eyebrow{color:var(--rose)}.ded h1.ft{font-size:28px}.ded p{font-size:16.5px;line-height:1.7;margin:14px 0;color:var(--f)}.ded .sig{font-family:var(--serif);font-size:18px;margin-top:22px}
+.big1{border-radius:18px}.card{border-radius:20px}
+.hero{border:0;box-shadow:none}.ded+.big1{margin-bottom:96px}
 </style><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
@@ -242,7 +261,7 @@ const sc=Math.max(0,Math.min(X.length?49:100,Math.round(20*pc(R)+10*pc(B)-Math.m
 return{sc,R,B,BI,A,O,X,U,P,pr:{'Raisonnement':pc(R),'Bilans':pc(B),'Ordonnance':sO,'Mesures et suivi':pc(A)}}}
 const rappel=c=>c.p?`<h3>Fiche de rappel</h3><div class="card rap"><b>${E(c.t)}</b><p><b>But</b> · ${E(c.p.but)}</p><p><b>Moyens</b> · ${E(c.p.moyens)}</p><p><b>Indications</b> · ${E(c.p.indic)}</p><p><b>Surveillance</b> · ${E(c.p.surv)}</p><p><b>Prévention</b> · ${E(c.p.prev)}</p><div class=m>${c.src?'Source : '+E(c.src):'Source : connaissances générales de Claude, à valider avec vos protocoles'}</div></div>`:'';
 /* ---------- FIN DE SESSION ---------- */
-function fin(t,ok,n,xp,again,bk){if(t!='Révision')bump('game');addXp(xp);tick();sv();const r=ok/n;app.innerHTML=hd(t,'home()')+pad(`<div class=res>${ring(Math.round(r*100))}<div><b>${ok} / ${n}</b><div class=m>+${xp} XP</div></div></div><div class="i ${r>=.8?'ok':r>=.5?'wn':'dg'} big2">${r>=.9?'🏅 Remarquable : séance quasi parfaite.':r>=.7?'👍 Bonne séance.':r>=.5?'Séance moyenne : vos erreurs reviendront en révision.':'Séance difficile : consultez les fiches de rappel puis recommencez.'}</div><div class=r><button onclick="${again}">Rejouer</button><button class=s onclick=home()>Accueil</button><button class=s onclick="${bk||'revG()'}">Révision</button></div>`)}
+function fin(t,ok,n,xp,again,bk){if(t=='Duel des noms')bump('noms',Math.max(1,(gm&&gm.i)||1));else if(t!='Révision')bump('game');addXp(xp);tick();sv();const r=ok/n;app.innerHTML=hd(t,'home()')+pad(`<div class=res>${ring(Math.round(r*100))}<div><b>${ok} / ${n}</b><div class=m>+${xp} XP</div></div></div><div class="i ${r>=.8?'ok':r>=.5?'wn':'dg'} big2">${r>=.9?'🏅 Remarquable : séance quasi parfaite.':r>=.7?'👍 Bonne séance.':r>=.5?'Séance moyenne : vos erreurs reviendront en révision.':'Séance difficile : consultez les fiches de rappel puis recommencez.'}</div><div class=r><button onclick="${again}">Rejouer</button><button class=s onclick=home()>Accueil</button><button class=s onclick="${bk||'revG()'}">Révision</button></div>`)}
 const ST=gm=>`<div class=stat><span>${hearts(gm.l)}</span><span>${gm.i+1}/${gm.n}</span><span>Juste : ${gm.ok}</span></div>`;
 /* ---------- 3. DUEL DES NOMS ---------- */
 let gm=null;
@@ -501,7 +520,7 @@ const dstat=dom=>{const L=C.filter(c=>c.dom==dom),done=L.filter(c=>st.s[c.id]>=7
 function nextIn(dom){const L=C.filter(c=>c.dom==dom),dd=srDue('c:').map(k=>k.slice(2)),due=L.find(c=>dd.includes(String(c.id)));if(due)return due;const nw=L.filter(c=>st.s[c.id]==null).sort((a,b)=>a.niv-b.niv);return nw.length?nw[0]:L.slice().sort((a,b)=>(st.s[a.id]||0)-(st.s[b.id]||0))[0]}
 const domCard=(d,i)=>{const s=dstat(d);return`<div class=dom style="--dc:${DC[d]}" onclick="parcours(${i})"><span class=ib>${ic(DI[d],24)}</span><div class=fl><b>${E(d)}</b><div class=m>${s.done} maîtrisé(s) sur ${s.n} · ${s.tried} essayé(s)</div><div class=bar><i style="width:${s.p}%"></i></div></div>${ic('right',20)}</div>`};
 /* --- accueil --- */
-const MIS=[['cards','Cartes mémoire',10,'cartes()'],['refl','Questions réflexe',10,'reflexe()'],['cases','Cas cliniques',6,'nextC()'],['game','Jeu du jour',1,'jeuJour()']];
+const MIS=[['cards','Cartes mémoire',10,'cartes()'],['noms','Noms commerciaux',10,'duel()'],['refl','Questions réflexe',10,'reflexe()'],['cases','Cas cliniques',6,'nextC()'],['game','Jeu du jour',1,'jeuJour()']];
 const TL=[['Entraînement',[['cards','Cartes mémoire','Rappel actif espacé','cartes()'],['bolt','Réflexe','Décisions rapides','reflexe()'],['search','Chasse à l\'erreur','Repérer les fautes','errG()'],['tag','Duel des noms','Spécialité ↔ DCI','duel()'],['flag','Tri rapide','Antibiotique oui ou non','triG()'],['puzzle','Schéma','Reconstituer le traitement','schG()'],['pill','Même médicament','Où est-il de 1re intention ?','medG()'],['plus','La garde','Prioriser 4 patients','garG()']]],['Réviser et consulter',[['book','Relire les cours','Avant de vous évaluer','cours()'],['repeat','Révision espacée','À revoir aujourd\'hui','revG()'],['bulb','Guide en poche','Schémas des guides','guideV()'],['star','Règles d\'or','Les 13 règles','rulesV()']]],['Mon espace',[['bulb','Enseigner à l\'app','Mes cartes et noms','atelier()'],['chart','Progression','Bilan, sauvegarde','moi()'],['trophy','Badges','Mes réussites','badgesV()']]]];
 function home(){tick();const d=dayN(),L=lvl(),due=srDue('').length,cdue=(()=>{try{mkDeck();return DECK.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=T0()&&!st.sk.includes(c.id)).length}catch(e){return 0}})();
  const prog=Math.round(MIS.reduce((a,m)=>a+Math.min(d[m[0]]||0,m[2])/m[2],0)/MIS.length*100),nx=MIS.find(m=>(d[m[0]]||0)<m[2]),ws=weakSp(),h=new Date().getHours(),ru=RULES[T0()%RULES.length],lp=L.next?Math.round((st.xp-L.from)/(L.next-L.from)*100):100;
@@ -656,7 +675,7 @@ function mkCat(){if(CAT)return CAT;CAT=[];
  CAT.forEach((c,j)=>{CMAP[c.key]=j});return CAT}
 const rowC=(j,extra)=>{const c=mkCat()[j];return`<div class="lrow card2" onclick="cx(${j})"><span><b>${E(c.t)}</b><small>${c.m?E(c.m)+' · ':''}${E(c.d)} · ${c.min} min${extra?' · '+extra:''}</small></span>${rdm(c.k+c.i)}${ic('right',16)}</div>`};
 /* ---- programme du jour ---- */
-const JEUX=[['errG()','Chasse à l\'erreur','Repérer les fautes d\'une ordonnance'],['duel()','Duel des noms','Spécialité ↔ DCI'],['triG()','Tri rapide','Antibiotique : oui ou non'],['schG()','Schéma à reconstituer','Le bon traitement du guide'],['medG()','Même médicament','Où est-il de 1re intention ?'],['garG()','La garde','Prioriser 4 patients']];
+const JEUX=[['errG()','Chasse à l\'erreur','Repérer les fautes d\'une ordonnance'],['triG()','Tri rapide','Antibiotique : oui ou non'],['schG()','Schéma à reconstituer','Le bon traitement du guide'],['medG()','Même médicament','Où est-il de 1re intention ?'],['garG()','La garde','Prioriser 4 patients']];
 const jeuIdx=()=>Math.floor(Date.now()/864e5)%JEUX.length;
 function jeuJour(){eval(JEUX[jeuIdx()][0])}
 function pickCases(n){const dd=srDue('c:').map(k=>k.slice(2)).filter(i=>C.some(c=>c.id==i)),out=[];dd.slice(0,2).forEach(i=>out.push(i));
@@ -720,6 +739,54 @@ function cx(j,tab){const c=mkCat()[j];if(!c)return;CX=j;markRead(c.k+c.i);window
  window.scrollTo&&scrollTo(0,0)}
 function testC(j){mkDeck();const c=mkCat()[j],L=DECK.filter(x=>x.t==c.key&&(x.g==SRC_ALL[0]||x.g==SRC_ALL[1]));if(!L.length)return toast('Aucune carte pour ce cours');FS={q:shuf(L),n:L.length,done:0,again:0,xp:0,seen:{},topic:1};fcQ()}
 function qcmT(j){const c=mkCat()[j],L=shuf(CUR.QZ.filter(x=>x.t==c.key)).slice(0,10).map(x=>{const sh=shuf(x.o.map((t,i)=>i));return{id:'z:'+hash(x.q),kind:'QCM du cours',ctx:'',q:x.q,o:sh.map(i=>x.o[i]),a:sh.indexOf(x.a),e:x.e,sp:x.t,src:'Cursus MG · '+x.t}});RF={i:0,n:L.length,ok:0,xp:0,rt:[],hc:0,cf:2,L};reflexQ()}
+
+/* ====== v6.3 : dédicace, accueil apaisé, noms commerciaux, pages aérées ====== */
+const HW='Hawa';
+const TEND=['Tu prescris déjà avec le cœur. Ici, tu apprends à le faire avec encore plus de certitude.','Un pas par jour suffit. Chaque réponse juste te rend plus sûre de toi.','Se tromper ici, c\'est apprendre sans risque. Ton futur patient te dira merci.','Tu n\'as pas à tout savoir aujourd\'hui. Seulement un peu plus qu\'hier.','Respire. Prends ton temps. Tu es sur la bonne voie.','Chaque nom commercial retenu, c\'est une hésitation de moins devant un patient.','Tu fais un métier difficile, et tu le fais bien. Cet espace est là pour t\'aider.','Fière de toi, pour ce que tu apprends et pour ce que tu donnes aux autres.','Doucement mais sûrement : la confiance se construit cas après cas.','Aujourd\'hui, un petit effort. Demain, un vrai réflexe.'];
+const BRAVO=['Belle journée de travail, Dr '+HW+'. Tu peux être fière de toi.','Tout est fait pour aujourd\'hui. Repose-toi, tu l\'as mérité.','Bravo, Dr '+HW+'. Chaque jour comme celui-ci te rapproche de la maîtrise.'];
+const pring=p=>`<svg class=pr viewBox="0 0 44 44" width=64 height=64><circle cx=22 cy=22 r=18 fill=none stroke=var(--l) stroke-width=5 /><circle cx=22 cy=22 r=18 fill=none stroke=var(--a) stroke-width=5 stroke-linecap=round stroke-dasharray="${(p*1.131).toFixed(1)} 113.1" transform="rotate(-90 22 22)"/><text x=22 y=26 text-anchor=middle font-size=11 font-weight=700 fill=currentColor>${p}%</text></svg>`;
+const tend=()=>TEND[Math.floor(Date.now()/864e5)%TEND.length];
+const stepsDone=()=>{const d=dayN();return MIS.filter(m=>(d[m[0]]||0)>=m[2]).length};
+function dedic(first){RB='home()';app.innerHTML=`<div class=top><div class=tt>Pour toi</div></div>`+pad(`<div class=ded><div class=heart>${ic('heart',34)}</div><div class=eyebrow>Pour Dr ${HW}</div><h1 class=ft>Cette application est à toi.</h1>
+<p>Tu as demandé un outil pour maîtriser la prescription, et surtout les noms commerciaux des médicaments. Alors chaque carte, chaque cas et chaque jeu ici a été pensé pour toi.</p>
+<p>Je n'y ai pas mis de la pression, seulement de la patience. Tu peux te tromper autant de fois que nécessaire : c'est ainsi qu'on devient sûre de soi.</p>
+<p>Tu soignes avec intelligence et avec douceur. Que cet espace t'aide à garder les deux, sans jamais douter de toi.</p>
+<p class=sig>Avec tout mon amour,<br><b>Aboubakar</b></p></div>
+<button class=big1 onclick="home()">${first?'Entrer dans mon espace':'Retour'}</button>`)}
+function dayCta2(){const pl=dayPlan(),n=stepsDone(),all=n>=MIS.length;
+ if(all)return`<button class=big1 onclick="startDay()">Revoir ma journée</button><button class=sl onclick=coursJour()>Relire les cours du jour</button>`;
+ if(!pl.seen&&n==0)return`<button class=big1 onclick="coursJour()">${ic('book',16)} Commencer par les cours du jour</button><button class=sl onclick="startDay()">Passer directement aux exercices</button>`;
+ return`<button class=big1 onclick="startDay()">${ic('play',15)} Continuer ma journée</button><button class=sl onclick=coursJour()>Relire les cours du jour</button>`}
+function home(){if(!st.ded){st.ded=1;persist();return dedic(true)}
+ tick();const L=lvl(),n=stepsDone(),tot=MIS.length,pc=Math.round(MIS.reduce((a,m)=>a+Math.min((dayN()[m[0]]||0),m[2])/m[2],0)/tot*100),h=new Date().getHours();
+ app.innerHTML=hd('Prescrire')+pad(`${bkBanner()}<div class=hero><div class=eyebrow>${h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'}</div><h1 class=ft>Dr ${HW}</h1><p>${E(n>=tot?BRAVO[T0()%BRAVO.length]:tend())}</p></div>
+<div class="card day"><div class=dr>${pring(pc)}<div><b>Ma journée</b><div class=m>${n} étape${n>1?'s':''} sur ${tot}</div></div></div>${dayCta2()}</div>
+<div class=sh><h2>Explorer</h2></div>
+<div class="lrow card2 big" onclick=nomsHub()><span class=ib>${ic('tag',22)}</span><span><b>Noms commerciaux</b><small>Le cœur de ton entraînement</small></span>${ic('right',16)}</div>
+<div class="lrow card2 big" onclick=parcoursHome()><span class=ib>${ic('map',22)}</span><span><b>Parcours cliniques</b><small>Cas par domaine, du plus simple au plus difficile</small></span>${ic('right',16)}</div>
+<div class="lrow card2 big" onclick=cours()><span class=ib>${ic('book',22)}</span><span><b>Cours</b><small>Relire avant de s'évaluer</small></span>${ic('right',16)}</div>
+<div class="lrow card2 big" onclick=plus()><span class=ib>${ic('bulb',22)}</span><span><b>Plus</b><small>Jeux, guide de poche, règles d'or</small></span>${ic('right',16)}</div>
+<div class=quiet><button class=sl onclick=dedic()>${ic('heart',14)} Un mot pour toi</button><p class=m>Outil d'entraînement : il ne remplace ni les protocoles officiels ni le jugement clinique.</p></div>`)}
+/* ---- ma journée ---- */
+function startDay(){const d=dayN(),dn=stepsDone(),ds={cards:'Revoir et apprendre, à ton rythme',noms:'Retrouver la molécule derrière le nom commercial',refl:'Des décisions rapides, avec ta confiance',cases:'Consultation, examens, ordonnance, correction',game:'Pour changer d\'air : '+JEUX[jeuIdx()][1]};RB='startDay()';
+ app.innerHTML=hd('Ma journée','home()')+pad(`<p class=m>${dn}/${MIS.length} étapes terminées. L'ordre est libre, avance comme tu le sens.</p>${MIS.map((m,i)=>{const n=d[m[0]]||0,ok=n>=m[2];return`<div class="lrow card2 step ${ok?'okk':''}" onclick="${m[3]}"><span class=num>${ok?ic('check',15):i+1}</span><span><b>${E(m[1])}</b><small>${E(ds[m[0]]||'')} · ${Math.min(n,m[2])}/${m[2]}</small></span>${ic('right',16)}</div>`}).join('')}<button class=sl onclick=plus()>Voir tous les jeux</button><button class=sl onclick=coursJour()>Relire les cours du jour</button>`)}
+/* ---- noms commerciaux ---- */
+function nomsHub(){RB='nomsHub()';const due=srDue('n:').length,nb=Object.keys(N).length,nd=Object.keys(F).length;
+ app.innerHTML=hd('Noms commerciaux','home()')+pad(`<p class=m>Retenir la molécule derrière chaque nom de boîte : c'est ce qui rend la prescription sûre et rapide.</p><div class=statline><div><b>${nb}</b><small>noms commerciaux</small></div><div><b>${nd}</b><small>molécules</small></div><div><b>${due}</b><small>à revoir</small></div></div>
+<div class="lrow card2 big" onclick="duel('a')"><span class=ib>${ic('tag',22)}</span><span><b>Du nom à la molécule</b><small>Je lis « Augmentin » et je trouve la DCI</small></span>${ic('right',16)}</div>
+<div class="lrow card2 big" onclick="duel('b')"><span class=ib>${ic('pill',22)}</span><span><b>De la molécule au nom</b><small>Je pars de la DCI et je cite un nom commercial</small></span>${ic('right',16)}</div>
+<div class="lrow card2 big" onclick="medG()"><span class=ib>${ic('puzzle',22)}</span><span><b>Même médicament</b><small>Où est-il de première intention ?</small></span>${ic('right',16)}</div>
+<div class="lrow card2 big" onclick="atelier()"><span class=ib>${ic('plus',22)}</span><span><b>Ajouter un nom</b><small>Enseigner à l'application un nouveau médicament</small></span>${ic('right',16)}</div>
+<div class=sh><h2>Chercher un médicament</h2></div><div class=search>${ic('search',18)}<input id=q placeholder="Nom commercial ou DCI" autocomplete=off></div><div id=Q></div>`);
+ $('q').oninput=e=>{const k=nz(e.target.value);if(k.length<3){$('Q').innerHTML='';return}const s=new Set();Object.keys(F).forEach(d=>{if(nz(d).includes(k))s.add(d)});for(const n in N)if(nz(n).startsWith(k))s.add(N[n]);$('Q').innerHTML=[...s].slice(0,8).map(fiche).join('')||'<p class=m>Aucune fiche. Tu peux l\'ajouter via « Ajouter un nom ».</p>'}}
+/* ---- plus ---- */
+function plus(){RB='plus()';const row=(i,t,s,f)=>`<div class="lrow card2" onclick="${f}"><span class=ib>${ic(i,20)}</span><span><b>${t}</b><small>${s}</small></span>${ic('right',16)}</div>`;
+ app.innerHTML=hd('Plus','home()')+pad(`<div class=sh><h2>Jeux</h2></div>${[['bolt','Réflexe','Décisions rapides','reflexe()'],['search','Chasse à l\'erreur','Repérer les fautes','errG()'],['flag','Tri rapide','Antibiotique : oui ou non','triG()'],['puzzle','Schéma','Reconstituer le traitement','schG()'],['plus','La garde','Prioriser 4 patients','garG()']].map(x=>row(...x)).join('')}
+<div class=sh><h2>Réviser</h2></div>${row('repeat','Révision espacée','Ce qui est à revoir','revG()')}${row('bulb','Guide de poche','Schémas des guides togolais','guideV()')}${row('star','Règles d\'or','Les 13 règles de prescription','rulesV()')}
+<div class=sh><h2>Mon espace</h2></div>${row('trophy','Mes réussites','Badges','badgesV()')}${row('chart','Ma progression','Bilan et sauvegarde','moi()')}${row('heart','Un mot pour toi','Dédicace','dedic()')}`)}
+/* navigation : Accueil · Cartes · Parcours · Plus · Moi */
+(function(){const nv=$('nav');if(nv){nv.innerHTML=[['home','Accueil','home()'],['cards','Cartes','cartes()'],['map','Parcours','parcoursHome()'],['bulb','Plus','plus()'],['chart','Moi','moi()']].map(x=>`<button onclick="${x[2]}">${ic(x[0],22)}<span>${x[1]}</span></button>`).join('')}
+ try{new MutationObserver(()=>{const t=((document.querySelector('.tt')||{}).textContent||'').trim(),k=/^(Prescrire|Pour toi|Ma journée|Cours du jour|Noms commerciaux)$/.test(t)?0:/^Cartes/.test(t)?1:/^(Cas|Correction|Parcours|Lecture)/.test(t)||D.includes(t)?2:/^(Plus|Réflexe|Duel|Tri|Chasse|Schéma|Même|La garde|Guide|Règles)/.test(t)?3:/^(Moi|Enseigner|Badges|Progression)/.test(t)?4:-1;[...document.querySelectorAll('#nav button')].forEach((b,i)=>b.classList.toggle('on',i==k))}).observe(app,{childList:true})}catch(e){}})();
 
 home();
 
