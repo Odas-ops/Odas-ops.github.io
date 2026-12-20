@@ -748,10 +748,10 @@ const pring=p=>`<svg class=pr viewBox="0 0 44 44" width=64 height=64><circle cx=
 const tend=()=>TEND[Math.floor(Date.now()/864e5)%TEND.length];
 const stepsDone=()=>{const d=dayN();return MIS.filter(m=>(d[m[0]]||0)>=m[2]).length};
 function dedic(first){RB='home()';app.innerHTML=`<div class=top><div class=tt>Pour toi</div></div>`+pad(`<div class=ded><div class=heart>${ic('heart',34)}</div><div class=eyebrow>Pour Dr ${HW}</div><h1 class=ft>Cette application est à toi.</h1>
-<p>Tu as demandé un outil pour maîtriser la prescription, et surtout les noms commerciaux des médicaments. Alors chaque carte, chaque cas et chaque jeu ici a été pensé pour toi.</p>
-<p>Je n'y ai pas mis de la pression, seulement de la patience. Tu peux te tromper autant de fois que nécessaire : c'est ainsi qu'on devient sûre de soi.</p>
-<p>Tu soignes avec intelligence et avec douceur. Que cet espace t'aide à garder les deux, sans jamais douter de toi.</p>
-<p class=sig>Avec tout mon amour,<br><b>Aboubakar</b></p></div>
+<p>Je l'ai construite pour que tu prescrives avec sérénité : chaque nom commercial, chaque cas et chaque réflexe ici est là pour que tu te sentes sûre de toi, au cabinet comme à la garde.</p>
+<p>Il n'y a ici ni pression ni jugement, seulement de la patience. Tu peux te tromper autant de fois qu'il le faut : c'est ainsi que naissent les vrais réflexes, et personne n'en saura rien que toi.</p>
+<p>Tu soignes avec intelligence et avec douceur. Je voulais te donner un espace qui garde les deux, et qui te rappelle chaque jour que tu es plus capable que tu ne le crois.</p>
+<p class=sig>Avec tout mon amour,<br><b>Dr Aboubakar</b></p></div>
 <button class=big1 onclick="home()">${first?'Entrer dans mon espace':'Retour'}</button>`)}
 function dayCta2(){const pl=dayPlan(),n=stepsDone(),all=n>=MIS.length;
  if(all)return`<button class=big1 onclick="startDay()">Revoir ma journée</button><button class=sl onclick=coursJour()>Relire les cours du jour</button>`;
