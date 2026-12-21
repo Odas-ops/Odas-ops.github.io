@@ -184,6 +184,11 @@ details.card>summary{display:flex;justify-content:space-between;align-items:cent
 .les2{padding:16px 18px;margin:12px 0;box-shadow:var(--sh);border:0}.ln{margin:8px 0;font-size:15px;line-height:1.55}.ln b{display:block;font:700 11.5px var(--sans,system-ui);text-transform:uppercase;letter-spacing:.07em;color:var(--a);margin-bottom:1px}
 .les2>summary{font-weight:650;cursor:pointer}
 .prog7{height:7px;background:var(--l);border-radius:9px;margin:8px 2px 6px;overflow:hidden}.prog7 i{display:block;height:100%;background:var(--a);border-radius:9px}.c7{text-align:center;font-size:13px;margin:0 0 6px}
+.cel{position:relative;text-align:center;padding:18px 4px 4px;overflow:hidden}.cel .conf{position:absolute;inset:0;pointer-events:none}
+.cel .chk{width:84px;height:84px;margin:6px auto 14px;border-radius:50%;background:linear-gradient(145deg,var(--a),var(--a2));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(14,107,99,.35)}
+.cel h1.ft{font-size:32px;margin:4px 0 10px}.cel .cm{font:italic 18px/1.55 var(--serif);margin:0 8px 22px;color:var(--f)}
+.tiles7{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 18px}.tiles7 div{background:var(--c);border-radius:16px;padding:12px 2px;box-shadow:var(--sh)}.tiles7 b{display:block;font:700 22px var(--serif);color:var(--a)}.tiles7 small{font-size:11px;color:var(--m)}
+.serie{display:flex;align-items:center;gap:14px;text-align:left;background:var(--rosebg);border-radius:20px;padding:16px;margin:0 0 14px}.serie span{color:var(--rose)}.serie b{display:block;font:650 17px var(--serif)}.serie small{color:var(--m);font-size:13px}
 </style><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
@@ -605,6 +610,8 @@ const BX={
  med:['pill','Expert d\'une molécule','Réussir « Même médicament »','Jeux'],
  rev:['repeat','Révision réussie','Réussir 10 éléments en révision espacée','Jeux'],
  s3:['flame','3 jours de suite','S\'entraîner 3 jours de suite','Régularité',()=>[Math.min(st.stk.d||0,3),3]],
+ j1:['check','Journée complète','Terminer les 5 étapes d\'une journée','Régularité',()=>[Math.min(st.fulld||0,1),1]],
+ j7:['trophy','7 journées complètes','Terminer 7 journées complètes','Régularité',()=>[Math.min(st.fulld||0,7),7]],
  s7:['flame','7 jours de suite','S\'entraîner 7 jours de suite','Régularité',()=>[Math.min(st.stk.d||0,7),7]]};
 Object.keys(BX).forEach(k=>{if(!BD[k])BD[k]=['🏅',BX[k][1]]});
 let BQ=[],BO=0;
@@ -766,6 +773,7 @@ function dayCta2(){const pl=dayPlan(),n=stepsDone(),all=n>=MIS.length;
  if(!pl.seen&&n==0)return`<button class=big1 onclick="coursJour()">${ic('book',16)} Commencer par les cours du jour</button><button class=sl onclick="startDay()">Passer directement aux exercices</button>`;
  return`<button class=big1 onclick="startDay()">${ic('play',15)} Continuer ma journée</button><button class=sl onclick=coursJour()>Relire les cours du jour</button>`}
 function home(){if(!st.ded){st.ded=1;persist();return dedic(true)}
+ if(stepsDone()>=MIS.length&&st.celeb!=T0())return celebr();
  tick();const L=lvl(),n=stepsDone(),tot=MIS.length,pc=Math.round(MIS.reduce((a,m)=>a+Math.min((dayN()[m[0]]||0),m[2])/m[2],0)/tot*100),h=new Date().getHours();
  app.innerHTML=hd('Prescrire')+pad(`${bkBanner()}<div class=hero><div class=eyebrow>${h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'}</div><h1 class=ft>Dr ${HW}</h1><p>${E(n>=tot?BRAVO[(T0()*3)%BRAVO.length]:tend())}</p></div>
 <div class="card day"><div class=dr>${pring(pc)}<div><b>Ma journée</b><div class=m>${n} étape${n>1?'s':''} sur ${tot}</div></div></div>${dayCta2()}</div>
@@ -826,6 +834,15 @@ function lessonsDone(){return Object.keys(st.nl||{}).length}
 /* hub : leçon du jour en premier */
 function nomsHubX(){const p=nlPlan(),k=lessonsDone(),tot=Object.keys(F).filter(d=>S[d]).length,h=document.querySelector('#app .statline');
  if(h&&p.ds.length){const w=document.createElement('div');w.innerHTML=`<div class="lrow card2 big lj" onclick="lessonV(0)"><span class=ib>${ic('book',22)}</span><span><b>Leçon du jour</b><small>${p.ds.length} médicaments à apprendre : ${p.ds.slice(0,3).map(d=>E(tc(d))).join(', ')}…</small></span>${ic('right',16)}</div><div class="prog7"><i style="width:${Math.round(k/tot*100)}%"></i></div><p class="m c7">${k} médicaments appris sur ${tot}</p>`;h.after(...w.childNodes)}}
+/* ====== fin de journée ====== */
+function celebr(){st.celeb=T0();st.fulld=(st.fulld||0)+1;addXp(30);persist();
+ const d=dayN(),cols=['#e5b023','#0e6b63','#c2557a','#8b6fd6','#f08a4b'],cf=Array.from({length:26},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%7)*.14}s;--c:${cols[i%5]};--r:${(i*53)%360}deg"></i>`).join(''),
+ tl=[['cards','Cartes'],['noms','Noms'],['refl','Réflexes'],['cases','Cas'],['game','Jeu']];
+ app.innerHTML=`<div class=top><div class=tt>Journée complète</div></div>`+pad(`<div class=cel><div class=conf>${cf}</div><div class=chk>${ic('check',38)}</div><div class=eyebrow>Journée complète</div><h1 class=ft>Bravo, Dr ${HW}</h1><p class=cm>${E(BRAVO[(T0()*3)%BRAVO.length])}</p>
+<div class=tiles7>${tl.map(([k,n])=>`<div><b>${d[k]||0}</b><small>${n}</small></div>`).join('')}</div>
+<div class="card2 serie"><span>${ic('flame',22)}</span><div><b>${st.stk.d||1} jour${(st.stk.d||1)>1?'s':''} de suite</b><small>${st.fulld} journée${st.fulld>1?'s':''} complète${st.fulld>1?'s':''} au total · +30 XP offerts</small></div></div>
+<p class=m>Reviens demain pour continuer ta série. Chaque jour compte, même un petit.</p></div><button class=big1 onclick="home()">Retour à l'accueil</button>`);
+ award('j1');if(st.fulld>=7)award('j7');if(window.scrollTo)scrollTo(0,0)}
 
 home();
 
