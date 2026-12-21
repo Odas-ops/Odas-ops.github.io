@@ -266,7 +266,7 @@ function fin(t,ok,n,xp,again,bk){if(t=='Duel des noms')bump('noms',Math.max(1,(g
 const ST=gm=>`<div class=stat><span>${hearts(gm.l)}</span><span>${gm.i+1}/${gm.n}</span><span>Juste : ${gm.ok}</span></div>`;
 /* ---------- 3. DUEL DES NOMS ---------- */
 let gm=null;
-function duel(m){gm={t:'nom',m:m||'a',i:0,ok:0,l:3,n:10};duelQ()}
+function duel(m){gm={t:'nom',m:m||'a',i:0,ok:0,l:3,n:6};duelQ()}
 function duelQ(){if(gm.l<=0||gm.i>=gm.n){if(gm.ok>=0)return fin('Duel des noms',gm.ok,gm.n,gm.ok*3,'duel()')}
 const due=srDue('n:').map(k=>pairs.find(p=>'n:'+p[0]==k)).filter(Boolean),bad=pairs.filter(p=>(st.bm||{})[p[0]]>0),p=due.length&&Math.random()<.6?rnd1(due):bad.length&&Math.random()<.4?rnd1(bad):rnd1(pairs);gm.p=p;const m=gm.m;
 app.innerHTML=hd('Duel des noms','home()')+pad(`${ST(gm)}<div class=r><button class="${m=='a'?'':'s'}" onclick="gm.m='a';duelQ()">Spécialité → DCI</button><button class="${m=='b'?'':'s'}" onclick="gm.m='b';duelQ()">DCI → spécialité</button></div><div class="card qz"><b>${E(m=='a'?p[0]:p[1])}</b></div><input id=ans placeholder="${m=='a'?'Quelle est la DCI ?':'Citez une spécialité'}" onkeydown="if(event.key=='Enter')duelA()"><button onclick=duelA()>Valider</button><div id=fb></div>`);$('ans').focus&&$('ans').focus()}
@@ -414,8 +414,8 @@ function fcCalc(o0,q){const o=Object.assign({ef:2.5,iv:0,n:0,l:0},o0||{});if(q==
 function fcFilter(c){const f=st.fcf;return f.src.includes(c.g)&&!st.sk.includes(c.id)&&(!f.dom||c.d==f.dom||c.g==SRC_ALL[3]||c.own)}
 function cartes(){mkDeck();st.fcf=st.fcf||{src:SRC_ALL.slice(),dom:''};const f=st.fcf,t=T0(),dn=dayN();
  const cnt=g=>{const p=DECK.filter(c=>c.g==g&&!st.sk.includes(c.id));return[p.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t).length,p.filter(c=>!st.fc[c.id]).length]};
- const P=DECK.filter(fcFilter),due=P.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t).length,nw=Math.min(P.filter(c=>!st.fc[c.id]).length,Math.max(0,10-(dn.newc||0))),tot=Math.min(due,30)+nw;
- app.innerHTML=hd('Cartes mémoire','home()')+pad(`<div class="card hero2"><b>${tot} carte(s) pour aujourd'hui</b><div class=m>${due} à revoir · ${nw} nouvelles (10 nouvelles par jour au maximum : mieux vaut peu et chaque jour)</div><button onclick=fcStart() ${tot?'':'disabled'}>Commencer</button></div>
+ const P=DECK.filter(fcFilter),due=P.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t).length,nw=Math.min(P.filter(c=>!st.fc[c.id]).length,Math.max(0,6-(dn.newc||0))),tot=Math.min(due,8)+nw;
+ app.innerHTML=hd('Cartes mémoire','home()')+pad(`<div class="card hero2"><b>${tot} carte(s) pour aujourd'hui</b><div class=m>${due} à revoir · ${nw} nouvelles (6 nouvelles par jour au maximum : mieux vaut peu et chaque jour)</div><button onclick=fcStart() ${tot?'':'disabled'}>Commencer</button></div>
  <h3>Paquets</h3>${SRC_ALL.map((g,i)=>{const c=cnt(g);return`<label class=ck><input type=checkbox ${f.src.includes(g)?'checked':''} onchange="fcT(${i})"><span><b>${E(g)}</b><small> · ${c[0]} à revoir · ${c[1]} nouvelles</small></span></label>`}).join('')}
  <h3>Domaine</h3><select onchange="st.fcf.dom=this.value;persist();cartes()"><option value="">Tous</option>${D.map(d=>`<option ${f.dom==d?'selected':''}>${d}</option>`).join('')}</select>
  <p class=m>Une nouvelle carte se lit d'abord, puis on vous teste avec des choix, et plus tard de mémoire. Les cartes ratées reviennent vite, les réussies s'espacent (1, 3, 8… jours).</p><button class=s onclick=coursJour()>Cours du jour : relire avant de réviser</button><button class=s onclick=atelier()>Créer ma propre carte</button>`)}
@@ -441,7 +441,7 @@ function rqCase(){for(let tr=0;tr<40;tr++){const c=rnd1(C),ty=rnd1(['b','o','h']
  else{cor=c.r[0].l;wr=oth.filter(x=>x.r.length&&x.r[0].l!=cor&&(x.sp==c.sp||x.dom==c.dom)).slice(0,3).map(x=>x.r[0].l);q='Quelle est votre hypothèse principale ?';e='Diagnostic du cas : '+c.t+'. '+(c.p?c.p.indic:'')}
  wr=[...new Set(wr)].filter(x=>x!=cor).slice(0,3);if(wr.length<3)continue;const o=shuf([cor,...wr]);return{id:'q:'+c.id+ty,kind:{b:'Examen',o:'Traitement',h:'Hypothèse'}[ty],ctx:vign(c),q,o,a:o.indexOf(cor),e,sp:c.sp,cid:c.id,src:c.src||'À valider (connaissances générales)'}}return null}
 function rqCur(){for(let tr=0;tr<40;tr++){const x=rnd1(CUR.QZ);if(x.o.some(t=>/^(toutes|aucune|les deux|a et b|b et c|tous)/i.test(t)))continue;const sh=shuf(x.o.map((t,i)=>i));return{id:'z:'+hash(x.q),kind:'QCM Cursus MG',ctx:'',q:x.q,o:sh.map(i=>x.o[i]),a:sh.indexOf(x.a),e:x.e,sp:x.t,src:'Cursus MG · '+x.t}}}
-function reflexe(){RF={i:0,n:10,ok:0,xp:0,rt:[],hc:0,cf:2,L:[]};for(let k=0;k<6;k++){const q=rqCase();if(q)RF.L.push(q)}while(RF.L.length<10)RF.L.push(rqCur());RF.L=shuf(RF.L);reflexQ()}
+function reflexe(){RF={i:0,n:6,ok:0,xp:0,rt:[],hc:0,cf:2,L:[]};for(let k=0;k<4;k++){const q=rqCase();if(q)RF.L.push(q)}while(RF.L.length<6)RF.L.push(rqCur());RF.L=shuf(RF.L);reflexQ()}
 function reflexQ(){if(RF.i>=RF.n)return reflexEnd();const q=RF.L[RF.i];RF.t0=Date.now();RF.cf=2;RF.done=0;
  app.innerHTML=hd('Réflexe','home()')+pad(`<div class=stat><span>${RF.i+1}/${RF.n}</span><span>${pill(q.kind)}</span><span>Juste : ${RF.ok}</span></div>${q.ctx?`<div class="card pat"><p>${E(q.ctx)}</p></div>`:''}<div class="card qz"><b>${E(q.q)}</b></div>
  <div class=m>Votre degré de confiance avant de répondre :</div><div class=cf>${[[3,'🟢 Sûr'],[2,'🟡 Probable'],[1,'🔴 Au hasard']].map(([v,l])=>`<label><input type=radio name=cf ${v==2?'checked':''} onchange="RF.cf=${v}"><span>${l}</span></label>`).join('')}</div>
@@ -521,7 +521,7 @@ const dstat=dom=>{const L=C.filter(c=>c.dom==dom),done=L.filter(c=>st.s[c.id]>=7
 function nextIn(dom){const L=C.filter(c=>c.dom==dom),dd=srDue('c:').map(k=>k.slice(2)),due=L.find(c=>dd.includes(String(c.id)));if(due)return due;const nw=L.filter(c=>st.s[c.id]==null).sort((a,b)=>a.niv-b.niv);return nw.length?nw[0]:L.slice().sort((a,b)=>(st.s[a.id]||0)-(st.s[b.id]||0))[0]}
 const domCard=(d,i)=>{const s=dstat(d);return`<div class=dom style="--dc:${DC[d]}" onclick="parcours(${i})"><span class=ib>${ic(DI[d],24)}</span><div class=fl><b>${E(d)}</b><div class=m>${s.done} maîtrisé(s) sur ${s.n} · ${s.tried} essayé(s)</div><div class=bar><i style="width:${s.p}%"></i></div></div>${ic('right',20)}</div>`};
 /* --- accueil --- */
-const MIS=[['cards','Cartes mémoire',10,'cartes()'],['noms','Noms commerciaux',10,'duel()'],['refl','Questions réflexe',10,'reflexe()'],['cases','Cas cliniques',6,'nextC()'],['game','Jeu du jour',1,'jeuJour()']];
+const MIS=[['cards','Cartes mémoire',6,'cartes()'],['noms','Noms commerciaux',6,'duel()'],['refl','Questions réflexe',6,'reflexe()'],['cases','Cas cliniques',3,'nextC()'],['game','Jeu du jour',1,'jeuJour()']];
 const TL=[['Entraînement',[['cards','Cartes mémoire','Rappel actif espacé','cartes()'],['bolt','Réflexe','Décisions rapides','reflexe()'],['search','Chasse à l\'erreur','Repérer les fautes','errG()'],['tag','Duel des noms','Spécialité ↔ DCI','duel()'],['flag','Tri rapide','Antibiotique oui ou non','triG()'],['puzzle','Schéma','Reconstituer le traitement','schG()'],['pill','Même médicament','Où est-il de 1re intention ?','medG()'],['plus','La garde','Prioriser 4 patients','garG()']]],['Réviser et consulter',[['book','Relire les cours','Avant de vous évaluer','cours()'],['repeat','Révision espacée','À revoir aujourd\'hui','revG()'],['bulb','Guide en poche','Schémas des guides','guideV()'],['star','Règles d\'or','Les 13 règles','rulesV()']]],['Mon espace',[['bulb','Enseigner à l\'app','Mes cartes et noms','atelier()'],['chart','Progression','Bilan, sauvegarde','moi()'],['trophy','Badges','Mes réussites','badgesV()']]]];
 function home(){tick();const d=dayN(),L=lvl(),due=srDue('').length,cdue=(()=>{try{mkDeck();return DECK.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=T0()&&!st.sk.includes(c.id)).length}catch(e){return 0}})();
  const prog=Math.round(MIS.reduce((a,m)=>a+Math.min(d[m[0]]||0,m[2])/m[2],0)/MIS.length*100),nx=MIS.find(m=>(d[m[0]]||0)<m[2]),ws=weakSp(),h=new Date().getHours(),ru=RULES[T0()%RULES.length],lp=L.next?Math.round((st.xp-L.from)/(L.next-L.from)*100):100;
@@ -684,14 +684,14 @@ function pickCases(n){const dd=srDue('c:').map(k=>k.slice(2)).filter(i=>C.some(c
  const w=weakSp(),byD={};shuf(pool).sort((a,b)=>(b.sp==w)-(a.sp==w)).forEach(c=>(byD[c.dom]=byD[c.dom]||[]).push(c));const ks=Object.keys(byD);
  while(out.length<n&&ks.some(k=>byD[k].length))ks.forEach(k=>{if(out.length<n&&byD[k].length)out.push(byD[k].shift().id)});
  return out.slice(0,n).map(i=>C.find(c=>c.id==i)).sort((a,b)=>a.niv-b.niv).map(c=>c.id)}
-function dayPlan(){const t=T0();if(st.plan&&st.plan.day==t&&st.plan.cases&&st.plan.done)return st.plan;mkDeck();st.fcf=st.fcf||{src:SRC_ALL.slice(),dom:''};
- const P=DECK.filter(fcFilter),due=shuf(P.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t)).slice(0,20),pool=P.filter(c=>!st.fc[c.id]),easy=pool.filter(c=>c.a.length<=320),n=Math.max(0,10-(dayN().newc||0));
- st.plan={day:t,cards:due.concat(rrNew(easy.length>=n?easy:pool,n)).map(c=>c.id),cases:pickCases(6),done:[],seen:0};persist();return st.plan}
+function dayPlan(){const t=T0();if(st.plan&&st.plan.day==t&&st.plan.cases&&st.plan.done&&st.plan.cases.length<=3&&st.plan.cards.length<=14)return st.plan;mkDeck();st.fcf=st.fcf||{src:SRC_ALL.slice(),dom:''};
+ const P=DECK.filter(fcFilter),due=shuf(P.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t)).slice(0,8),pool=P.filter(c=>!st.fc[c.id]),easy=pool.filter(c=>c.a.length<=320),n=Math.max(0,6-(dayN().newc||0));
+ st.plan={day:t,cards:due.concat(rrNew(easy.length>=n?easy:pool,n)).map(c=>c.id),cases:pickCases(3),done:[],seen:0};persist();return st.plan}
 function nextC(){const pl=dayPlan();let id=pl.cases.find(i=>!pl.done.includes(i));if(!id)id=pickCases(1)[0];go(id)}
 const t0k=()=>'d'+T0()+':';
 function fcStart(){mkDeck();const t=T0(),pl=dayPlan(),by={};DECK.forEach(c=>{by[c.id]=c});
  let Q=pl.cards.map(id=>by[id]).filter(c=>c&&!st.sk.includes(c.id)&&(!st.fc[c.id]||st.fc[c.id].due<=t));
- if(!Q.length){const P=DECK.filter(fcFilter),due=shuf(P.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t)).slice(0,20),pool=P.filter(c=>!st.fc[c.id]),easy=pool.filter(c=>c.a.length<=320),n=Math.max(0,10-(dayN().newc||0));Q=due.concat(rrNew(easy.length>=n?easy:pool,n))}
+ if(!Q.length){const P=DECK.filter(fcFilter),due=shuf(P.filter(c=>st.fc[c.id]&&st.fc[c.id].due<=t)).slice(0,8),pool=P.filter(c=>!st.fc[c.id]),easy=pool.filter(c=>c.a.length<=320),n=Math.max(0,6-(dayN().newc||0));Q=due.concat(rrNew(easy.length>=n?easy:pool,n))}
  FS={q:shuf(Q),n:Q.length,done:0,again:0,xp:0,seen:{}};fcQ()}
 /* cours liés aux cartes et au cas du jour */
 const tok=s=>nz(s).split(/[^a-z0-9]+/).filter(w=>w.length>=5).map(w=>w.slice(0,6));
